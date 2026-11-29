@@ -2466,6 +2466,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   velocidadCaminar: 3
   velocidadCorrer: 5
+  rb: {fileID: 0}
+  animator: {fileID: 0}
+  movimiento: {x: 0, y: 0}
+  ultimaDireccion: {x: 0, y: -1}
+  corriendo: 0
 --- !u!70 &505855161
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -2587,7 +2592,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
 --- !u!4 &505855164
@@ -2735,6 +2740,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 505855164}
   smoothSpeed: 5
+  offset: {x: 0, y: 0, z: 0}
 --- !u!114 &600699582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2754,7 +2760,6 @@ MonoBehaviour:
   m_Cameras: []
   m_RendererIndex: -1
   m_VolumeLayerMask:
-    serializedVersion: 2
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
