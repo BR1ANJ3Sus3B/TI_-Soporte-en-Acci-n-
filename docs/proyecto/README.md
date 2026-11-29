@@ -34,6 +34,7 @@ Este documento conserva el contenido textual, las tablas y las 21 imágenes del 
 
 ## Índice
 
+- [Sitio publicado y prácticas interactivas](#sitio-publicado-y-prácticas-interactivas)
 - [Propuesta de integración académica](#propuesta-de-integración-académica)
 - [Funciones de cada aplicación](#funciones-de-cada-aplicación)
 - [Roles de usuario y permisos](#roles-de-usuario-y-permisos)
@@ -58,10 +59,55 @@ Este documento conserva el contenido textual, las tablas y las 21 imágenes del 
 - [Canvas](#canvas)
 - [Plan de monetización](#plan-de-monetización)
 - [Organización del trabajo individual](#organización-del-trabajo-individual)
+- [Diagrama de Gantt](#diagrama-de-gantt)
 - [Bocetos de la aplicación web progresiva](#bocetos-de-la-aplicación-web-progresiva)
 - [Bocetos de la aplicación móvil](#bocetos-de-la-aplicación-móvil)
 - [Paleta de colores complementaria](#paleta-de-colores-complementaria)
 - [Uso de este paquete](#uso-de-este-paquete)
+
+# Resumen Ejecutivo
+
+## ¿Qué es TI: Soporte en Acción?
+
+**TI: Soporte en Acción** es un videojuego educativo que busca ayudar a los estudiantes a aprender y mejorar sus conocimientos en el área de Tecnologías de la Información de una manera divertida, práctica e interactiva.
+
+El juego se desarrolla dentro de una empresa ficticia llamada **NovaTech Solutions**, donde el jugador toma el papel de **Alex**, un joven que acaba de terminar sus estudios y comienza su primer trabajo como técnico en sistemas.
+
+Durante su aventura, Alex deberá resolver diferentes problemas relacionados con computadoras, redes, programación y seguridad informática. Para lograrlo, contará con la ayuda de sus compañeros de trabajo y de su jefe, el Ing. Martín.
+
+Además, el proyecto contará con una página web y una aplicación móvil para que los usuarios puedan consultar sus avances, misiones y logros.
+
+## ¿Para quién es?
+
+El proyecto está dirigido principalmente a dos grupos:
+
+- **Estudiantes:** especialmente aquellos que estudian carreras relacionadas con informática, sistemas y tecnología, y que desean poner en práctica sus conocimientos mediante situaciones parecidas a las que pueden encontrar en un trabajo real.
+
+- **Docentes:** profesores que buscan nuevas formas de enseñar y evaluar a sus estudiantes, permitiéndoles conocer su progreso, los retos que han completado y las áreas en las que necesitan mejorar.
+
+También puede ser utilizado por instituciones educativas que quieran incorporar nuevas formas de aprendizaje.
+
+## Objetivo general
+
+Desarrollar un videojuego educativo que ayude a los estudiantes a aprender y fortalecer sus conocimientos en Tecnologías de la Información mediante misiones, retos y problemas inspirados en situaciones reales de una empresa, promoviendo el aprendizaje práctico de una forma divertida e interactiva.
+
+## Objetivos específicos
+
+- Permitir que los estudiantes creen una cuenta e ingresen al videojuego para guardar sus avances.
+
+- Crear diferentes escenarios dentro de una empresa donde el jugador pueda explorar, interactuar con personajes y resolver problemas tecnológicos.
+
+- Diseñar misiones relacionadas con la reparación de computadoras, redes, programación y seguridad informática.
+
+- Implementar un sistema de puntos de experiencia, niveles, recompensas y logros para motivar a los estudiantes a seguir aprendiendo.
+
+- Permitir que los jugadores consulten sus misiones completadas, resultados y avances desde una página web o aplicación móvil.
+
+- Ofrecer a los docentes una herramienta para revisar el progreso de los estudiantes y conocer su desempeño.
+
+- Desarrollar una historia en la que el jugador deba investigar diferentes problemas dentro de la empresa y descubrir quién está detrás de ellos.
+
+- Fomentar el pensamiento lógico, la toma de decisiones y la solución de problemas mediante actividades que representen situaciones del mundo laboral.
 
 ## Propuesta de integración académica
 
@@ -86,6 +132,7 @@ Desarrollar un videojuego educativo y dos aplicaciones complementarias que permi
 - Construir en React una PWA con funciones de jugador y administración.
 - Compartir usuarios, catálogo de misiones y resultados sin mantener bases de datos independientes por aplicación.
 - Definir permisos y verificar que cada usuario acceda únicamente a las funciones y datos autorizados.
+
 
 ## Funciones de cada aplicación
 
@@ -134,17 +181,21 @@ Los roles de usuario son permisos de las personas que utilizan el sistema. Alex,
 
 Una persona puede tener permisos de jugador y administrador. Para las pruebas conviene utilizar cuentas separadas, de modo que se comprueben los límites de cada rol. El registro público creará únicamente jugadores; los permisos de administrador se asignarán mediante un procedimiento controlado.
 
-### Reglas de autorización
-
-La API comprobará la identidad, el rol y la propiedad del recurso en cada solicitud. Ocultar un botón en Flutter o React no será suficiente. Un jugador no podrá obtener los resultados de otra cuenta cambiando su identificador. Las contraseñas se almacenarán mediante un hash adecuado y las credenciales se excluirán del repositorio.
-
-![Seis roles en acción para soporte TI](<../imagenes/Seis roles en acción para soporte TI.png>)
 
 ## Arquitectura y datos compartidos
 
 Propongo una API REST con Node.js y Express y una base de datos MongoDB, como una alternativa de implementación para los servicios compartidos. Unity, Flutter y React se comunicarán con la API mediante HTTPS; la base de datos será accesible únicamente desde el servidor. La elección del alojamiento quedará para la etapa de despliegue.
 
-![TI: Soporte en acción con MongoDB](<../imagenes/TI_ Soporte en acción con MongoDB.png>)
+
+![TI: Soporte en acción con MongoDB](<../imagenes/AdobeExpressPhotos_5a3760c4e5fd498fbe1b7f3e7867e539_CopyEdited.png>)
+
+### Reglas de autorización
+
+La API comprobará la identidad, el rol y la propiedad del recurso en cada solicitud. Ocultar un botón en Flutter o React no será suficiente. Un jugador no podrá obtener los resultados de otra cuenta cambiando su identificador. Las contraseñas se almacenarán mediante un hash adecuado y las credenciales se excluirán del repositorio.
+
+![Seis roles en acción para soporte TI](<../imagenes/Diagrama de roles en oficina tecnológica retro.png>)
+
+
 
 | Componente | Responsabilidad |
 | --- | --- |
@@ -544,9 +595,13 @@ La referencia visual de esta sección muestra el taller de hardware. Para el ter
 
 ## Canvas
 
+[Abrir el Canvas interactivo de la práctica 04 en GitHub Pages](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/practica04/business-model-canvas/).
+
 ![Canvas](../imagenes/12-canvas.png)
 
 ## Plan de monetización
+
+[Consultar el análisis de ingresos actualizado en el sitio](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/practica04/business-model-canvas/#analisis-ingresos), con licencias educativas, talleres, costos y punto de equilibrio como hipótesis de trabajo.
 
 Para TI: Soporte en Acción se propone un modelo Premium de compra única. El jugador compraría el videojuego una sola vez y tendría acceso a la historia principal, las misiones y los contenidos educativos sin publicidad ni pagos obligatorios durante la partida.
 
@@ -600,6 +655,18 @@ Responsable único del proyecto: Brian Jesús Mendoza Márquez, matrícula 23030
 | Pruebas y documentación | Verificar el funcionamiento y preparar evidencias y presentación. |
 
 El orden de trabajo corresponde al plan individual de etapas incluido al inicio. Las fechas de entrega se ajustarán a los calendarios de las asignaturas.
+
+## Diagrama de Gantt
+
+Cronograma **propuesto de 12 semanas** para el primer prototipo integrado, siguiendo las seis etapas del plan individual. Las semanas se cuentan desde el inicio que se acuerde; no representan fechas oficiales ni avance realizado. Las duraciones deberán ajustarse al calendario escolar y a la disponibilidad del responsable.
+
+![Diagrama de Gantt: diseño en semanas 1–2, servicios compartidos en 3–4, Unity en 5–6, Flutter en 7–8, React y PWA en 9–10 e integración y entrega en 11–12.](../imagenes/gantt-primer-prototipo.png)
+
+[Abrir la imagen en tamaño completo](../imagenes/gantt-primer-prototipo.png) · [Ver la imagen en GitHub Pages](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/imagenes/gantt-primer-prototipo.png).
+
+Cada etapa incluye sus pruebas y documentación. El rombo marca la verificación del resultado antes de pasar a la siguiente etapa; las semanas finales se reservan para pruebas entre las tres aplicaciones, correcciones, evidencias y presentación. El calendario es secuencial porque el proyecto tiene un único responsable.
+
+La imagen puede regenerarse con `python docs/scripts/generar_gantt.py` desde la raíz del repositorio; requiere Python y Matplotlib.
 
 ## Bocetos de la aplicación web progresiva
 
@@ -660,6 +727,8 @@ Muestra el avance de las misiones, la experiencia, la reputación y el historial
 Permite consultar y editar los datos de la cuenta, cambiar la contraseña y cerrar sesión.
 
 ## Bocetos de la aplicación móvil
+
+Entregables interactivos de la práctica 07: [galería general](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/practica07-navegacion-flutter/), [prototipo visual](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/practica07-navegacion-flutter/mockups-color/) y [diagrama de navegación](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/practica07-navegacion-flutter/prototipo/).
 
 Propuesta visual para la aplicación móvil en Flutter de TI: Soporte en Acción. Las imágenes se presentan en el orden de los archivos proporcionados y con títulos genéricos por orden; los datos que muestran son ejemplos de la interfaz.
 
