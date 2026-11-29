@@ -4,7 +4,12 @@ import helmet from 'helmet';
 import mongoose from 'mongoose';
 import { env, isAuthConfigured } from './config/env.js';
 import { ApiError, errorHandler } from './errors.js';
-import { observeHttpRequests, registry } from './metrics.js';
+import {
+  observeHttpRequests,
+  registry,
+  telemetryDuration,
+  telemetryEvents,
+} from './metrics.js';
 import * as defaultModels from './models/index.js';
 import { createApiRouter } from './routes/api.js';
 import { createRegistrationRouter } from './routes/registration.js';
@@ -55,6 +60,30 @@ export function createApp({
     } catch (error) {
       next(error);
     }
+  });
+
+  app.post('/api/telemetry/events', (request, response) => {
+    const { name, platform = 'flutter', durationMs } = request.body ?? {};
+    if (typeof name !== 'string' || !/^[a-z0-9_.-]{1,80}$/i.test(name)) {
+      return response.status(400).json({
+        error: { code: 'invalid_telemetry_name', message: 'El nombre del evento no es válido.' },
+      });
+    }
+    if (typeof platform !== 'string' || !/^[a-z0-9_.-]{1,30}$/i.test(platform)) {
+      return response.status(400).json({
+        error: { code: 'invalid_telemetry_platform', message: 'La plataforma no es válida.' },
+      });
+    }
+    if (durationMs !== undefined && (!Number.isFinite(durationMs) || durationMs < 0)) {
+      return response.status(400).json({
+        error: { code: 'invalid_telemetry_duration', message: 'La duración no es válida.' },
+      });
+    }
+
+    const labels = { platform, name };
+    telemetryEvents.inc(labels);
+    if (durationMs !== undefined) telemetryDuration.observe(labels, durationMs / 1000);
+    return response.status(202).json({ accepted: true });
   });
 
   app.use('/api/v1/auth', createRegistrationRouter({ config, service: registrationService }));

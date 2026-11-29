@@ -1,4 +1,4 @@
-import client from '@prometheus-io/client';
+import client from 'prom-client';
 
 export const registry = new client.Registry();
 client.collectDefaultMetrics({ register: registry, prefix: 'ti_soporte_api_' });
@@ -29,6 +29,21 @@ export const missionAttemptReviews = new client.Counter({
   name: 'ti_soporte_api_mission_attempt_reviews_total',
   help: 'Administrator reviews of mission attempts.',
   labelNames: ['decision'],
+  registers: [registry],
+});
+
+export const telemetryEvents = new client.Counter({
+  name: 'ti_soporte_api_client_telemetry_events_total',
+  help: 'Telemetry events received from application clients.',
+  labelNames: ['platform', 'name'],
+  registers: [registry],
+});
+
+export const telemetryDuration = new client.Histogram({
+  name: 'ti_soporte_api_client_telemetry_event_duration_seconds',
+  help: 'Optional duration reported by application clients.',
+  labelNames: ['platform', 'name'],
+  buckets: [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10],
   registers: [registry],
 });
 

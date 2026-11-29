@@ -17,6 +17,6 @@
     "helmet": "^8.1.0",
     "jose": "^6.1.0",
     "mongoose": "^8.19.1",
-    "@prometheus-io/client": "^0.16.1"
+    "prom-client": "^15.1.3"
   }
 }
