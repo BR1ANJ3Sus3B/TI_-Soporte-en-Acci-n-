@@ -1,0 +1,17 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"color":{"mode":"thresholds"},"thresholds":{"mode":"absolute","steps":[{"color":"red","value":null},{"color":"green","value":1}]}},"overrides":[]},"gridPos":{"h":8,"w":8,"x":0,"y":0},"id":1,"options":{"colorMode":"background","graphMode":"none","justifyMode":"center","orientation":"auto","reduceOptions":{"calcs":["lastNotNull"],"fields":"","values":false},"textMode":"auto"},"targets":[{"expr":"up{job=\"api\"}","refId":"A"}],"title":"API disponible","type":"stat"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"unit":"reqps"},"overrides":[]},"gridPos":{"h":8,"w":16,"x":8,"y":0},"id":2,"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"single"}},"targets":[{"expr":"sum(rate(ti_soporte_api_http_requests_total[5m]))","legendFormat":"solicitudes/s","refId":"A"}],"title":"Solicitudes de la API","type":"timeseries"},
+    {"datasource":{"type":"prometheus","uid":"prometheus"},"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"gridPos":{"h":8,"w":24,"x":0,"y":8},"id":3,"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"single"}},"targets":[{"expr":"histogram_quantile(0.95, sum(rate(ti_soporte_api_http_request_duration_seconds_bucket[5m])) by (le))","legendFormat":"p95","refId":"A"}],"title":"Latencia p95 de la API","type":"timeseries"}
+  ],
+  "refresh":"15s",
+  "schemaVersion":39,
+  "tags":["monitoring","prometheus"],
+  "templating":{"list":[]},
+  "time":{"from":"now-15m","to":"now"},
+  "title":"Monitoreo - Vista general",
+  "uid":"monitoring-overview",
+  "version":1
+}
