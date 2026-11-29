@@ -42,7 +42,7 @@
       "redirectUris": ["com.tisoporte.accion:/oauthredirect"],
       "webOrigins": [],
       "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "com.tisoporte.accion:/oauthredirect" },
-      "defaultClientScopes": ["profile", "email", "roles", "web-origins", "ti-soporte-api"]
+      "defaultClientScopes": ["ti-soporte-api"]
     },
     {
       "clientId": "ti-soporte-flutter-web",
@@ -57,7 +57,22 @@
       "redirectUris": ["http://localhost:*/*", "http://127.0.0.1:*/*"],
       "webOrigins": ["http://localhost:*", "http://127.0.0.1:*"],
       "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "+" },
-      "defaultClientScopes": ["profile", "email", "roles", "web-origins", "ti-soporte-api"]
+      "defaultClientScopes": ["ti-soporte-api"]
+    },
+    {
+      "clientId": "ti-soporte-pwa",
+      "name": "TI Soporte PWA",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:*/*", "http://127.0.0.1:*/*"],
+      "webOrigins": ["http://localhost:*", "http://127.0.0.1:*"],
+      "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "+" },
+      "defaultClientScopes": ["ti-soporte-api"]
     }
   ]
 }
