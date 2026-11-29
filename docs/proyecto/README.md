@@ -10,6 +10,28 @@ Proyecto integrador de videojuego educativo en Unity, aplicación móvil en Flut
 
 Este documento conserva el contenido textual, las tablas y las 21 imágenes del documento Word del proyecto, en su orden original. Las imágenes son referencias de diseño. Al final se incluye la paleta acordada en la conversación como complemento, ya que no está presente en esta copia del Word.
 
+## 🏢 Identidad del Proyecto
+
+| Logo del Producto | Logo de la empresa  |
+|:---:|:---:|
+| ![TI Soporte en Acción](<../imagenes/image-gen-2(6).png>) | ![](<../imagenes/image-gen-1(6).png>) |
+| **NovaTech Solutions** | **TI: Soporte en Acción** |
+| *Empresa ficticia del videojuego* | *Videojuego educativo / producto principal* |
+
+---
+
+<div align="center">
+
+  <img src="https://img.shields.io/badge/UNITY-000000?style=for-the-badge&logo=unity&logoColor=white" alt="Unity">
+  <img src="https://img.shields.io/badge/FLUTTER-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
+  <img src="https://img.shields.io/badge/KEYCLOAK-4D4D4D?style=for-the-badge&logo=keycloak&logoColor=white" alt="Keycloak">
+  <img src="https://img.shields.io/badge/MONGODB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
+  <img src="https://img.shields.io/badge/DOCKER-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/GRAFANA-F46800?style=for-the-badge&logo=grafana&logoColor=white" alt="Grafana">
+
+</div>
+
 ## Índice
 
 - [Propuesta de integración académica](#propuesta-de-integración-académica)
@@ -726,6 +748,14 @@ Propuesta visual para la aplicación móvil en Flutter de TI: Soporte en Acción
 ![Pantalla móvil 21](../imagenes/movil21.png)
 
 ## Paleta de colores complementaria
+
+### Referencia visual del videojuego
+
+![Paleta cyberpunk para TI: Soporte en Acción, con colores principales, acentos, interfaz, variantes de azul y ejemplos de aplicación](<../imagenes/Paleta Cyberpunk de Soporte TI.png>)
+
+La referencia propone una identidad visual de fondos oscuros con acentos cian y turquesa para el videojuego. Incluye variantes de azul, colores de interfaz y ejemplos de menús, logros y barras de progreso para orientar el diseño de sus pantallas.
+
+### Paleta para Flutter y React
 
 Propuesta acordada en la conversación para Flutter y React. Los bocetos permanecen a lápiz; esta tabla define el acabado a color.
 
