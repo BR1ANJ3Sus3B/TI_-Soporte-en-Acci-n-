@@ -157,14 +157,19 @@ body.detail-expanded .asidebody h2 {font-size:30px;}
   .previewlinks a {font-size:12px;}
   body.detail-expanded .imgframe {height:min(68vh,650px);}
 }
+ .mode-toggle{flex-wrap:wrap;}
+
+/* Wireframes: misma altura que mockups, sin superficie blanca sobrante. */
+html[data-view-mode="wireframe"] .imgframe {width:fit-content;max-width:100%;margin-inline:auto;padding:4px;background:transparent;border:0;}
+html[data-view-mode="wireframe"] .imgframe img {display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;cursor:zoom-in;}
 </style>
 </head>
 <body>
-<header class="sitehead"><div class="topline"><div><h1>TI: Soporte en Acción</h1><p>Prototipo de navegación · 20 pantallas · Flutter móvil · Vista normal / lápiz</p></div><a href="../index.html">↗ Galería de 20 pantallas a color</a></div></header>
+<header class="sitehead"><div class="topline"><div><h1>TI: Soporte en Acción</h1><p>Prototipo de navegación · 20 pantallas · Flutter móvil · Mockups · Sketches · Wireframes</p></div><a href="../index.html">↗ Galería de 20 pantallas a color</a></div></header>
 <div class="controls" aria-label="Herramientas de navegación">
  <div class="field"><label for="role">Ver rutas del rol</label><select id="role"><option value="Estudiante/Jugador">Estudiante / Jugador</option><option value="Docente/Evaluador">Docente / Evaluador</option><option value="Administrador">Administrador</option><option value="Editor de contenido">Editor de contenido</option><option value="Institución educativa">Institución educativa</option></select></div>
  <div class="field"><label for="scenario">Recorrido de ejemplo</label><select id="scenario"></select></div>
- <div class="visual-switch-field"><label id="modeLabel">Modo de visualización</label><div class="mode-toggle" role="group" aria-labelledby="modeLabel"><button type="button" class="mode-choice" data-mode-button="normal" aria-pressed="true">🎨 Normal</button><button type="button" class="mode-choice" data-mode-button="lapiz" aria-pressed="false">✏️ Lápiz</button></div></div>
+ <div class="visual-switch-field"><label id="modeLabel">Modo de visualización</label><div class="mode-toggle" role="group" aria-labelledby="modeLabel"><button type="button" class="mode-choice" data-mode-button="normal" aria-pressed="true">Mockups</button><button type="button" class="mode-choice" data-mode-button="lapiz" aria-pressed="false">Sketches</button><button type="button" class="mode-choice" data-mode-button="wireframe" aria-pressed="false">Wireframes</button></div></div>
  <div class="btngroup"><button class="btn" id="back" type="button">← Anterior</button><button class="btn primary" id="next" type="button">Siguiente →</button><button class="btn" id="zoomOut" type="button">−</button><button class="btn" id="zoomIn" type="button">+</button></div>
 </div>
 <div class="workspace">
@@ -216,9 +221,9 @@ function graphRender(){graph.replaceChildren();const defs=svg('defs',{},graph);
 function make(tag,attributes={},parent){const e=document.createElement(tag);for(const [k,v] of Object.entries(attributes)){if(k==='text')e.textContent=v;else e.setAttribute(k,v)}if(parent)parent.appendChild(e);return e}
 function listToText(items){return items.join(' · ')}
 function details(){const n=byId[selected];detail.replaceChildren();make('h2',{text:`${n.id} · ${n.title}`},detail);const row=make('div',{class:'tagrow'},detail);make('span',{class:'tag',text:'Flutter · móvil'},row);n.roles.forEach(r=>make('span',{class:'tag',text:r},row));make('p',{text:n.description},detail);
- const sketchImage=selected==='P09'?homeImage(role,'lapiz'):n.image;const colorImage=selected==='P09'?homeImage(role,'normal'):n.image.replace('../sketches/','../mockups-color/');const activeImage=viewMode==='lapiz'?sketchImage:colorImage;
- const box=make('div',{class:'imgframe'},detail);make('img',{src:activeImage,alt:`${viewMode==='lapiz'?'Boceto a lápiz':'Diseño móvil a color'}: ${n.title}`},box);
- const links=make('div',{class:'previewlinks'},detail);make('a',{href:activeImage,target:'_blank',rel:'noopener',text:viewMode==='lapiz'?'Abrir sketch a lápiz ↗':'Abrir PNG a color ↗'},links);make('a',{href:viewMode==='lapiz'?colorImage:sketchImage,target:'_blank',rel:'noopener',text:viewMode==='lapiz'?'Ver versión normal ↗':'Ver versión a lápiz ↗'},links);make('a',{href:`../mockups-color/index.html?screen=${selected}&mode=${viewMode}&role=${encodeURIComponent(role)}`,target:'_blank',rel:'noopener',text:'Navegar pantalla ↗'},links);
+ const sketchImage=selected==='P09'?homeImage(role,'lapiz'):n.image;const colorImage=selected==='P09'?homeImage(role,'normal'):n.image.replace('../sketches/','../mockups-color/');const wireImage='../wireframes/pantallas/'+selected+'.png';const activeImage=({lapiz:sketchImage,normal:colorImage,wireframe:wireImage})[viewMode];
+ const box=make('div',{class:'imgframe'},detail);const preview=make('img',{src:activeImage,alt:`${({lapiz:'Sketch',normal:'Mockup',wireframe:'Wireframe'})[viewMode]}: ${n.title}`},box); if(viewMode==='wireframe'){preview.onclick=()=>window.open(activeImage,'_blank','noopener');preview.title='Abrir imagen a tamaño completo';}
+ const links=make('div',{class:'previewlinks'},detail);for(const [label,path] of [['Mockup',colorImage],['Sketch',sketchImage],['Wireframe',wireImage]])make('a',{href:path,target:'_blank',rel:'noopener',text:'Abrir '+label+' ↗'},links);make('a',{href:`../wireframes/navegacion.html?screen=${selected}&mode=${({normal:'mockup',lapiz:'original',wireframe:'wireframe'})[viewMode]}&role=${encodeURIComponent(role)}`,text:'Navegar pantalla ↗'},links);
  make('div',{class:'small-label',text:'Elementos principales'},detail);make('p',{text:listToText(n.elements)},detail);make('div',{class:'small-label',text:'Acciones permitidas'},detail);make('p',{text:listToText(n.actions)},detail);
  make('div',{class:'small-label',text:'Requerimientos e historia'},detail);make('p',{text:n.requirements.join(', ')+' · '+n.story},detail);
  make('div',{class:'small-label',text:'Transiciones desde esta pantalla'},detail);
@@ -229,15 +234,15 @@ function routeRender(){const s=data.scenarios[scenarioIndex];el('scenarioTitle')
 function choose(id,manual=true){const n=byId[id];if(!n)return;if(!permitted(n)){message=`Acceso denegado: ${role} no tiene permiso para abrir ${id} (${n.title}).`;el('feedback').textContent=message;return;}selected=id;if(manual){let i=route().indexOf(id);if(i!==-1)step=i}message='';el('feedback').textContent=`Pantalla seleccionada: ${id}. El rol activo es ${role}.`;graphRender();details();routeRender()}
 function setScenario(i){scenarioIndex=+i;step=0;role=data.scenarios[scenarioIndex].role;roleSel.value=role;choose(route()[0],false)}
 for(const [i,s] of data.scenarios.entries()){make('option',{value:i,text:s.name},scenarioSel)}scenarioSel.onchange=()=>setScenario(scenarioSel.value);
-roleSel.onchange=()=>{role=roleSel.value;const idx=data.scenarios.findIndex(s=>s.role===role);scenarioIndex=idx<0?0:idx;scenarioSel.value=scenarioIndex;step=0;choose('P09',false)};
+roleSel.onchange=()=>{role=roleSel.value;const idx=data.scenarios.findIndex(s=>s.role===role);scenarioIndex=idx<0?0:idx;scenarioSel.value=scenarioIndex;step=0;choose(route()[0],false)};
 el('next').onclick=()=>{if(step<route().length-1){step++;choose(route()[step],false)}};
 el('back').onclick=()=>{if(step>0){step--;choose(route()[step],false)}};
 el('zoomIn').onclick=()=>{zoom=Math.min(1.65,+(zoom+.15).toFixed(2));graphRender()};el('zoomOut').onclick=()=>{zoom=Math.max(.7,+(zoom-.15).toFixed(2));graphRender()};
 function setViewMode(mode){
- viewMode=mode==='lapiz'?'lapiz':'normal';
+ viewMode=['lapiz','wireframe','normal'].includes(mode)?mode:'normal';
  document.documentElement.dataset.viewMode=viewMode;
  document.querySelectorAll('[data-mode-button]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modeButton===viewMode)));
- el('previewLabel').textContent=viewMode==='lapiz'?'Lápiz · sketch original':'Normal · diseño a color';
+ el('previewLabel').textContent=({lapiz:'Sketch original',normal:'Mockup a color',wireframe:'Wireframe estructural'})[viewMode];
  try{localStorage.setItem('ti-modo-visual',viewMode)}catch(_){/* Navegador sin almacenamiento */}
  details(); // conserva rol, pantalla, ruta y zoom al alternar el modo
 }
@@ -257,6 +262,7 @@ setScenario(0);
 let initialMode=new URLSearchParams(location.search).get('mode');
 if(!initialMode){try{initialMode=localStorage.getItem('ti-modo-visual')}catch(_){}}
 setViewMode(initialMode);
+const query=new URLSearchParams(location.search);if(Object.hasOwn(TI_ROLES,query.get('role'))){roleSel.value=query.get('role');roleSel.onchange()}if(byId[query.get('screen')])choose(query.get('screen')); 
 })();
 </script>
 </body>

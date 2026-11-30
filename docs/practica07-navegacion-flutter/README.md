@@ -125,3 +125,11 @@ El mismo selector aparece en `mockups-color/index.html`. Ahí, el modo **Normal*
 ### Panel de ficha ampliado (actualización)
 
 En `prototipo/index.html`, la ficha lateral se presenta con más anchura, imagen móvil más grande y tipografías mejoradas. El botón **⛶ Ampliar ficha** abre el panel grande sobre el diagrama; **↙ Reducir ficha** o la tecla **Esc** lo devuelve a su tamaño habitual. Los controles **Normal / Lápiz**, el rol, la pantalla seleccionada y la navegación permanecen disponibles. Diseño adaptable a pantallas pequeñas.
+
+
+## Navegación unificada
+
+Abre [Navegación de pantallas](wireframes/navegacion.html) o el [diagrama interactivo](prototipo/index.html). Los tres tipos de recursos se pueden consultar sin cambiar de pantalla ni de rol. Las imágenes PNG se recorren mediante las acciones laterales; las vistas interactivas permiten usar botones del teléfono. Los wireframes PNG de P09 son genéricos; el wireframe interactivo adapta el inicio al rol.
+
+### Wireframes corregidos
+Los modos wireframe, wireframepng e interactive de la navegación unificada abren los PNG estructurales de cajas y líneas, sin marco de teléfono. La navegación se realiza con los controles laterales. P09 es una imagen genérica; los permisos y destinos sí dependen del rol.
