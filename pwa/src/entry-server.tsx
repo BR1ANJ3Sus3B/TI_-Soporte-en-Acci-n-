@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import App from './App';
+import { App } from './App';
 import { AuthProvider } from './auth/AuthContext';
 import './styles/global.css';
 import './styles/tokens.css';
