@@ -69,6 +69,29 @@ async function withApi(options, run) {
 }
 
 describe('API REST', () => {
+  it('distingue catálogo anónimo de misiones personalizadas y rechaza tokens inválidos', async () => {
+    const models = makeModels();
+    const mission = { code: 'm01', title: 'Misión', objectives: [], requirements: [] };
+    models.Mission.find = () => ({ sort: () => ({ lean: async () => [mission] }) });
+    models.Progress.findOne = () => ({ lean: async () => ({ completedMissionCodes: ['m01'] }) });
+    const verifier = async (token) => {
+      if (token !== 'valid') throw new Error('invalid token');
+      return claims;
+    };
+    await withApi({ models, verifier, config }, async (base) => {
+      const anonymous = await fetch(`${base}/api/v1/missions`);
+      assert.equal(anonymous.status, 200);
+      assert.equal((await anonymous.json())[0].status, 'Disponible');
+      const authenticated = await fetch(`${base}/api/v1/missions`, { headers: { Authorization: 'Bearer valid' } });
+      assert.equal(authenticated.status, 200);
+      assert.equal((await authenticated.json())[0].status, 'Completada');
+      assert.equal(authenticated.headers.get('cache-control'), 'private, no-store');
+      assert.match(authenticated.headers.get('vary'), /Authorization/);
+      const invalid = await fetch(`${base}/api/v1/missions`, { headers: { Authorization: 'Bearer invalid' } });
+      assert.equal(invalid.status, 401);
+    });
+  });
+
   it('expone liveness y métricas sin sesión', async () => {
     await withApi({ models: makeModels(), config }, async (base) => {
       const live = await fetch(`${base}/health/live`);

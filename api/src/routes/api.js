@@ -107,26 +107,32 @@ export function createApiRouter({ models = defaultModels, verifier, config = env
   const router = Router();
   const authenticate = createAuthenticate({ verifier, config });
   const adminOnly = requireRoles('administrador');
+  // Requests carrying credentials must reach the authenticated handlers below.
+  // Never silently downgrade an invalid Bearer token to the public catalogue.
+  const anonymousOnly = (request, _response, next) => {
+    if (request.get('authorization')) return next('route');
+    return next();
+  };
 
   // Catálogo publicado: no depende de Keycloak ni consulta progreso privado.
   // Las rutas de cuenta se registran después y siguen protegidas por completo.
   router.get('/product', (_request, response) => {
     response.json({ name: 'TI: Soporte en Acción', provider: 'NovaTech Solutions' });
   });
-  router.get('/missions', async (_request, response) => {
+  router.get('/missions', anonymousOnly, async (_request, response) => {
     const missions = await models.Mission.find({ active: true }).sort({ level: 1, code: 1 }).lean();
     response.json(missions.map((mission) => missionDto(mission)));
   });
-  router.get('/missions/:code', async (request, response) => {
+  router.get('/missions/:code', anonymousOnly, async (request, response) => {
     const mission = await models.Mission.findOne({ code: request.params.code, active: true }).lean();
     if (!mission) throw new ApiError(404, 'mission_not_found', 'No existe una misión publicada con ese código.');
     response.json(missionDto(mission));
   });
-  router.get('/areas', async (_request, response) => {
+  router.get('/areas', anonymousOnly, async (_request, response) => {
     const categories = await models.Mission.distinct('category', { active: true });
     response.json(categories.filter(Boolean).sort().map((name) => ({ name })));
   });
-  router.get('/levels', async (_request, response) => {
+  router.get('/levels', anonymousOnly, async (_request, response) => {
     const levels = await models.Level.find({ active: true }).sort({ order: 1 }).lean();
     response.json(levels.map((level) => ({
       id: level.code, title: level.title, description: level.description,
@@ -134,7 +140,7 @@ export function createApiRouter({ models = defaultModels, verifier, config = env
       requiredMissionCodes: level.requiredMissionCodes ?? [],
     })));
   });
-  router.get('/achievements', async (_request, response) => {
+  router.get('/achievements', anonymousOnly, async (_request, response) => {
     const catalog = await models.Achievement.find({ active: true }).sort({ code: 1 }).lean();
     response.json(catalog.map((achievement) => ({
       id: achievement.code, title: achievement.title, description: achievement.description,
@@ -142,17 +148,22 @@ export function createApiRouter({ models = defaultModels, verifier, config = env
       criteriaDescription: achievement.criteriaDescription,
     })));
   });
-  router.get('/guides', async (_request, response) => {
+  router.get('/guides', anonymousOnly, async (_request, response) => {
     const guides = await models.Guide.find({ published: true }).sort({ order: 1, code: 1 }).lean();
     response.json(guides.map(({ code, title, description, category, type }) => ({ id: code, title, description, category, type })));
   });
-  router.get('/guides/:code', async (request, response) => {
+  router.get('/guides/:code', anonymousOnly, async (request, response) => {
     const guide = await models.Guide.findOne({ code: request.params.code, published: true }).lean();
     if (!guide) throw new ApiError(404, 'guide_not_found', 'No existe una guía publicada con ese código.');
     response.json({ id: guide.code, title: guide.title, description: guide.description, category: guide.category, type: guide.type, content: guide.content });
   });
 
   router.use(authenticate);
+  router.use((_request, response, next) => {
+    response.set('Cache-Control', 'private, no-store');
+    response.vary('Authorization');
+    next();
+  });
 
   router.get('/profile', async (request, response) => {
     const [profile, progress, incidentsResolved] = await Promise.all([
@@ -401,21 +412,6 @@ export function createApiRouter({ models = defaultModels, verifier, config = env
       id: user.subject,
       name: user.displayName,
       email: user.email || null,
-      createdAt: user.createdAt,
-      updatedAt: user.updatedAt,
-    })));
-  });
-
-  router.get('/admin/users', adminOnly, async (_request, response) => {
-    const users = await models.UserProfile.find({})
-      .select('subject displayName email level createdAt updatedAt')
-      .sort({ createdAt: -1 })
-      .lean();
-    response.json(users.map((user) => ({
-      id: user.subject,
-      name: user.displayName,
-      email: user.email || null,
-      level: user.level,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     })));
