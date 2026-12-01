@@ -1,8 +1,7 @@
-# Keycloak para la aplicación Flutter
+# Keycloak para Flutter y PWA
 
-La infraestructura de identidad se conserva, pero su consumidor es la aplicación
-móvil Flutter (`feature/mobile-flutter`), no la PWA. No borrar el volumen ni los
-usuarios existentes al cambiar de cliente.
+Flutter y la PWA usan clientes públicos independientes dentro del realm. Conservar
+el volumen y los usuarios existentes al configurar un cliente adicional.
 
 Con Docker Desktop activo y `KC_ADMIN_PASSWORD` definido en `.env`:
 
@@ -25,6 +24,11 @@ con `10.0.2.2`; en dispositivo físico usar una dirección accesible. El discove
 debe publicar URLs alcanzables desde el dispositivo.
 
 Las instrucciones completas están en `movil/KEYCLOAK.md` de la rama móvil.
-La PWA ya no lee `VITE_KEYCLOAK_*`. Deshabilitar el cliente `ti-soporte-pwa` en el
-servidor solo después de comprobar que no tenga otros consumidores.
+La PWA lee `VITE_KEYCLOAK_ISSUER` y `VITE_KEYCLOAK_CLIENT_ID`. Crear el cliente
+público `ti-soporte-pwa` con Standard Flow y PKCE S256. Registrar la redirect URI
+exacta `http://localhost:5173/auth/callback` y post logout URI
+`http://localhost:5173/login` (puerto 4173 para el servidor de producción local),
+y los Web Origins correspondientes. En producción registrar los equivalentes
+HTTPS. Habilitar los scopes `profile`, `email` y el scope/audience `ti-soporte-api`
+que valida el backend. Ver `pwa/README.md` para el flujo de registro/recuperación.
 `start-dev` es exclusivamente para desarrollo local.

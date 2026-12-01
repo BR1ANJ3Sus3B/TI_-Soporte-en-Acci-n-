@@ -1,15 +1,19 @@
-# Contratos de integración requeridos
+# Contratos de integración
 
-No se encontró una API REST implementada ni contratos versionados en las ramas inspeccionadas. La PWA no presupone que estas rutas existan: se configuran por ambiente mediante `VITE_API_*_PATH`.
+La implementación de referencia está en `.integracion-servicios/api/src/routes/api.js`. Configurar `VITE_API_BASE_URL` y los paths de `.env.example` con la API desplegada.
 
-| Recurso | Método | Autorización | Respuesta mínima esperada |
+| Recurso | Método/ruta | Acceso | Campos usados por la PWA |
 | --- | --- | --- | --- |
-| Misiones | `GET` | pública o Bearer | lista con `id`, `title`, `description`, `status`, `level` |
-| Niveles | `GET` | pública o Bearer | lista de nivel y misiones asociadas |
-| Guías | `GET` | pública o Bearer | contenido educativo publicado |
-| Logros | `GET` | pública o Bearer | catálogo; `unlocked` y fecha sólo para el usuario autenticado |
-| Perfil propio | `GET` | Bearer | identidad, nivel, XP y preferencias del sujeto del token |
-| Progreso propio | `GET` / `POST` | Bearer | estado verificado, versión/conflicto y actividad educativa |
-| Monitoreo | `GET` | Bearer + rol | indicadores permitidos por la API, nunca credenciales de observabilidad |
+| Misiones | GET `/api/v1/missions` y `/:code` | Público; personalizado con Bearer | `id`, `title`, `category`, `description`, `difficulty`, `duration`, `status`, `level`, `objectives[]`, `requirements[]` |
+| Niveles | GET `/api/v1/levels` | Público; personalizado con Bearer | `id`, `title`, `description`, `order`, `unlocked`, `requiredMissionCodes[]` |
+| Logros | GET `/api/v1/achievements` | Público; personalizado con Bearer | `id`, `title`, `description`, `xp`, `unlocked`, `date?`, `criteriaDescription` |
+| Guías | GET `/api/v1/guides` y `/:code` | Público | `id`, `title`, `description`, `category`, `type`, `content?` |
+| Perfil | GET `/api/v1/profile` | Bearer | `id`, `name`, `email`, `roles[]`, `level`, `xp`, `missionsCompleted`, `incidentsResolved` |
+| Progreso | GET `/api/v1/progress` | Bearer | `level`, `xp`, `nextLevelXp`, `completedMissionIds[]`, `inProgressMissionIds[]`, `updatedAt` |
+| Monitoreo | GET configurable | Bearer y administrador | Objeto JSON de indicadores permitidos. No hay ruta implementada en la API actual. |
 
-La API debe validar `issuer`, `audience`, firma y expiración de los tokens de Keycloak. Las operaciones de recompensa, XP y sincronización deben verificarse en el servidor y responder conflictos explícitos; la PWA no envía XP arbitrario ni promueve el progreso local de invitado a oficial.
+Los estados de misión son `Disponible`, `En progreso`, `Completada` y, para contenido local, `Bloqueada`. La API no devuelve `content` de misión; la pantalla usa objetivos y una instrucción general. Las guías sí pueden devolver texto completo, renderizado como texto sin HTML arbitrario.
+
+La API debe verificar firma, issuer, audience y expiración del token. Los roles pueden venir del realm o del cliente; el rol administrativo del backend es `administrador`. Enviar un token inválido al catálogo debe devolver 401, sin degradarse a la respuesta pública. Las respuestas autenticadas deben incluir `Cache-Control: private, no-store` y `Vary: Authorization`.
+
+Las operaciones `/api/v1/attempts` y `/api/v1/admin/...` pertenecen al backend y al flujo de validación del juego. La PWA no convierte visitas locales en intentos, XP ni resultados oficiales. No envía recompensas arbitrarias.

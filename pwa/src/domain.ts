@@ -2,7 +2,7 @@ export type MissionStatus = 'Disponible' | 'Bloqueada' | 'Completada' | 'En prog
 export type Mission = { id: string; title: string; category: string; description: string; objectives: string[]; requirements: string[]; difficulty: 'Básica' | 'Media' | 'Avanzada'; duration: string; reward?: string; status: MissionStatus; level: number; content: string };
 export type Level = { id: string; number: number; title: string; description: string; missionIds: string[]; status: 'desbloqueado' | 'bloqueado' };
 export type Achievement = { id: string; title: string; description: string; requirement: string; reward?: string; unlocked: boolean; obtainedAt?: string };
-export type AuthUser = { id: string; name: string; email?: string; roles: string[] };
+export type { AuthUser } from './auth-core';
 export const localMissions: Mission[] = [
  { id:'diagnostico-red', title:'Diagnóstico de red', category:'Redes', description:'Identifica el origen de una incidencia de conectividad.', objectives:['Reconocer capas de red', 'Documentar evidencia'], requirements:['Guía: fundamentos de red'], difficulty:'Básica', duration:'15 min', reward:'Práctica educativa', status:'Disponible', level:1, content:'Revisa síntomas, alcance e historial antes de cambiar una configuración.' },
  { id:'phishing', title:'Alerta de phishing', category:'Ciberseguridad', description:'Analiza señales de un correo sospechoso.', objectives:['Detectar indicadores', 'Escalar el incidente'], requirements:['Misión Diagnóstico de red'], difficulty:'Media', duration:'20 min', status:'Bloqueada', level:2, content:'No abras enlaces ni adjuntos; conserva la evidencia y utiliza el canal de reporte.' },

@@ -1,10 +1,14 @@
 # Secretos locales de infraestructura
 infra/keycloak/.env
 pwa/.env
+pwa/.env.*
+!pwa/.env.example
 
 # Dependencias y compilados de la PWA
 pwa/node_modules/
 pwa/dist/
+pwa/test-results/
+pwa/playwright-report/
 
 # Archivos generados localmente por Unity
 videojuego/Library/
