@@ -51,6 +51,7 @@ Cada componente conserva su README con el detalle de su propósito, organizació
 
 ## Documentación
 
+- [Sitio público de la documentación (GitHub Pages)](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/)
 - [Portal HTML de las prácticas](docs/index.html)
 - [Práctica 04: Business Model Canvas](docs/practica04/README.md)
 - [Práctica 07: navegación móvil Flutter](docs/practica07-navegacion-flutter/README.md)
