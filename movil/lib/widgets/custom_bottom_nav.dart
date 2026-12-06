@@ -3,7 +3,8 @@ import 'package:ti_soporte_accion/theme/app_colors.dart';
 
 /// Navegación inferior principal de la aplicación.
 ///
-/// Permite moverse entre Inicio, Misiones, Mapa, Progreso y Perfil.
+/// Las cuatro áreas principales son Inicio, Misiones, Logros y Perfil.
+/// Mapa, Progreso y Ajustes se abren desde accesos contextuales.
 class CustomBottomNav extends StatelessWidget {
   const CustomBottomNav({
     super.key,
@@ -53,14 +54,9 @@ class CustomBottomNav extends StatelessWidget {
             label: 'Misiones',
           ),
           NavigationDestination(
-            icon: Icon(Icons.map_outlined),
-            selectedIcon: Icon(Icons.map_rounded),
-            label: 'Mapa',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.insights_outlined),
-            selectedIcon: Icon(Icons.insights_rounded),
-            label: 'Progreso',
+            icon: Icon(Icons.emoji_events_outlined),
+            selectedIcon: Icon(Icons.emoji_events_rounded),
+            label: 'Logros',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),

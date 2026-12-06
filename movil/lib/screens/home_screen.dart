@@ -31,6 +31,9 @@ class HomeScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
+                        Text('NOVATECH  /  SOPORTE EN ACCIÓN',
+                            style: AppTypography.label(11, color: AppColors.cyan)),
+                        const SizedBox(height: 10),
                         Text(
                           'Bienvenido, ${AuthService.instance.displayName}',
                           style: AppTypography.heading(24),
@@ -56,9 +59,11 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ],
                         const SizedBox(height: 16),
-                        XpBar(
-                          current: data.profile.currentXp,
-                          max: data.profile.xpForNextLevel,
+                        NovaPanel(
+                          child: XpBar(
+                            current: data.profile.currentXp,
+                            max: data.profile.xpForNextLevel,
+                          ),
                         ),
                       ],
                     ),
@@ -91,7 +96,25 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SliverToBoxAdapter(child: SizedBox(height: 120)),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Explora', style: AppTypography.heading(19)),
+                        const SizedBox(height: 12),
+                        _QuickLink(icon: Icons.assignment_outlined, title: 'Ver misiones', subtitle: 'Consulta tus tareas', route: '/missions'),
+                        const SizedBox(height: 10),
+                        _QuickLink(icon: Icons.map_outlined, title: 'Mapa', subtitle: 'Explora las áreas', route: '/map'),
+                        const SizedBox(height: 10),
+                        _QuickLink(icon: Icons.insights_rounded, title: 'Mi progreso', subtitle: 'Revisa tus avances', route: '/progress'),
+                        const SizedBox(height: 10),
+                        _QuickLink(icon: Icons.support_agent_rounded, title: 'Ayuda técnica', subtitle: 'Busca soluciones de la comunidad', route: '/technical-search'),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -103,8 +126,7 @@ class HomeScreen extends StatelessWidget {
           const routes = <String>[
             '/home',
             '/missions',
-            '/map',
-            '/progress',
+            '/achievements',
             '/profile',
           ];
           if (index != 0) {
@@ -114,4 +136,32 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _QuickLink extends StatelessWidget {
+  const _QuickLink({required this.icon, required this.title, required this.subtitle, required this.route});
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) => NovaPanel(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    onTap: () => Navigator.of(context).pushNamed(route),
+    child: Row(children: [
+      Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(color: AppColors.cyan.withValues(alpha: .12), borderRadius: BorderRadius.circular(10)),
+        child: Icon(icon, color: AppColors.cyan),
+      ),
+      const SizedBox(width: 14),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: AppTypography.heading(15)),
+        const SizedBox(height: 3),
+        Text(subtitle, style: AppTypography.label(12)),
+      ])),
+      const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+    ]),
+  );
 }

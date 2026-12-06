@@ -1,7 +1,14 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+val releaseKeyFile = rootProject.file("key.properties")
+val releaseKeys = Properties().apply {
+    if (releaseKeyFile.exists()) releaseKeyFile.inputStream().use { load(it) }
 }
 
 android {
@@ -31,6 +38,17 @@ android {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
     }
 
+    signingConfigs {
+        if (releaseKeyFile.exists()) {
+            create("release") {
+                keyAlias = releaseKeys.getProperty("keyAlias")
+                keyPassword = releaseKeys.getProperty("keyPassword")
+                storeFile = releaseKeys.getProperty("storeFile")?.let { file(it) }
+                storePassword = releaseKeys.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // El issuer HTTP de desarrollo sólo se usa a través de adb reverse.
@@ -38,10 +56,18 @@ android {
         }
         release {
             manifestPlaceholders["usesCleartextTraffic"] = "false"
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
         }
+    }
+}
+
+gradle.taskGraph.whenReady {
+    val releaseBuild = allTasks.any {
+        val name = it.name.lowercase()
+        (name.startsWith("assemble") || name.startsWith("bundle")) && name.endsWith("release")
+    }
+    if (releaseBuild && !releaseKeyFile.exists()) {
+        throw GradleException("Falta android/key.properties para firmar la versión de publicación. Consulta PUBLICACION.md.")
     }
 }
 

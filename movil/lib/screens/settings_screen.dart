@@ -150,16 +150,14 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: CustomBottomNav(
-        currentIndex: 4,
+        currentIndex: 0,
         onTap: (int index) {
           const routes = <String>[
             '/home',
             '/missions',
-            '/map',
-            '/progress',
-            '/settings',
+            '/achievements',
+            '/profile',
           ];
-          if (index == 4) return;
           Navigator.of(context).pushReplacementNamed(routes[index]);
         },
       ),

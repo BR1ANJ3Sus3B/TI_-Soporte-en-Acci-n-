@@ -10,6 +10,8 @@ Aplicación Flutter del proyecto educativo ambientado en NovaTech Solutions. Por
 
 ## Pantallas implementadas
 
+- Ayuda técnica: búsqueda de preguntas públicas de Super User mediante Stack Exchange, con enlace a la fuente. No requiere una clave en la aplicación; está sujeta a los límites del proveedor y los resultados suelen estar en inglés.
+
 - Splash e inicio de sesión móvil con Keycloak (Android/iOS).
 - Dashboard, listado y detalle de misiones.
 - Mapa de áreas de NovaTech.

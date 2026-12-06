@@ -3,6 +3,7 @@ import 'package:ti_soporte_accion/services/auth_service.dart';
 import 'package:ti_soporte_accion/theme/app_colors.dart';
 import 'package:ti_soporte_accion/theme/app_typography.dart';
 import 'package:ti_soporte_accion/widgets/nova_panel.dart';
+import 'package:ti_soporte_accion/widgets/social_login_icons.dart';
 
 /// Entrada pública: la cuenta es optativa y el invitado no toca Keycloak.
 class LoginScreen extends StatefulWidget {
@@ -123,6 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       icon: const Icon(Icons.login_rounded),
                       label: const Text('Iniciar sesión'),
                     ),
+                    const SocialLoginIcons(),
                     TextButton(
                       onPressed: _busy
                           ? null

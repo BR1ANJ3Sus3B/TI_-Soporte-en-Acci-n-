@@ -164,16 +164,15 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: CustomBottomNav(
-        currentIndex: 4,
+        currentIndex: 3,
         onTap: (int index) {
           const routes = <String>[
             '/home',
             '/missions',
-            '/map',
-            '/progress',
+            '/achievements',
             '/profile',
           ];
-          if (index != 4) {
+          if (index != 3) {
             Navigator.of(context).pushReplacementNamed(routes[index]);
           }
         },
