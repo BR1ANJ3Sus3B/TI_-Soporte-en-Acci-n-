@@ -1,0 +1,33 @@
+# Prepared configuration only. Creating/syncing a Blueprint can start a deployment.
+# Existing services should be edited manually until remote deployment is authorized.
+services:
+  - type: web
+    name: ti-soporte-api
+    runtime: node
+    repo: https://github.com/BR1ANJ3Sus3B/TI_-Soporte-en-Acci-n-.git
+    branch: main
+    rootDir: api
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health/live
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: MONGODB_URI
+        sync: false
+      - key: KEYCLOAK_ISSUER
+        sync: false
+      - key: KEYCLOAK_AUDIENCE
+        value: ti-soporte-api
+      - key: KEYCLOAK_CLIENT_ID
+        value: ti-soporte-flutter
+      - key: CORS_ORIGINS
+        sync: false
+      - key: LOG_LEVEL
+        value: info
+      - key: METRICS_BEARER_TOKEN
+        generateValue: true

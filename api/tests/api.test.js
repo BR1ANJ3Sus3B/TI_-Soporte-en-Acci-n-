@@ -69,6 +69,19 @@ async function withApi(options, run) {
 }
 
 describe('API REST', () => {
+  it('separa liveness de readiness y no concede CORS a orígenes desconocidos', async () => {
+    await withApi({ models: makeModels(), config, databaseConnection: { readyState: 0 } }, async (base) => {
+      assert.equal((await fetch(`${base}/health/live`)).status, 200);
+      const readiness = await fetch(`${base}/health/ready`);
+      assert.equal(readiness.status, 503);
+      assert.equal((await readiness.json()).database, 'disconnected');
+      const allowed = await fetch(`${base}/health/live`, { headers: { Origin: 'http://localhost:5173' } });
+      assert.equal(allowed.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+      const denied = await fetch(`${base}/health/live`, { headers: { Origin: 'https://untrusted.example.test' } });
+      assert.equal(denied.headers.get('access-control-allow-origin'), null);
+    });
+  });
+
   it('distingue catálogo anónimo de misiones personalizadas y rechaza tokens inválidos', async () => {
     const models = makeModels();
     const mission = { code: 'm01', title: 'Misión', objectives: [], requirements: [] };

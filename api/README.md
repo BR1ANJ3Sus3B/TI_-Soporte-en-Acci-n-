@@ -4,6 +4,13 @@ API Node.js 24 + Express + Mongoose. Flutter, Unity y la PWA acceden a MongoDB
 solo por esta API. La API valida access tokens OIDC de Keycloak y deriva el usuario
 del claim estable `sub`.
 
+## Render y MongoDB Atlas
+
+La configuración verificada, tabla de variables, secretos pendientes y resultados
+de pruebas están en [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md). El Blueprint
+`../render.yaml` prepara solo la API con `rootDir: api`, `npm ci`, `npm start` y
+`/health/live`; su aplicación remota requiere autorización.
+
 ## Estado actual y límites
 
 - `GET /api/v1/profile`, catálogo de misiones, niveles, progreso, especialidades,
@@ -22,20 +29,22 @@ del claim estable `sub`.
 
 ## Keycloak comprobado
 
-El issuer local de discovery fue:
+El discovery local comprobado en esta revisión devuelve:
 
 ```text
-http://localhost:8080/realms/TI%20Soporte%20en%20Acci%C3%B3n
+http://localhost:8080/realms/ti-soporte
 ```
 
-El realm `ti-soporte` no existe en esta instancia. `ti-soporte-flutter` aún no
-está registrado: la solicitud OIDC devuelve `Client not found`. La API necesita
-además un Audience mapper que incluya `KEYCLOAK_AUDIENCE` en los access tokens.
-Consulta `../movil/KEYCLOAK.md`; la API no acepta contraseñas ni `JWT_SECRET` local.
+El realm existe localmente. La validación de access tokens necesita un audience
+mapper que incluya `KEYCLOAK_AUDIENCE`; publicar en Render requiere primero un
+issuer HTTPS público real. Esta tarea no publicó Keycloak ni completó un login
+con una cuenta real. La API no usa un `JWT_SECRET` compartido local.
 
 ## Contrato de API v1
 
-Las rutas `/api/v1/*` requieren `Authorization: Bearer <access_token>`. La API
+El catálogo publicado de misiones, niveles, áreas, logros y guías es público.
+Al enviar Bearer se validan los permisos y se consulta el estado personalizado.
+Perfil, progreso, intentos y administración requieren `Authorization: Bearer <access_token>`. La API
 valida firma RS256, issuer exacto, audiencia y expiración usando JWKS de Keycloak.
 Los roles provienen de `realm_access.roles` y `resource_access[KEYCLOAK_CLIENT_ID].roles`.
 
@@ -55,7 +64,6 @@ Los roles provienen de `realm_access.roles` y `resource_access[KEYCLOAK_CLIENT_I
 | `GET /api/v1/attempts` | Historial de intentos del usuario actual |
 | `GET /api/v1/admin/attempts` | Cola de revisión (rol `administrador`) |
 | `GET /api/v1/admin/users` | Perfiles conocidos, sin contraseñas ni tokens (rol `administrador`) |
-| `GET /api/v1/admin/users` | Perfiles conocidos, sin contraseñas/tokens (rol `administrador`) |
 | `POST /api/v1/admin/attempts/:id/review` | Aprueba/rechaza intento (rol `administrador`) |
 | `POST /api/v1/admin/missions`, `/guides`, `/levels`, `/achievements` | Alta validada (rol `administrador`) |
 
@@ -132,8 +140,10 @@ npm test
 npm run check
 ```
 
-La suite actual contiene 11 pruebas y usa un JWKS local firmado para probar JWT
-(RS256, issuer y audiencia), además de fakes de modelos para probar rutas, permisos
-e idempotencia. La prueba
-con el realm Keycloak real sigue bloqueada mientras falte el cliente móvil y el
-Audience mapper.
+La suite actual contiene 26 pruebas y usa un JWKS local firmado para probar JWT
+(RS256, issuer, audiencia, expiración y subject), además de fakes de modelos para
+probar rutas, CORS, permisos e idempotencia y verificaciones de configuración de
+nube. `npm run smoke:local` prueba arranque y Mongoose con MongoDB local existente
+en una instancia de API aislada, sin crear colecciones ni índices. La prueba de
+Atlas autenticado y JWT real desde Keycloak público sigue pendiente de secretos,
+acceso de red y la publicación autorizada del IdP.

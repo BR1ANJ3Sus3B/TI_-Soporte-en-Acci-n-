@@ -8,6 +8,10 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test",
+    "check:config": "node scripts/check-config.js",
+    "check:services": "node scripts/check-services.js",
+    "metrics:secret": "node scripts/generate-metrics-secret.js",
+    "smoke:local": "node scripts/smoke-local.js",
     "check": "node --check src/server.js && node --test"
   },
   "dependencies": {

@@ -75,4 +75,16 @@ describe('Keycloak JWT validation (local JWKS fixture)', () => {
     await assert.rejects(() => buildToken(issuer, 'another-api')
       .then((token) => verifyAccessToken(token, config)));
   });
+
+  it('rechaza otra firma y tokens sin subject aunque la audiencia sea correcta', async () => {
+    const other = await generateKeyPair('RS256');
+    const build = (key, withSubject) => {
+      let token = new SignJWT({}).setProtectedHeader({ alg: 'RS256', kid: 'local-test-key' })
+        .setIssuer(issuer).setAudience('ti-soporte-api').setIssuedAt().setExpirationTime('2m');
+      if (withSubject) token = token.setSubject('user-123');
+      return token.sign(key);
+    };
+    await assert.rejects(() => build(other.privateKey, true).then((token) => verifyAccessToken(token, config)), { code: 'ERR_JWS_SIGNATURE_VERIFICATION_FAILED' });
+    await assert.rejects(() => build(privateKey, false).then((token) => verifyAccessToken(token, config)), { status: 401 });
+  });
 });
