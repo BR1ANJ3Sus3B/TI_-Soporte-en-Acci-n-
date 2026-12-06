@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 ultimaDireccion = Vector2.down;
 
     private bool corriendo;
+    private int estadoAnimacion;
 
     private void Awake()
     {
@@ -23,8 +24,10 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         // Movimiento con WASD
-        movimiento.x = Input.GetAxisRaw("Horizontal");
-        movimiento.y = Input.GetAxisRaw("Vertical");
+        bool interfazAbierta = (GameUI.Instancia != null && (GameUI.Instancia.DecisionVisible || GameUI.Instancia.BannerVisible)) ||
+            (DialogueRunner.Instancia != null && DialogueRunner.Instancia.Activo);
+        movimiento.x = interfazAbierta ? 0 : Input.GetAxisRaw("Horizontal");
+        movimiento.y = interfazAbierta ? 0 : Input.GetAxisRaw("Vertical");
 
         movimiento = movimiento.normalized;
 
@@ -36,19 +39,23 @@ public class PlayerMovement : MonoBehaviour
         // Indicar si está en movimiento
         bool estaMoviendose = movimiento != Vector2.zero;
 
-        animator.SetBool("IsMoving", estaMoviendose);
-
         if (estaMoviendose)
         {
-            // Actualizar dirección del Blend Tree
-            animator.SetFloat("MoveX", movimiento.x);
-            animator.SetFloat("MoveY", movimiento.y);
-
-            ultimaDireccion = movimiento;
+            // El controlador dispone de estados separados por dirección.
+            ultimaDireccion = Mathf.Abs(movimiento.x) > Mathf.Abs(movimiento.y)
+                ? new Vector2(Mathf.Sign(movimiento.x), 0f)
+                : new Vector2(0f, Mathf.Sign(movimiento.y));
         }
 
-        // Ajustar velocidad de las animaciones
-        animator.speed = corriendo && estaMoviendose ? 1.5f : 1f;
+        string direccion = ultimaDireccion.x < 0 ? "Left" : ultimaDireccion.x > 0 ? "Right" :
+            ultimaDireccion.y > 0 ? "Up" : "Down";
+        string accion = !estaMoviendose ? "Idle" : corriendo ? "Run" : "Walk";
+        int nuevoEstado = Animator.StringToHash("Base Layer.Alex_" + accion + "_" + direccion);
+        if (nuevoEstado != estadoAnimacion)
+        {
+            animator.Play(nuevoEstado);
+            estadoAnimacion = nuevoEstado;
+        }
     }
 
     private void FixedUpdate()
