@@ -1,0 +1,77 @@
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok' localhost:27017/test | grep 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks: [backend]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    command: start-dev --import-realm
+    restart: unless-stopped
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?Define KC_ADMIN_PASSWORD en Docker/.env}
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ../infra/keycloak/realm-import:/opt/keycloak/data/import:ro
+    networks: [backend]
+
+  api:
+    build:
+      context: ../api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "3000"
+      MONGO_URI: mongodb://mongo:27017/ti_soporte_en_accion
+      KEYCLOAK_URL: http://keycloak:8080/realms/ti-soporte
+    depends_on:
+      mongo:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    ports:
+      - "3000:3000"
+    networks: [backend]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    secrets:
+      - metrics_token
+    depends_on:
+      - api
+    networks: [backend]
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.26.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/blackbox_exporter/config.yml
+    volumes:
+      - ./monitoring/blackbox/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+    networks: [backend]
+
+secrets:
+  metrics_token:
+    file: ./secrets/metrics_token
+
+volumes:
+  mongo-data:
+
+networks:
+  backend:
+    name: ti-soporte-backend

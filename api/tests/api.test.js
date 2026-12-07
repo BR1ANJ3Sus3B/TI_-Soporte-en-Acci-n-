@@ -112,7 +112,7 @@ describe('API REST', () => {
       assert.equal((await live.json()).status, 'ok');
 
       const hiddenMetrics = await fetch(`${base}/metrics`);
-      assert.equal(hiddenMetrics.status, 404);
+      assert.equal(hiddenMetrics.status, 401);
       const metrics = await fetch(`${base}/metrics`, {
         headers: { Authorization: 'Bearer metrics-test-token' },
       });

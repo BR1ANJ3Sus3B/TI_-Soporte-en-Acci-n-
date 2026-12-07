@@ -41,6 +41,10 @@ export function createApp({
     response.json({ status: 'ok', service: 'ti-soporte-api' });
   });
 
+  app.get('/health', (_request, response) => {
+    response.json({ status: 'ok', service: 'ti-soporte-api' });
+  });
+
   app.get('/health/ready', (_request, response) => {
     const databaseReady = databaseConnection.readyState === 1;
     response.status(databaseReady ? 200 : 503).json({
@@ -53,7 +57,7 @@ export function createApp({
   app.get('/metrics', async (request, response, next) => {
     try {
       if (!config.metricsBearerToken || request.get('authorization') !== `Bearer ${config.metricsBearerToken}`) {
-        return response.sendStatus(404);
+        return response.sendStatus(401);
       }
       response.set('Content-Type', registry.contentType);
       response.end(await registry.metrics());
