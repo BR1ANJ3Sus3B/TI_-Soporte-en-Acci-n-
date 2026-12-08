@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from 'react';
 import { createGuestStore, type GuestProgress } from './guest-store';
-import { clearSession } from './oidc';
 
 export const endpoint = (name: string) => import.meta.env[`VITE_API_${name}_PATH`] as string | undefined;
 export const apiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '');
@@ -17,7 +16,6 @@ export async function api<T>(path: string, token?: string, signal?: AbortSignal)
     ...(token ? { cache: 'no-store' as const } : {}),
   });
   if (!response.ok) {
-    if (response.status === 401 && token) clearSession();
     throw new ApiError(response.status, response.status === 401 ? 'Tu sesión expiró. Inicia sesión de nuevo.'
       : response.status === 403 ? 'No tienes permiso para esta operación.' : `La API respondió ${response.status}.`);
   }

@@ -1,5 +1,57 @@
 import { expect, test } from '@playwright/test';
 
+test('la tienda muestra las cuatro categorías en móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/tienda');
+  await expect(page.getByRole('heading', { name: 'Hazlo a tu estilo' })).toBeVisible();
+  for (const title of ['Personalización de Alex', 'Objetos decorativos', 'Contenido adicional', 'Anuncios opcionales']) {
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  }
+  await expect(page.getByText('Las categorías son una vista previa', { exact: false })).toBeVisible();
+  await expect(page.locator('.shop-hero img')).toBeVisible();
+  const images = await page.locator('.product-art img').evaluateAll((items) => items.map((item) => item.getAttribute('src')));
+  expect(new Set(images).size).toBe(8);
+  await page.getByRole('button', { name: 'Objetos decorativos', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Planta de escritorio' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Chaqueta NovaTech' })).toHaveCount(0);
+  const product = page.locator('.product-card').filter({ has: page.getByRole('heading', { name: 'Planta de escritorio' }) });
+  await product.getByRole('button', { name: 'Ver detalles' }).click();
+  await expect(product.getByText('Aún no tiene precio', { exact: false })).toBeVisible();
+});
+
+test('la cámara se solicita solo al pulsar y explica si se rechaza el permiso', async ({ page }) => {
+  await page.addInitScript(() => {
+    let calls = 0;
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: async () => { calls++; throw new Error('denied'); } }, configurable: true });
+    Object.defineProperty(window, '__cameraCalls', { get: () => calls });
+  });
+  await page.goto('/taller');
+  expect(await page.evaluate(() => window.__cameraCalls)).toBe(0);
+  await page.getByRole('button', { name: 'Activar cámara' }).click();
+  await expect(page.getByRole('alert')).toContainText('No se pudo abrir la cámara');
+  expect(await page.evaluate(() => window.__cameraCalls)).toBe(1);
+});
+
+test('las vistas por rol no son seleccionables sin una cuenta verificada', async ({ page }) => {
+  await page.goto('/roles/estudiante');
+  await expect(page.getByRole('heading', { name: 'Acceso pendiente' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Vistas por rol' })).toHaveCount(0);
+  await page.goto('/monitoreo');
+  await expect(page.getByRole('heading', { name: 'Acceso restringido' })).toBeVisible();
+});
+
+test('busca misiones y recupera el catálogo al limpiar filtros', async ({ page }) => {
+  await page.goto('/misiones');
+  const search = page.getByRole('searchbox', { name: 'Buscar por palabra clave' });
+  await expect(page.getByText('Misión remota de prueba')).toBeVisible();
+  await search.fill('sin resultados xyz');
+  await expect(page.getByRole('heading', { name: 'No encontramos misiones' })).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('0 misiones encontradas');
+  await page.getByRole('button', { name: 'Limpiar filtros' }).click();
+  await expect(search).toHaveValue('');
+  await expect(page.getByText('Misión remota de prueba')).toBeVisible();
+});
+
 test('opens a remote mission directly, persists visits and clears them durably', async ({ page }) => {
   await page.goto('/misiones/remote-1');
   await expect(page.getByRole('heading', { name: 'Misión remota de prueba' })).toBeVisible();
@@ -15,45 +67,34 @@ test('opens a remote mission directly, persists visits and clears them durably',
   await expect(page.getByText('0 misiones', { exact: true })).toBeVisible();
 });
 
-test('completes PKCE once, returns to the protected route and logs out', async ({ page, request }) => {
-  await page.goto('/perfil');
-  await expect(page).toHaveURL(/\/login\?returnTo=/);
-  await page.getByRole('button', { name: 'Continuar con Keycloak' }).click();
-  await expect(page).toHaveURL(/\/perfil$/);
-  await expect(page.getByRole('heading', { name: 'Perfil verificado' })).toBeVisible();
-  await expect(page.getByText('250', { exact: true })).toBeVisible();
-  const stats = await (await request.get('http://127.0.0.1:4199/test/stats')).json();
-  expect(stats.exchanges.length).toBeGreaterThan(0);
-  expect(stats.exchanges.every((count) => count === 1)).toBe(true);
-  expect(await page.evaluate(() => localStorage.getItem('ti-soporte-session'))).toBeNull();
-  await expect(page.getByRole('link', { name: 'Monitoreo' })).toBeVisible();
-  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
-  await expect(page).toHaveURL(/\/login$/);
-  expect(await page.evaluate(() => sessionStorage.getItem('ti-soporte-session'))).toBeNull();
-});
-
-test('rejects callback state mismatch without creating a session', async ({ page }) => {
-  await page.goto('/inicio');
-  await page.evaluate(() => sessionStorage.setItem('ti-soporte-oidc-transaction', JSON.stringify({
-    state: 'expected', verifier: 'a'.repeat(43), redirectUri: location.origin + '/auth/callback', returnTo: '/perfil', createdAt: Date.now(),
-  })));
-  await page.goto('/auth/callback?code=bad&state=different');
-  await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole('alert')).toContainText('no corresponde');
-  expect(await page.evaluate(() => sessionStorage.getItem('ti-soporte-session'))).toBeNull();
-});
-
-test('expires a session during use and returns a private view to login', async ({ page }) => {
-  await page.addInitScript(() => {
-    if (location.pathname === '/perfil') {
-      const claims = { sub: 'expiring', name: 'Temporal', exp: Date.now() / 1000 + 3, realm_access: { roles: ['jugador'] } };
-      sessionStorage.setItem('ti-soporte-session', JSON.stringify({ accessToken: `header.${btoa(JSON.stringify(claims))}.fixture` }));
-    }
+test('crea una cuenta, conserva la sesión y protege las áreas restringidas', async ({ page }) => {
+  await page.route('https://identitytoolkit.googleapis.com/**', async (route) => {
+    expect(route.request().url()).toContain('accounts:signUp');
+    const body = route.request().postDataJSON();
+    expect(body.email).toBe('persona@example.com');
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ idToken: 'test-token', localId: 'test-id', email: body.email, expiresIn: '3600' }) });
   });
+  await page.goto('/registro');
+  await page.getByLabel('Correo electrónico').fill('persona@example.com');
+  await page.getByLabel('Contraseña').fill('clave123');
+  await page.getByRole('button', { name: 'Crear cuenta' }).click();
+  await expect(page.getByRole('heading', { name: 'persona@example.com' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'persona@example.com' })).toBeVisible();
+  await page.goto('/monitoreo');
+  await expect(page.getByRole('heading', { name: 'Acceso restringido' })).toBeVisible();
   await page.goto('/perfil');
-  await expect(page.getByRole('heading', { name: 'Perfil verificado' })).toBeVisible();
-  await expect(page).toHaveURL(/\/login\?returnTo=/, { timeout: 10000 });
-  expect(await page.evaluate(() => sessionStorage.getItem('ti-soporte-session'))).toBeNull();
+  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+  await expect(page.getByRole('heading', { name: 'Invitado' })).toBeVisible();
+});
+
+test('muestra los errores del registro', async ({ page }) => {
+  await page.route('https://identitytoolkit.googleapis.com/**', route => route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { message: 'EMAIL_EXISTS' } }) }));
+  await page.goto('/registro');
+  await page.getByLabel('Correo electrónico').fill('persona@example.com');
+  await page.getByLabel('Contraseña').fill('clave123');
+  await page.getByRole('button', { name: 'Crear cuenta' }).click();
+  await expect(page.getByRole('alert')).toContainText('Ya existe una cuenta');
 });
 
 test('keeps public content offline and excludes account data from caches', async ({ page, context }) => {
@@ -62,17 +103,12 @@ test('keeps public content offline and excludes account data from caches', async
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Misión remota de prueba' })).toBeVisible();
-  await page.goto('/perfil');
-  await page.getByRole('button', { name: 'Continuar con Keycloak' }).click();
-  await expect(page.getByRole('heading', { name: 'Perfil verificado' })).toBeVisible();
   const requests = await page.evaluate(async () => {
     const all = await Promise.all((await caches.keys()).map(async (key) => (await (await caches.open(key)).keys()).map((r) => ({ url: r.url, auth: r.headers.has('authorization') }))));
     return all.flat();
   });
   expect(requests.some((r) => r.url.includes('/api/v1/missions/remote-1'))).toBe(true);
   expect(requests.some((r) => r.auth || /\/api\/v1\/(profile|progress)/.test(r.url))).toBe(false);
-  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
-  await expect(page).toHaveURL(/\/login$/);
   await context.setOffline(true);
   await page.goto('/misiones/remote-1');
   await expect(page.getByRole('heading', { name: 'Misión remota de prueba' })).toBeVisible();

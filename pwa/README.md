@@ -1,6 +1,6 @@
 # TI: Soporte en Acción · PWA
 
-Aplicación React + TypeScript + Vite para consultar misiones, niveles, guías y logros, conservar actividad local y acceder a perfil/progreso mediante Keycloak y la API REST. El juego Unity se ejecuta fuera de la PWA.
+Aplicación React + TypeScript + Vite para consultar el catálogo público de la API REST y conservar actividad local. La PWA funciona como invitado; la API mantiene protegidos el perfil, el progreso oficial y la administración. El juego Unity se ejecuta fuera de la PWA.
 
 ## Desarrollo
 
@@ -9,28 +9,15 @@ Requiere Node.js 22.18 o superior (recomendado Node.js 24).
 ```powershell
 npm ci
 Copy-Item .env.example .env.local
-# Completar las URLs de API y Keycloak en .env.local.
+# Completar la URL real de la API en .env.local.
 npm run dev
 ```
 
 Vite publica normalmente en `http://localhost:5173`. Reiniciar Vite después de cambiar el entorno. Las variables `VITE_*` son públicas y quedan incorporadas durante el build; nunca incluir secretos en ellas.
 
-## Keycloak
+## Acceso y API
 
-La PWA tiene su propio cliente público `ti-soporte-pwa`, independiente del cliente Flutter:
-
-- Standard flow activado; client authentication, implicit y direct grants desactivados.
-- PKCE S256 obligatorio.
-- Redirect URI exacta: `http://localhost:5173/auth/callback` en desarrollo.
-- Para el servidor incluido: `http://localhost:4173/auth/callback`.
-- Post logout redirect URI: `http://localhost:5173/login` y/o `http://localhost:4173/login`.
-- Web Origins: los orígenes anteriores que realmente se usen.
-- En producción, registrar sus equivalentes HTTPS, sin comodines.
-- Provisionar el scope `ti-soporte-api` con el audience requerido por la API; habilitar los scopes `profile` y `email`.
-- El registro usa el endpoint de registro de Keycloak y depende de que el realm lo permita.
-- Recuperación: la PWA abre Keycloak con el correo sugerido; el usuario selecciona «¿Olvidaste tu contraseña?». El envío requiere recuperación y SMTP configurados en el proveedor.
-
-El callback verifica `state`, antigüedad y redirect URI, consume el código una sola vez y elimina sus parámetros de la URL. El token se conserva en `sessionStorage`; al restaurarlo se vuelven a derivar identidad, roles y expiración. Se reconocen roles del realm y del cliente (`administrador/admin`, `docente/teacher`, `jugador/estudiante/student`). La sesión se cierra localmente al expirar o recibir un 401; el usuario debe iniciar sesión de nuevo. La API valida criptográficamente los tokens y aplica permisos en servidor.
+La PWA abre directamente como invitado y consulta los endpoints públicos de la API. Configura `VITE_API_BASE_URL` con el origen real de la API; en local se usa `http://localhost:3000`. La actividad del invitado permanece en el dispositivo. El perfil, progreso oficial y administración requieren autenticación en el servidor y no están disponibles en esta versión.
 
 ## API y estados de pantalla
 
@@ -39,8 +26,8 @@ Ver [API_CONTRACTS.md](API_CONTRACTS.md). `VITE_API_BASE_URL` representa el orig
 - Misiones, niveles, logros y guías usan la API cuando está configurada.
 - Las consultas públicas admiten contenido local de respaldo, identificado como local; una lista vacía publicada se respeta.
 - El detalle de misión consulta su endpoint por ID y espera la respuesta antes de declarar que no existe.
-- Perfil y progreso usan Bearer y muestran carga/error/ausencia de configuración; no fabrican estadísticas.
-- Monitoreo exige rol administrativo y un endpoint opcional de la API. Se deja vacío en el ejemplo porque el backend actual no lo publica.
+- Perfil y progreso oficial no se consultan sin autenticación; no se fabrican estadísticas.
+- Monitoreo permanece restringido porque requiere rol administrativo.
 
 La API integrada en `.integracion-servicios/api` distingue catálogo anónimo de respuestas personalizadas cuando se envía Authorization y devuelve estas últimas con `Cache-Control: private, no-store`.
 
@@ -79,4 +66,20 @@ npm run test:browser
 npm run build
 ```
 
+Si Chromium no está instalado y Microsoft Edge ya está disponible, se puede
+usar Edge para las pruebas sin descargar otro navegador:
+
+```powershell
+$env:PLAYWRIGHT_BROWSER_CHANNEL = 'msedge'
+npm run test:browser
+Remove-Item Env:PLAYWRIGHT_BROWSER_CHANNEL
+npm run build
+```
+
 Las pruebas unitarias cubren PKCE, callback, roles, expiración, política de caché, persistencia/borrado y el servidor HTTP. Las pruebas Chromium levantan servicios ficticios locales en `4199` y la PWA en `4183`, y comprueban acceso, retorno, expiración, logout, misiones remotas, offline, exclusión de datos privados y navegación móvil. No usan cuentas reales. Las dependencias de compilación y pruebas están fijadas y se instalan mediante el lockfile.
+
+### Acceso con Firebase
+
+Configura `VITE_FIREBASE_API_KEY` con la clave pública de la aplicación web del proyecto Firebase. Activa el proveedor de correo y contraseña en Firebase Authentication y reinicia Vite después de cambiar las variables. El registro y el inicio de sesión requieren conexión. La sesión dura hasta que caduca el token (normalmente una hora) o se cierra la pestaña; vuelve a iniciar sesión cuando expire.
+
+El inicio de sesión todavía no asigna roles ni autoriza peticiones privadas a la API. La sincronización de progreso y la recuperación de contraseña siguen pendientes. Antes de habilitar funciones con permisos, el servidor debe verificar los tokens y asignar los roles de forma segura.

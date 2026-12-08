@@ -10,7 +10,7 @@ const result = spawnSync(process.execPath, [fileURLToPath(new URL('../node_modul
     VITE_API_ACHIEVEMENTS_PATH: '/api/v1/achievements', VITE_API_GUIDES_PATH: '/api/v1/guides',
     VITE_API_PROFILE_PATH: '/api/v1/profile', VITE_API_PROGRESS_PATH: '/api/v1/progress',
     VITE_API_MONITORING_PATH: '',
-    VITE_KEYCLOAK_ISSUER: 'http://127.0.0.1:4199/realms/test', VITE_KEYCLOAK_CLIENT_ID: 'test-pwa',
+    VITE_FIREBASE_API_KEY: 'test-public-key',
   },
 });
 if (result.status !== 0) process.exit(result.status ?? 1);

@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { NavLink, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { Award, BookOpen, CircleUserRound, CloudOff, Download, Gauge, Home, LogIn, Map, Menu, MonitorCog, Network, Settings as SettingsIcon, ShieldCheck, Target, X } from 'lucide-react';
+import { NavLink, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { ArrowRight, Award, BookOpen, CircleUserRound, CloudOff, Download, Gauge, Home, Map, Menu, MonitorCog, Network, Search, Settings as SettingsIcon, ShieldCheck, ShoppingBag, Target, X } from 'lucide-react';
+import { CameraTool } from './camera-tool';
+import { Shop } from './shop';
 import { useAuth } from './auth';
-import { safeReturnTo } from './auth-core';
-import { useAchievements, useGuides, useLevels, useMission, useMissions, useProfile, useProgress, useResource, type Guide } from './catalog';
+import { useAchievements, useGuides, useLevels, useMission, useMissions, useProgress, useResource, type Guide } from './catalog';
 import type { Mission } from './domain';
 import { clearGuest, endpoint, markViewed, restoreGuest, useGuest } from './lib';
 import { useInstall } from './install';
-import { AboutSoftwareScreen, AboutTeamScreen, LoadingScreen, LockedAccountScreen, LoginScreen, RecoveryScreen, SplashScreen, UnlockCodeScreen } from './onboarding';
+import { AboutSoftwareScreen, AboutTeamScreen, LoadingScreen, LoginScreen, LockedAccountScreen, RecoveryScreen, RegistrationScreen, SplashScreen, UnlockCodeScreen } from './onboarding';
 
-const nav = [['/inicio', 'Inicio', Home], ['/misiones', 'Misiones', Target], ['/mapa', 'Mapa', Map], ['/progreso', 'Progreso', Gauge], ['/logros', 'Logros', Award], ['/guias', 'Guías', BookOpen]] as const;
+const nav = [['/inicio', 'Inicio', Home], ['/misiones', 'Misiones', Target], ['/mapa', 'Mapa', Map], ['/progreso', 'Progreso', Gauge], ['/logros', 'Logros', Award], ['/guias', 'Guías', BookOpen], ['/tienda', 'Tienda', ShoppingBag]] as const;
 const mobileNav = [['/inicio', 'Inicio', Home], ['/misiones', 'Misiones', Target], ['/logros', 'Logros', Award], ['/perfil', 'Perfil', CircleUserRound]] as const;
 
 function Shell({ children }: { children: ReactNode }) {
@@ -58,9 +59,8 @@ function Shell({ children }: { children: ReactNode }) {
 
 function Brand() { return <NavLink className="brand" to="/inicio"><span className="brand-mark"><Network /></span><span>TI: <b>Soporte</b><small>EN ACCIÓN · NOVATECH</small></span></NavLink>; }
 function UserMenu() {
-  const { user, ready } = useAuth();
-  return user ? <NavLink className="user" to="/perfil"><CircleUserRound /><span>{user.name}</span></NavLink>
-    : <NavLink className="button ghost" to="/login"><LogIn size={16} />{ready ? 'Iniciar sesión' : 'Comprobando sesión…'}</NavLink>;
+  const { user } = useAuth();
+  return <NavLink className="user" to={user ? "/perfil" : "/login"}><CircleUserRound /><span>{user ? "Mi perfil" : "Acceder"}</span></NavLink>;
 }
 function Page({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return <div className="page"><div className="page-title"><p className="eyebrow">TI: SOPORTE EN ACCIÓN</p><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>{children}</div>;
@@ -83,23 +83,25 @@ function Dashboard() {
   const missions = useMissions();
   const progress = useProgress();
   return <Page title="Centro de aprendizaje" subtitle="Tu misión es aprender a resolver con seguridad.">
-    <div className="notice"><BookOpen />{user ? `Sesión de ${user.name}. Las estadísticas oficiales se consultan en la API.` : 'Exploras como invitado. El avance local no otorga XP ni recompensas oficiales.'}</div>
-    <div className="stats"><Stat label="Misiones exploradas" value={String(guest.viewed.length)} detail="actividad local" /><Stat label="XP oficial" value={progress.data ? String(progress.data.xp) : '—'} detail={user ? 'verificada en API' : 'inicia sesión'} /><Stat label="Nivel verificado" value={progress.data ? String(progress.data.level) : '—'} detail={user ? 'cuenta actual' : 'inicia sesión'} /></div>
+    <section className="dashboard-hero" aria-label="Bienvenida"><div><span className="hero-kicker">CENTRO DE OPERACIONES · NOVATECH</span><h2>Tu próxima misión comienza aquí</h2><p>Explora incidentes, consulta guías y sigue aprendiendo a tu ritmo.</p><NavLink className="button" to="/misiones">Explorar misiones <ArrowRight size={17} /></NavLink></div><div className="hero-emblem" aria-hidden="true"><ShieldCheck size={64} /><span>SOPORTE<br />EN ACCIÓN</span></div></section>
+    <div className="notice"><BookOpen />{user ? `Sesión de ${user.name}. La sincronización de progreso todavía no está configurada.` : 'Exploras como invitado. El avance local no otorga XP ni recompensas oficiales.'}</div>
+    <div className="stats"><Stat label="Misiones exploradas" value={String(guest.viewed.length)} detail="actividad local" /><Stat label="XP oficial" value={progress.data ? String(progress.data.xp) : '—'} detail={user ? 'verificada en API' : 'no disponible'} /><Stat label="Nivel verificado" value={progress.data ? String(progress.data.level) : '—'} detail={user ? 'cuenta actual' : 'no disponible'} /></div>
     {user && <PrivateNotice loading={progress.loading} error={progress.error} available={Boolean(progress.data)} />}
     <section className="section"><div className="section-head"><h2>Misiones disponibles</h2><NavLink to="/misiones">Ver catálogo</NavLink></div><ResourceNotice {...missions} /><MissionGrid missions={missions.data.filter((m) => m.status === 'Disponible')} /></section>
-    <section className="section"><h2>Accesos rápidos</h2><div className="quick"><NavLink to="/mapa"><Map />Mapa de niveles</NavLink><NavLink to="/guias"><BookOpen />Guías de apoyo</NavLink><NavLink to="/ajustes"><SettingsIcon />Privacidad y almacenamiento</NavLink></div></section>
+    <section className="section"><h2>Accesos rápidos</h2><div className="quick"><NavLink to="/mapa"><Map />Mapa de niveles</NavLink><NavLink to="/guias"><BookOpen />Guías de apoyo</NavLink><NavLink to="/taller"><Target />Taller de práctica</NavLink></div></section>
   </Page>;
 }
 function MissionGrid({ missions }: { missions: Mission[] }) {
-  return missions.length ? <div className="grid">{missions.map((mission) => <NavLink className="card mission" to={`/misiones/${encodeURIComponent(mission.id)}`} key={mission.id}><div className="tag">{mission.category}</div><h3>{mission.title}</h3><p>{mission.description}</p><footer><span>{mission.duration}</span><b className={`status ${mission.status.replace(' ', '')}`}>{mission.status}</b></footer></NavLink>)}</div> : <p>No hay misiones para esta selección.</p>;
+  return missions.length ? <div className="grid">{missions.map((mission) => <NavLink className="card mission" to={`/misiones/${encodeURIComponent(mission.id)}`} key={mission.id}><div className="mission-top"><span className="tag">{mission.category}</span><b className={`status ${mission.status.replace(' ', '')}`}>{mission.status}</b></div><h3>{mission.title}</h3><p>{mission.description}</p><footer><span>{mission.duration} · {mission.difficulty}</span><span className="mission-action">Ver misión <ArrowRight size={15} /></span></footer></NavLink>)}</div> : <div className="card empty"><Search size={30} aria-hidden="true" /><h2>No encontramos misiones</h2><p>Prueba otra búsqueda o cambia la categoría.</p></div>;
 }
 function Missions() {
   const resource = useMissions();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('Todas');
   const categories = ['Todas', ...new Set(resource.data.map((mission) => mission.category))];
-  const list = useMemo(() => resource.data.filter((mission) => (filter === 'Todas' || mission.category === filter) && `${mission.title} ${mission.description}`.toLowerCase().includes(query.toLowerCase())), [resource.data, query, filter]);
-  return <Page title="Misiones" subtitle="Catálogo educativo publicado y contenido local de respaldo."><ResourceNotice {...resource} /><div className="filters"><input aria-label="Buscar misiones" placeholder="Buscar misión" value={query} onChange={(e) => setQuery(e.target.value)} /><div>{categories.map((category) => <button aria-pressed={filter === category} className={filter === category ? 'selected' : ''} onClick={() => setFilter(category)} key={category}>{category}</button>)}</div></div><MissionGrid missions={list} /></Page>;
+  const list = useMemo(() => resource.data.filter((mission) => (filter === 'Todas' || mission.category === filter) && `${mission.title} ${mission.description}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [resource.data, query, filter]);
+  const hasFilters = Boolean(query.trim()) || filter !== 'Todas';
+  return <Page title="Misiones" subtitle="Encuentra un desafío y prepárate para resolverlo."><ResourceNotice {...resource} /><section className="mission-filters" aria-label="Filtros de misiones"><label htmlFor="mission-search">Buscar por palabra clave</label><div className="search-field"><Search size={19} aria-hidden="true" /><input id="mission-search" type="search" placeholder="Ej. conexión, soporte o seguridad" value={query} onChange={(e) => setQuery(e.target.value)} /></div><div className="filter-row"><div className="category-filters" aria-label="Categorías">{categories.map((category) => <button type="button" aria-pressed={filter === category} className={filter === category ? 'selected' : ''} onClick={() => setFilter(category)} key={category}>{category}</button>)}</div>{hasFilters && <button type="button" className="clear-filters" onClick={() => { setQuery(''); setFilter('Todas'); }}>Limpiar filtros</button>}</div></section><p className="results-count" role="status">{resource.loading ? 'Buscando misiones…' : `${list.length} ${list.length === 1 ? 'misión encontrada' : 'misiones encontradas'}`}</p><MissionGrid missions={list} /></Page>;
 }
 function MissionDetail() {
   const { id } = useParams();
@@ -119,7 +121,7 @@ function Progress() {
   const { user } = useAuth();
   const resource = useProgress();
   return <Page title="Progreso" subtitle="Actividad local y resultados oficiales de tu cuenta."><div className="stats"><Stat label="Actividad local" value={`${guest.viewed.length} misiones`} detail={guest.updatedAt ? new Date(guest.updatedAt).toLocaleDateString('es-MX') : 'sin actividad'} /><Stat label="XP acumulada" value={resource.data ? String(resource.data.xp) : '—'} detail="verificada en API" /><Stat label="Misiones oficiales" value={resource.data ? String(resource.data.completedMissionIds.length) : '—'} detail="completadas" /></div>
-    {user ? <PrivateNotice loading={resource.loading} error={resource.error} available={Boolean(resource.data)} /> : <NavLink className="button" to="/login?returnTo=/progreso">Inicia sesión para consultar tu progreso</NavLink>}
+    {user ? <PrivateNotice loading={resource.loading} error={resource.error} available={Boolean(resource.data)} /> : <p className="notice">El progreso oficial requiere autenticación en la API y no está disponible en esta versión.</p>}
     <section className="card"><CloudOff /><h2>Actividad de este dispositivo</h2><p>Las consultas como invitado se guardan localmente. No se convierten en resultados oficiales ni se envían como XP al servidor.</p></section>
   </Page>;
 }
@@ -137,19 +139,9 @@ function GuideDetail() {
   const resource = useResource<Guide | null>(id && path ? `${path}/${encodeURIComponent(id)}` : undefined, null);
   return <Page title={resource.data?.title ?? 'Guía educativa'}><ResourceNotice {...resource} />{resource.data ? <section className="card"><p className="guide-content">{resource.data.content ?? resource.data.description}</p></section> : !resource.loading && <p>Esta guía no está disponible. Conéctate para consultarla por primera vez.</p>}<NavLink to="/guias">Volver a las guías</NavLink></Page>;
 }
-function RequireSession({ children, role }: { children: ReactNode; role?: string }) {
-  const { ready, user, hasRole } = useAuth();
-  const location = useLocation();
-  if (!ready) return <Page title="Comprobando sesión"><p role="status">Espera un momento…</p></Page>;
-  if (!user) return <Navigate to={`/login?returnTo=${encodeURIComponent(location.pathname)}`} replace />;
-  if (role && !hasRole(role)) return <Page title="Acceso restringido"><p role="alert">Tu cuenta no tiene permisos para esta sección.</p></Page>;
-  return children;
-}
 function Profile() {
   const { user, logout } = useAuth();
-  const resource = useProfile();
-  const [error, setError] = useState<string | null>(null);
-  return <Page title="Mi perfil" subtitle="Información de tu propia sesión y datos de la API."><PrivateNotice loading={resource.loading} error={resource.error} available={Boolean(resource.data)} /><section className="card profile"><CircleUserRound size={55} /><div><h2>{resource.data?.name ?? user?.name}</h2><p>{resource.data?.email ?? user?.email ?? 'Correo no compartido'}</p><div className="roles">{user?.roles.map((role) => <span key={role}>{role}</span>)}</div></div><button className="button ghost" onClick={() => void logout().catch(() => setError('La sesión local terminó, pero no se pudo abrir el cierre de sesión del proveedor.'))}>Cerrar sesión</button></section>{error && <p role="alert">{error}</p>}{resource.data && <div className="stats"><Stat label="Nivel" value={String(resource.data.level)} detail="oficial" /><Stat label="XP" value={String(resource.data.xp)} detail="oficial" /><Stat label="Misiones completadas" value={String(resource.data.missionsCompleted)} detail="verificadas" /></div>}</Page>;
+  return <Page title="Mi perfil" subtitle="Información de tu cuenta."><section className="card profile"><CircleUserRound size={55} /><div><h2>{user ? user.email : 'Invitado'}</h2><p>{user ? 'Cuenta conectada. La asignación de roles y la sincronización de progreso aún no están configuradas.' : 'Inicia sesión para acceder a tu cuenta.'}</p></div>{user ? <button className="button ghost" onClick={() => void logout()}>Cerrar sesión</button> : <NavLink className="button" to="/login">Iniciar sesión</NavLink>}</section><NavLink to="/progreso">Ver actividad local</NavLink></Page>;
 }
 function Settings() {
   const [message, setMessage] = useState<string | null>(null);
@@ -161,21 +153,10 @@ function Settings() {
     setMessage(persisted ? 'Actividad local borrada y cambio guardado.' : 'Actividad borrada de esta sesión. El almacenamiento está bloqueado y el cambio no pudo persistirse.');
     setClearing(false);
   }
-  return <Page title="Ajustes" subtitle="Controla la experiencia local de este dispositivo."><div className="grid"><section className="card"><Download /><h2>Instalar aplicación</h2>{install ? <button className="button" onClick={() => void install().catch(() => setMessage('No se pudo abrir la instalación. Usa el menú de tu navegador.'))}>Instalar PWA</button> : <p>Usa «Instalar aplicación» en el menú del navegador. En iPhone o iPad, abre Compartir → Añadir a pantalla de inicio.</p>}</section><section className="card"><ShieldCheck /><h2>Privacidad</h2><p>No se guardan contraseñas. El token permanece en sessionStorage durante esta pestaña y se elimina al expirar o cerrar sesión. Las respuestas privadas no se guardan en la caché PWA.</p></section><section className="card"><BookOpen /><h2>Almacenamiento local</h2><p>Se conservan las misiones exploradas en este navegador.</p><button className="button ghost" disabled={clearing} onClick={() => void erase()}>{clearing ? 'Borrando…' : 'Borrar actividad local'}</button></section></div>{message && <p className="notice" role="status">{message}</p>}<NavLink to="/sobre-software">Sobre el software</NavLink></Page>;
+  return <Page title="Ajustes" subtitle="Controla la experiencia local de este dispositivo."><div className="grid"><section className="card"><Download /><h2>Instalar aplicación</h2>{install ? <button className="button" onClick={() => void install().catch(() => setMessage('No se pudo abrir la instalación. Usa el menú de tu navegador.'))}>Instalar PWA</button> : <p>Usa «Instalar aplicación» en el menú del navegador. En iPhone o iPad, abre Compartir → Añadir a pantalla de inicio.</p>}</section><section className="card"><ShieldCheck /><h2>Privacidad</h2><p>La actividad de invitado se guarda en este dispositivo. La PWA consulta únicamente datos públicos de la API.</p></section><section className="card"><BookOpen /><h2>Almacenamiento local</h2><p>Se conservan las misiones exploradas en este navegador.</p><button className="button ghost" disabled={clearing} onClick={() => void erase()}>{clearing ? 'Borrando…' : 'Borrar actividad local'}</button></section></div>{message && <p className="notice" role="status">{message}</p>}<NavLink to="/sobre-software">Sobre el software</NavLink></Page>;
 }
-type MonitoringStatus = { status: string; [key: string]: unknown };
-function Monitoring() {
-  const { token } = useAuth();
-  const resource = useResource<MonitoringStatus | null>(endpoint('MONITORING'), null, token, Boolean(token));
-  return <Page title="Centro de monitoreo"><PrivateNotice loading={resource.loading} error={resource.error} available={Boolean(resource.data)} />{resource.data && <section className="card"><h2>Estado del servicio</h2><pre>{JSON.stringify(resource.data, null, 2)}</pre></section>}{!endpoint('MONITORING') && <p>La API todavía no publica un endpoint de monitoreo autorizado.</p>}</Page>;
-}
-function Callback() {
-  const { ready, user } = useAuth();
-  if (!ready) return <main className="public-shell"><p role="status">Validando el acceso seguro…</p></main>;
-  return <Navigate to={user ? safeReturnTo(sessionStorage.getItem('ti-soporte-return-to')) : '/login'} replace />;
-}
-function Help() { return <Page title="Ayuda"><section className="card"><h2>Cómo usar la plataforma</h2><p>Consulta misiones y guías sin cuenta. Inicia sesión para consultar resultados oficiales de la API. Para recuperar tu contraseña, abre el acceso de Keycloak y selecciona «¿Olvidaste tu contraseña?».</p><NavLink to="/recuperar-cuenta">Acceso y recuperación</NavLink></section></Page>; }
-function Workshop() { return <Page title="Taller de práctica"><section className="card"><h2>Práctica desde el videojuego</h2><p>La PWA permite consultar objetivos y resultados; la ejecución de actividades se realiza en Unity.</p><NavLink to="/misiones">Ver misiones</NavLink></section></Page>; }
+function Help() { return <Page title="Ayuda"><section className="card"><h2>Cómo usar la plataforma</h2><p>Consulta misiones y guías de la API. Tu actividad se guarda en este dispositivo; los datos oficiales de cuenta no están disponibles.</p><NavLink to="/misiones">Ver misiones</NavLink></section></Page>; }
+function Workshop() { return <Page title="Taller de práctica" subtitle="Herramientas para observar y documentar un incidente."><div className="grid"><CameraTool /><section className="card"><h2>Práctica desde el videojuego</h2><p>La PWA permite consultar objetivos y resultados; la ejecución de actividades se realiza en Unity.</p><NavLink to="/misiones">Ver misiones</NavLink></section></div></Page>; }
 function Offline() { return <Page title="Sin conexión"><section className="card"><CloudOff /><p>El contenido local y las respuestas públicas guardadas están disponibles. Conéctate para consultar tu cuenta o abrir contenido remoto por primera vez.</p><NavLink to="/inicio">Ir al inicio</NavLink></section></Page>; }
 function NotFound() { return <Page title="Ruta no encontrada"><p>Esta pantalla no existe.</p><NavLink className="button" to="/inicio">Ir al inicio</NavLink></Page>; }
 
@@ -183,9 +164,9 @@ export function App() {
   useEffect(() => { void restoreGuest(); }, []);
   return <Routes>
     <Route path="/" element={<Navigate to="/splash" replace />} />
-    <Route path="/auth/callback" element={<Callback />} />
+    <Route path="/auth/callback" element={<Navigate to="/inicio" replace />} />
     <Route path="/splash" element={<SplashScreen />} /><Route path="/cargando" element={<LoadingScreen />} />
-    <Route path="/login" element={<LoginScreen />} /><Route path="/acceso-anterior" element={<Navigate to="/login" replace />} />
+    <Route path="/login" element={<LoginScreen />} /><Route path="/registro" element={<RegistrationScreen />} /><Route path="/acceso-anterior" element={<Navigate to="/login" replace />} />
     <Route path="/recuperar-cuenta" element={<RecoveryScreen />} /><Route path="/cuenta-bloqueada" element={<LockedAccountScreen />} /><Route path="/desbloquear-cuenta" element={<UnlockCodeScreen />} />
     <Route path="/sobre-software" element={<AboutSoftwareScreen />} /><Route path="/sobre-equipo" element={<AboutTeamScreen />} />
     <Route path="*" element={<Shell><Routes>
@@ -194,8 +175,10 @@ export function App() {
       <Route path="/guias" element={<Guides />} /><Route path="/guias/:id" element={<GuideDetail />} /><Route path="/recursos" element={<Navigate to="/guias" replace />} />
       <Route path="/equipo" element={<Navigate to="/sobre-equipo" replace />} /><Route path="/ayuda" element={<Help />} /><Route path="/taller" element={<Workshop />} />
       <Route path="/progreso" element={<Progress />} /><Route path="/logros" element={<Achievements />} />
-      <Route path="/perfil" element={<RequireSession><Profile /></RequireSession>} /><Route path="/ajustes" element={<Settings />} />
-      <Route path="/monitoreo" element={<RequireSession role="administrador"><Monitoring /></RequireSession>} />
+      <Route path="/tienda" element={<Shop />} />
+      <Route path="/roles/:roleId" element={<Page title="Acceso pendiente"><p>Las pantallas por rol estarán disponibles cuando se configure el inicio de sesión y se verifiquen los permisos de tu cuenta.</p></Page>} /><Route path="/roles" element={<Navigate to="/inicio" replace />} />
+      <Route path="/perfil" element={<Profile />} /><Route path="/ajustes" element={<Settings />} />
+      <Route path="/monitoreo" element={<Page title="Acceso restringido"><p>El monitoreo requiere autenticación de administrador en la API.</p></Page>} />
       <Route path="/offline" element={<Offline />} /><Route path="*" element={<NotFound />} />
     </Routes></Shell>} />
   </Routes>;
