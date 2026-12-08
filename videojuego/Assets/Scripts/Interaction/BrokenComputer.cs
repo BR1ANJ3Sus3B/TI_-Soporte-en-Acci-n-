@@ -24,13 +24,22 @@ public class BrokenComputer : InteractableBase
     public Estado EstadoActual { get; private set; } = Estado.Apagada;
     public bool CableConectado { get; private set; }
 
+    private string textoPersonalizado;
+
     /// <summary>Lo dispara el jugador al pulsar E frente al equipo.</summary>
     public event Action AlInteractuar;
 
-    public override string TextoInteraccion =>
-        EstadoActual == Estado.Encendida
+    public override string TextoInteraccion => !string.IsNullOrEmpty(textoPersonalizado)
+        ? textoPersonalizado
+        : EstadoActual == Estado.Encendida
             ? "Revisar la computadora (en línea)"
             : "Revisar la computadora reportada";
+
+    /// <summary>Permite que la misión cambie la etiqueta según el caso que se investiga.</summary>
+    public void EstablecerTextoInteraccion(string texto)
+    {
+        textoPersonalizado = texto;
+    }
 
     protected override void OnEnable()
     {

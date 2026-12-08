@@ -31,7 +31,7 @@ public class MainMenuController : MonoBehaviour
     }
     public void CargarNivel01()
     {
-        Mission01ElPrimerIncidente.RepetirAlEntrar = true;
+        Mision01ElPrimerDia.RepetirAlEntrar = true;
         Cargar(escenaJuego);
     }
     public void CargarNivel02() => Cargar("02_ProblemasDeHardware");
@@ -116,8 +116,8 @@ public class MainMenuController : MonoBehaviour
     public void ConfiguracionRapida() => Ajustes();
     public void Perfil() => MostrarAviso("PERFIL", "Tu progreso se guarda en este dispositivo.");
     public void CerrarAviso() { if (aviso != null) aviso.SetActive(false); }
-    public void AlternarMusica() { if (musica != null) musica.mute = !musica.mute; }
-    public void AlternarSonido() { AudioListener.pause = !AudioListener.pause; }
+    public void AlternarMusica() { AudioManager.AlternarMusica(); }
+    public void AlternarSonido() { AudioManager.AlternarSonido(); }
     public void Salir() => Application.Quit();
 
     private void MostrarAviso(string titulo, string texto)

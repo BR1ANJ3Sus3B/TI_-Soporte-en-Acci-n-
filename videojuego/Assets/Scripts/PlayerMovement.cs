@@ -6,14 +6,26 @@ public class PlayerMovement : MonoBehaviour
     public float velocidadCaminar = 3f;
     public float velocidadCorrer = 5f;
 
+    [Tooltip("Aceleración con la que Alex alcanza la velocidad de marcha.")]
+    public float aceleracion = 45f;
+
+    [Header("Pasos")]
+    public float intervaloPasoCaminar = 0.42f;
+    public float intervaloPasoCorrer = 0.30f;
+
     private Rigidbody2D rb;
     private Animator animator;
 
     private Vector2 movimiento;
     private Vector2 ultimaDireccion = Vector2.down;
+    private Vector2 velocidadActual;
 
     private bool corriendo;
     private int estadoAnimacion;
+    private float pasoTemporizador;
+
+    /// <summary>Última dirección cardinal hacia la que mira Alex; la cámara la usa para adelantar la vista.</summary>
+    public Vector2 DireccionActual => ultimaDireccion;
 
     private void Awake()
     {
@@ -24,7 +36,8 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         // Movimiento con WASD
-        bool interfazAbierta = (GameUI.Instancia != null && (GameUI.Instancia.DecisionVisible || GameUI.Instancia.BannerVisible)) ||
+        bool interfazAbierta = (GameUI.Instancia != null &&
+            (GameUI.Instancia.DecisionVisible || GameUI.Instancia.BannerVisible || GameUI.Instancia.PanelVisible)) ||
             (DialogueRunner.Instancia != null && DialogueRunner.Instancia.Activo);
         movimiento.x = interfazAbierta ? 0 : Input.GetAxisRaw("Horizontal");
         movimiento.y = interfazAbierta ? 0 : Input.GetAxisRaw("Vertical");
@@ -47,6 +60,21 @@ public class PlayerMovement : MonoBehaviour
                 : new Vector2(0f, Mathf.Sign(movimiento.y));
         }
 
+        // Pasos: el ritmo cambia al correr para que el sonido acompañe el movimiento.
+        if (estaMoviendose && !interfazAbierta)
+        {
+            pasoTemporizador -= Time.deltaTime;
+            if (pasoTemporizador <= 0f)
+            {
+                AudioManager.Paso();
+                pasoTemporizador = corriendo ? intervaloPasoCorrer : intervaloPasoCaminar;
+            }
+        }
+        else
+        {
+            pasoTemporizador = 0.08f;
+        }
+
         string direccion = ultimaDireccion.x < 0 ? "Left" : ultimaDireccion.x > 0 ? "Right" :
             ultimaDireccion.y > 0 ? "Up" : "Down";
         string accion = !estaMoviendose ? "Idle" : corriendo ? "Run" : "Walk";
@@ -64,9 +92,16 @@ public class PlayerMovement : MonoBehaviour
             ? velocidadCorrer
             : velocidadCaminar;
 
+        // Pequeña rampa de aceleración: el arranque y la frenada dejan de ser instantáneos.
+        velocidadActual = Vector2.MoveTowards(
+            velocidadActual,
+            movimiento * velocidad,
+            aceleracion * Time.fixedDeltaTime
+        );
+
         rb.MovePosition(
             rb.position +
-            movimiento * velocidad * Time.fixedDeltaTime
+            velocidadActual * Time.fixedDeltaTime
         );
     }
 }

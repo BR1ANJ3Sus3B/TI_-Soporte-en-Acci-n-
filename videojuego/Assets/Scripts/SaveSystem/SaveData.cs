@@ -10,9 +10,12 @@ public class SaveData
 {
     public int version = 1;
     public int xp;
+    public int reputacion;
     public List<string> insignias = new List<string>();
     public List<string> misionesCompletadas = new List<string>();
     public List<string> objetivos = new List<string>();
+    public List<TicketData> tickets = new List<TicketData>();
+    public List<ItemInventario> inventario = new List<ItemInventario>();
     public string misionActiva = "";
     public string ultimoGuardado = "";
 }

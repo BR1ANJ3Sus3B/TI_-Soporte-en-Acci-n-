@@ -16,6 +16,7 @@ public class ProgressService : MonoBehaviour
 
     public SaveData Datos => datos;
     public int Xp => datos != null ? datos.xp : 0;
+    public int Reputacion => datos != null ? datos.reputacion : 0;
     public int InsigniasCount => datos?.insignias?.Count ?? 0;
     public int MisionesCompletadasCount => datos?.misionesCompletadas?.Count ?? 0;
 
@@ -48,6 +49,8 @@ public class ProgressService : MonoBehaviour
         if (datos.insignias == null) datos.insignias = new List<string>();
         if (datos.misionesCompletadas == null) datos.misionesCompletadas = new List<string>();
         if (datos.objetivos == null) datos.objetivos = new List<string>();
+        if (datos.tickets == null) datos.tickets = new List<TicketData>();
+        if (datos.inventario == null) datos.inventario = new List<ItemInventario>();
         if (datos.misionActiva == null) datos.misionActiva = "";
     }
 
@@ -92,6 +95,13 @@ public class ProgressService : MonoBehaviour
     {
         if (cantidad <= 0) return;
         datos.xp += cantidad;
+        Guardar();
+    }
+
+    public void OtorgarReputacion(int cantidad)
+    {
+        if (cantidad <= 0) return;
+        datos.reputacion += cantidad;
         Guardar();
     }
 

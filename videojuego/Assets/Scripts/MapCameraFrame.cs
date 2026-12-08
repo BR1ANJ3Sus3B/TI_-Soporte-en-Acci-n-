@@ -9,15 +9,21 @@ public sealed class MapCameraFrame : MonoBehaviour
     [SerializeField] private Vector2 mapSize = new Vector2(45f, 31f);
     [SerializeField, Min(0.1f)] private float zoomSize = 6.5f;
     [SerializeField, Min(0f)] private float followSmoothing = 0.18f;
+    [Tooltip("Cuánto adelanta la vista hacia donde camina Alex.")]
+    [SerializeField, Min(0f)] private float adelantoMirada = 1.1f;
+    [SerializeField, Min(0f)] private float suavizadoMirada = 3.5f;
 
     private Camera mapCamera;
     private Vector3 velocity;
+    private Vector2 adelantoActual;
+    private PlayerMovement jugador;
 
     private void Awake()
     {
         mapCamera = GetComponent<Camera>();
         mapCamera.orthographic = true;
         mapCamera.orthographicSize = zoomSize;
+        jugador = target != null ? target.GetComponent<PlayerMovement>() : null;
         transform.position = FocusPoint();
     }
 
@@ -25,6 +31,10 @@ public sealed class MapCameraFrame : MonoBehaviour
     {
         mapCamera.orthographic = true;
         mapCamera.orthographicSize = zoomSize;
+
+        var direccion = jugador != null ? jugador.DireccionActual : Vector2.zero;
+        adelantoActual = Vector2.MoveTowards(
+            adelantoActual, direccion * adelantoMirada, suavizadoMirada * Time.unscaledDeltaTime);
 
         var desired = FocusPoint();
         transform.position = followSmoothing <= 0f
@@ -35,6 +45,7 @@ public sealed class MapCameraFrame : MonoBehaviour
     private Vector3 FocusPoint()
     {
         Vector2 focus = target != null ? (Vector2)target.position : mapCenter;
+        focus += adelantoActual;
 
         float halfHeight = zoomSize;
         float halfWidth = halfHeight * Mathf.Max(mapCamera.aspect, 0.01f);

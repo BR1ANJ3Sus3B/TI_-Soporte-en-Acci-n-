@@ -16,17 +16,22 @@ public class GameBootstrap : MonoBehaviour
     [SerializeField] private PowerCable cable;
     [SerializeField] private NpcInteractable martin;
     [SerializeField] private SecretRoomDoor paredFalsa;
+    [SerializeField] private NpcInteractable sofia;
+    [SerializeField] private TecladoSofia teclado;
+    [SerializeField] private ObjetoExaminable recepcion;
 
     void Awake()
     {
         Asegurar<ProgressService>("Progreso");
         Asegurar<MissionService>("Misiones");
+        Asegurar<TicketService>("Tickets");
+        Asegurar<InventoryService>("Inventario");
         Asegurar<DialogueRunner>("Dialogos");
         Asegurar<GameUI>("Interfaz");
 
-        var mision = gameObject.GetComponent<Mission01ElPrimerIncidente>();
-        if (mision == null) mision = gameObject.AddComponent<Mission01ElPrimerIncidente>();
-        mision.Configurar(mision01, computadora, cable, martin, paredFalsa);
+        var mision = gameObject.GetComponent<Mision01ElPrimerDia>();
+        if (mision == null) mision = gameObject.AddComponent<Mision01ElPrimerDia>();
+        mision.Configurar(mision01, computadora, cable, martin, paredFalsa, sofia, teclado, recepcion);
     }
 
     private T Asegurar<T>(string nombre) where T : Component

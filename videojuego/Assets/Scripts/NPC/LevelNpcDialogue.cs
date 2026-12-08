@@ -50,14 +50,15 @@ public class LevelNpcDialogue : MonoBehaviour
         // si aún queda trabajo pendiente, sin reiniciar el progreso guardado.
         if (iniciaMision && estadoAnterior == MissionStatus.EnProgreso &&
             !MissionWorkstation.TareaCompletada(misionId))
-            MissionWorkstation.CrearSiNoExiste(misionId, transform.position + new Vector3(3f, -2f, 0f));
+            MissionWorkstation.CrearSiNoExiste(misionId,
+                MissionWorkstation.AnclaDe(misionId, transform.position + new Vector3(3f, -2f, 0f)));
 
         if (!string.IsNullOrEmpty(misionId) && misiones != null && iniciaMision &&
             estadoAnterior == MissionStatus.NoIniciada)
         {
             misiones.EstablecerEstado(misionId, MissionStatus.EnProgreso);
             MissionWorkstation.CrearSiNoExiste(misionId,
-                transform.position + new Vector3(3f, -2f, 0f));
+                MissionWorkstation.AnclaDe(misionId, transform.position + new Vector3(3f, -2f, 0f)));
             if (GameUI.Instancia != null)
                 GameUI.Instancia.MostrarObjetivo(TituloMision(), ObjetivoMision());
         }

@@ -54,6 +54,22 @@ public sealed class MissionWorkstation : InteractableBase
         equipo.indicadorInteraccion.enabled = false;
     }
 
+    /// <summary>
+    /// Punto del mapa donde se monta el equipo de cada misión. Mantiene el objeto
+    /// dentro de su área temática del edificio (taller de hardware, laboratorio de
+    /// redes) en lugar de aparecer junto al NPC que asigna la tarea.
+    /// </summary>
+    public static Vector3 AnclaDe(string idMision, Vector3 porDefecto)
+    {
+        switch (idMision)
+        {
+            case "M02": return new Vector3(-3.5f, 12.5f, 0f);  // Oficina N1: taller de hardware
+            case "M03": return new Vector3(19.5f, 13.5f, 0f);  // Hall NE: laboratorio de redes
+            case "M04": return new Vector3(19.5f, 11.5f, 0f);  // Hall NE: área de servidores
+            default: return porDefecto;
+        }
+    }
+
     public static bool TareaCompletada(string idMision)
     {
         return ProgressService.Instancia != null &&
