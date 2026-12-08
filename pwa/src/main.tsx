@@ -9,7 +9,17 @@ import './styles.css';
 
 const updateServiceWorker = registerSW({
   onNeedRefresh() {
-    if (confirm('Hay una actualización disponible. ¿Actualizar ahora?')) void updateServiceWorker(true);
+    // Apply the update without interrupting a form or activity in the foreground.
+    if (document.visibilityState === 'hidden') void updateServiceWorker(true);
+    else {
+      const applyWhenHidden = () => {
+        if (document.visibilityState === 'hidden') {
+          document.removeEventListener('visibilitychange', applyWhenHidden);
+          void updateServiceWorker(true);
+        }
+      };
+      document.addEventListener('visibilitychange', applyWhenHidden);
+    }
   },
   onRegisterError(error) { console.error('No se pudo activar el modo sin conexión.', error); },
 });

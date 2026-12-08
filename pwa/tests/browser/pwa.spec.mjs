@@ -127,3 +127,130 @@ test('mobile navigation has an accessible focus trap and Escape restores focus',
   await expect(open).toBeFocused();
   await expect(open).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('las pantallas principales se adaptan al ancho móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ['/login', '/registro', '/recuperar-cuenta', '/cuenta-bloqueada', '/desbloquear-cuenta', '/sobre-software', '/sobre-equipo', '/inicio', '/misiones', '/misiones/remote-1', '/mapa', '/progreso', '/logros', '/guias', '/perfil', '/ajustes', '/tienda', '/taller', '/ayuda']) {
+    await page.goto(path);
+    await expect(page.locator('h1').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `Desbordamiento en ${path}`).toBe(true);
+  }
+});
+
+test('el detalle aprovecha el ancho disponible en escritorio', async ({ page }) => {
+  await page.setViewportSize({ width: 1720, height: 900 });
+  await page.goto('/misiones/remote-1');
+  await expect(page.getByRole('heading', { name: 'Misión remota de prueba' })).toBeVisible();
+  const widths = await page.evaluate(() => ({ content: document.querySelector('.page').getBoundingClientRect().width, available: document.querySelector('.app main').getBoundingClientRect().width }));
+  expect(widths.content / widths.available).toBeGreaterThan(0.9);
+});
+
+test('solicita recuperación de contraseña sin revelar si existe la cuenta', async ({ page }) => {
+  await page.route('https://identitytoolkit.googleapis.com/**', async route => {
+    expect(route.request().url()).toContain('accounts:sendOobCode');
+    expect(route.request().postDataJSON()).toMatchObject({ requestType: 'PASSWORD_RESET', email: 'persona@example.com' });
+    await route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { message: 'EMAIL_NOT_FOUND' } }) });
+  });
+  await page.goto('/recuperar-cuenta');
+  await page.getByLabel('Correo electrónico').fill('persona@example.com');
+  await page.getByRole('button', { name: 'Enviar instrucciones' }).click();
+  await expect(page.getByRole('status')).toContainText('Si existe una cuenta');
+});
+
+test('vuelve a consultar la API al recuperar la conexión', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/api/v1/missions', async route => {
+    requests++;
+    if (requests === 1) await route.abort('failed');
+    else await route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'reconnected', title: 'Misión recuperada', description: 'Prueba', category: 'Redes', difficulty: 'Básica', duration: '10 min', status: 'Disponible', level: 1, objectives: [], requirements: [] }]) });
+  });
+  await page.goto('/misiones');
+  await expect(page.getByRole('alert')).toContainText('No se pudo conectar con la API');
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect(page.getByText('Misión recuperada')).toBeVisible();
+});
+
+test('ajustes reconoce cuando la PWA ya está instalada', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = window.matchMedia.bind(window);
+    window.matchMedia = query => query === '(display-mode: standalone)' ? { matches: true, media: query, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; } } : original(query);
+  });
+  await page.goto('/ajustes');
+  await expect(page.getByText('La aplicación está instalada en este dispositivo.')).toBeVisible();
+});
+
+test('consulta paquetes en OSV.dev y muestra resultados verificables', async ({ page }) => {
+  await page.route('https://api.osv.dev/v1/query', async route => {
+    expect(route.request().postDataJSON()).toEqual({ package: { name: 'lodash', ecosystem: 'npm' } });
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ vulns: [{ id: 'GHSA-1234-5678-9012', summary: 'Aviso de prueba', modified: '2025-01-01T00:00:00Z' }] }) });
+  });
+  await page.goto('/seguridad');
+  await page.getByLabel('Nombre del paquete').fill('lodash');
+  await page.getByRole('button', { name: 'Revisar' }).click();
+  await expect(page.getByText('Aviso de seguridad 1')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ver detalles' })).toHaveAttribute('href', 'https://osv.dev/vulnerability/GHSA-1234-5678-9012');
+});
+
+test('la consulta de seguridad explica si no hay conexión', async ({ page }) => {
+  await page.route('https://api.osv.dev/v1/query', route => route.abort('failed'));
+  await page.goto('/seguridad');
+  await page.getByLabel('Nombre del paquete').fill('lodash');
+  await page.getByRole('button', { name: 'Revisar' }).click();
+  await expect(page.getByRole('alert')).toContainText('No se pudo conectar');
+});
+
+test('muestra insignias con su estado real y requisitos', async ({ page }) => {
+  await page.route('**/api/v1/achievements', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'badge-1', title: 'Primer paso', description: 'Aprende soporte', criteriaDescription: 'Completar una misión', xp: 10, unlocked: false }]) }));
+  await page.goto('/logros');
+  await expect(page.getByRole('heading', { name: 'Mis insignias' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Primer paso' })).toBeVisible();
+  await expect(page.getByText('○ Pendiente')).toBeVisible();
+  await expect(page.getByText('Completar una misión')).toBeVisible();
+});
+
+test('muestra opciones sociales y oculta el acceso invitado en login', async ({ page }) => {
+  await page.goto('/login');
+  await expect(page.getByRole('button', { name: 'Continuar con Google' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /GitHub/ })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /Facebook/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /LinkedIn/ })).toBeDisabled();
+  await expect(page.getByRole('link', { name: 'Continuar como invitado' })).toHaveCount(0);
+  await page.goto('/registro');
+  await expect(page.getByRole('button', { name: 'Continuar con Google' })).toBeVisible();
+});
+
+test('guarda visitas pendientes por cuenta y las envía al reconectarse', async ({ page }) => {
+  await page.route('https://identitytoolkit.googleapis.com/**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ idToken: 'firebase-test-token', localId: 'user-1', email: 'persona@example.com', expiresIn: '3600' }) }));
+  let attempts = 0;
+  await page.route('https://firestore.googleapis.com/**', async route => {
+    if (route.request().method() === 'PATCH') {
+      attempts++;
+      expect(route.request().headers().authorization).toBe('Bearer firebase-test-token');
+      expect(route.request().url()).toContain('/users/user-1/views/remote-1');
+      if (attempts === 1) return route.abort('failed');
+      return route.fulfill({ contentType: 'application/json', body: '{}' });
+    }
+    return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ documents: [] }) });
+  });
+  await page.goto('/registro');
+  await page.getByLabel('Correo electrónico').fill('persona@example.com');
+  await page.getByLabel('Contraseña').fill('clave123');
+  await page.getByRole('button', { name: 'Crear cuenta' }).click();
+  await expect.poll(() => page.evaluate(() => Boolean(sessionStorage.getItem('ti-soporte-firebase-session')))).toBe(true);
+  await page.goto('/misiones/remote-1');
+  await expect.poll(() => attempts).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('ti-soporte-vistas-pendientes:user-1'))).toContain('remote-1');
+  await expect.poll(() => page.evaluate(() => new Promise((resolve, reject) => {
+    const open = indexedDB.open('ti-soporte-background-views');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const request = db.transaction('jobs').objectStore('jobs').get('user-1:remote-1');
+      request.onsuccess = () => { db.close(); resolve(Boolean(request.result)); };
+      request.onerror = () => reject(request.error);
+    };
+  }))).toBe(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect.poll(() => attempts).toBeGreaterThan(1);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('ti-soporte-vistas-pendientes:user-1'))).toBe('[]');
+});

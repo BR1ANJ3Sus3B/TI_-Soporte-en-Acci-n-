@@ -9,3 +9,11 @@ export function useInstall() {
   const event = useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, () => pending);
   return event ? async () => { await event.prompt(); await event.userChoice; pending = null; notify(); } : null;
 }
+
+export function useInstalled() {
+  const query = window.matchMedia('(display-mode: standalone)');
+  return useSyncExternalStore(
+    (listener) => { query.addEventListener('change', listener); window.addEventListener('appinstalled', listener); return () => { query.removeEventListener('change', listener); window.removeEventListener('appinstalled', listener); }; },
+    () => query.matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone),
+  );
+}

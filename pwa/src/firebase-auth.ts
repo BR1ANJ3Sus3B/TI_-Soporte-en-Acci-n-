@@ -1,4 +1,6 @@
 import type { Session } from './auth-core';
+import { initializeApp, getApps, getApp } from '@firebase/app';
+import { getAuth, initializeAuth, GoogleAuthProvider, GithubAuthProvider, FacebookAuthProvider, OAuthProvider, signInWithPopup, signOut, inMemoryPersistence, browserPopupRedirectResolver } from '@firebase/auth';
 
 const apiKey = import.meta.env.VITE_FIREBASE_API_KEY as string | undefined;
 const sessionKey = 'ti-soporte-firebase-session';
@@ -47,3 +49,64 @@ export function restoreFirebaseSession(): Session | null {
 }
 
 export function clearFirebaseSession() { try { sessionStorage.removeItem(sessionKey); } catch { /* Sin almacenamiento disponible. */ } }
+
+export async function requestPasswordReset(email: string): Promise<void> {
+  if (!apiKey) throw new Error('El acceso no está configurado.');
+  let response: Response;
+  try {
+    response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requestType: 'PASSWORD_RESET', email: email.trim() }),
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch { throw new Error('No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.'); }
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({})) as FirebaseResponse;
+    const code = data.error?.message?.split(' : ')[0];
+    // Do not disclose whether an email has an account.
+    if (code === 'EMAIL_NOT_FOUND') return;
+    if (code === 'INVALID_EMAIL') throw new Error('Escribe un correo válido.');
+    if (code === 'TOO_MANY_ATTEMPTS_TRY_LATER') throw new Error('Demasiados intentos. Espera antes de volver a intentar.');
+    throw new Error('No se pudo solicitar la recuperación. Inténtalo de nuevo.');
+  }
+}
+
+export type SocialProvider = 'google' | 'github' | 'facebook' | 'linkedin';
+export const socialEnabled: Record<SocialProvider, boolean> = {
+  google: true,
+  github: import.meta.env.VITE_AUTH_GITHUB_ENABLED === 'true',
+  facebook: import.meta.env.VITE_AUTH_FACEBOOK_ENABLED === 'true',
+  linkedin: /^oidc\.[a-zA-Z0-9._-]+$/.test(import.meta.env.VITE_AUTH_LINKEDIN_PROVIDER_ID ?? ''),
+};
+export async function authenticateSocial(providerName: SocialProvider): Promise<Session> {
+  const authDomain = import.meta.env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined;
+  const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID as string | undefined;
+  const appId = import.meta.env.VITE_FIREBASE_APP_ID as string | undefined;
+  if (!apiKey || !authDomain || !projectId || !appId || !socialEnabled[providerName]) throw new Error('Este método de acceso aún no está configurado.');
+  try {
+    const exists = getApps().length > 0;
+    const app = exists ? getApp() : initializeApp({ apiKey, authDomain, projectId, appId });
+    const auth = exists ? getAuth(app) : initializeAuth(app, { persistence: inMemoryPersistence, popupRedirectResolver: browserPopupRedirectResolver });
+    const provider = providerName === 'google' ? new GoogleAuthProvider() : providerName === 'github' ? new GithubAuthProvider() : providerName === 'facebook' ? new FacebookAuthProvider() : new OAuthProvider(import.meta.env.VITE_AUTH_LINKEDIN_PROVIDER_ID as string);
+    if (providerName === 'linkedin') { provider.addScope('openid'); provider.addScope('profile'); provider.addScope('email'); }
+    const result = await signInWithPopup(auth, provider);
+    const token = await result.user.getIdTokenResult();
+    const email = result.user.email ?? '';
+    const session: Session = { accessToken: token.token, expiresAt: Date.parse(token.expirationTime), user: { id: result.user.uid, username: email || result.user.uid, name: result.user.displayName || email || 'Usuario', email, roles: [], role: null } };
+    try { sessionStorage.setItem(sessionKey, JSON.stringify(session)); } catch { /* La sesión permanece en memoria. */ }
+    return session;
+  } catch (error) {
+    const code = (error as { code?: string })?.code;
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') throw new Error('Cerraste la ventana de acceso antes de terminar.', { cause: error });
+    if (code === 'auth/popup-blocked') throw new Error('El navegador bloqueó la ventana de acceso. Permite ventanas emergentes e inténtalo de nuevo.', { cause: error });
+    if (code === 'auth/unauthorized-domain') throw new Error('Este dominio aún no está autorizado en Firebase.', { cause: error });
+    if (code === 'auth/account-exists-with-different-credential') throw new Error('Ya existe una cuenta con este correo usando otro método de acceso.', { cause: error });
+    if (code === 'auth/network-request-failed') throw new Error('No se pudo conectar. Revisa tu conexión.', { cause: error });
+    throw new Error('No se pudo iniciar sesión con este proveedor. Revisa la configuración e inténtalo de nuevo.', { cause: error });
+  }
+}
+
+
+export async function clearFirebaseProviderSession() {
+  if (getApps().length) await signOut(getAuth(getApp()));
+}

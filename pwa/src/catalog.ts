@@ -8,6 +8,12 @@ export function useResource<T>(path: string | undefined, fallback: T, token?: st
   const configured = Boolean(enabled && apiBase && path);
   const key = `${configured}:${path ?? ''}:${token ?? ''}`;
   const [result, setResult] = useState<(Resource<T> & { key: string }) | null>(null);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const refresh = () => setRetry((value) => value + 1);
+    window.addEventListener('online', refresh);
+    return () => window.removeEventListener('online', refresh);
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     if (!configured || !path) {
@@ -16,10 +22,10 @@ export function useResource<T>(path: string | undefined, fallback: T, token?: st
     void api<T>(path, token, controller.signal).then((data) => {
       if (!controller.signal.aborted) setResult({ key, data, loading: false, error: null, source: 'api' });
     }).catch((reason: unknown) => {
-      if (!controller.signal.aborted) setResult({ key, data: fallback, loading: false, error: reason instanceof Error ? reason.message : 'No se pudieron consultar los datos.', source: 'local' });
+      if (!controller.signal.aborted) setResult({ key, data: fallback, loading: false, error: reason instanceof TypeError ? 'No se pudo conectar con la API.' : reason instanceof Error ? reason.message : 'No se pudieron consultar los datos.', source: 'local' });
     });
     return () => controller.abort();
-  }, [path, fallback, token, configured, key]);
+  }, [path, fallback, token, configured, key, retry]);
   // Never show data belonging to a previous session while an effect is being cleaned up.
   return configured && result?.key === key ? result : { data: fallback, loading: configured, error: null, source: 'local' };
 }
