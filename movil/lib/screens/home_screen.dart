@@ -111,6 +111,8 @@ class HomeScreen extends StatelessWidget {
                         _QuickLink(icon: Icons.insights_rounded, title: 'Mi progreso', subtitle: 'Revisa tus avances', route: '/progress'),
                         const SizedBox(height: 10),
                         _QuickLink(icon: Icons.support_agent_rounded, title: 'Ayuda técnica', subtitle: 'Busca soluciones de la comunidad', route: '/technical-search'),
+                        const SizedBox(height: 10),
+                        const _RoleExplorer(),
                       ],
                     ),
                   ),
@@ -136,6 +138,52 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _RoleExplorer extends StatefulWidget {
+  const _RoleExplorer();
+
+  @override
+  State<_RoleExplorer> createState() => _RoleExplorerState();
+}
+
+class _RoleExplorerState extends State<_RoleExplorer> {
+  static const _roles = <String, String>{
+    'Estudiante/Jugador': 'Explora misiones y consulta tu progreso.',
+    'Docente/Evaluador': 'Seguimiento y evaluación del aprendizaje.',
+    'Administrador': 'Administración de usuarios y servicios.',
+    'Editor de contenido': 'Gestión del contenido educativo.',
+    'Institución educativa': 'Visión institucional del aprendizaje.',
+  };
+  String _selected = 'Estudiante/Jugador';
+
+  @override
+  Widget build(BuildContext context) => NovaPanel(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text('Explora los roles', style: AppTypography.heading(17)),
+        const SizedBox(height: 8),
+        Text('Vista informativa: cambiar esta opción no modifica los permisos de tu cuenta.',
+            style: AppTypography.label(12)),
+        const SizedBox(height: 14),
+        DropdownButtonFormField<String>(
+          initialValue: _selected,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Rol de la vista'),
+          items: _roles.keys.map((role) => DropdownMenuItem<String>(
+            value: role,
+            child: Text(role, overflow: TextOverflow.ellipsis),
+          )).toList(),
+          onChanged: (role) {
+            if (role != null) setState(() => _selected = role);
+          },
+        ),
+        const SizedBox(height: 12),
+        Text(_roles[_selected]!, style: AppTypography.body(13, color: AppColors.textSecondary)),
+      ],
+    ),
+  );
 }
 
 class _QuickLink extends StatelessWidget {

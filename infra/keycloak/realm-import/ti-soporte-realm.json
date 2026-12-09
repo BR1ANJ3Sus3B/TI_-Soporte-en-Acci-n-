@@ -17,7 +17,7 @@
   "quickLoginCheckMilliSeconds": 1000,
   "maxFailureWaitSeconds": 900,
   "defaultRole": { "name": "default-roles-ti-soporte", "composite": true, "clientRole": false, "composites": { "realm": ["jugador"] } },
-  "roles": { "realm": [ { "name": "jugador", "description": "Usuario educativo básico", "composite": false, "clientRole": false } ] },
+  "roles": { "realm": [ { "name": "jugador", "description": "Usuario educativo básico", "composite": false, "clientRole": false }, { "name": "docente", "description": "Docente o evaluador", "composite": false, "clientRole": false } ] },
   "clientScopes": [
     {
       "name": "ti-soporte-api",

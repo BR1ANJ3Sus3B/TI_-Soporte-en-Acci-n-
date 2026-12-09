@@ -33,6 +33,18 @@ void main() {
     expect(find.byType(TextFormField), findsNWidgets(4));
   });
 
+  testWidgets('avisa antes de enviar cuando falta la URL de la API',
+      (tester) async {
+    final service = RegistrationService(api: ApiClient(baseUrl: ''));
+    await tester.pumpWidget(
+      MaterialApp(home: RegistrationScreen(service: service)),
+    );
+    expect(find.textContaining('Falta API_BASE_URL'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.widgetWithText(
+      FilledButton, 'Crear cuenta')).onPressed, isNull);
+    service.dispose();
+  });
+
   for (final success in [true, false]) {
     testWidgets('formulario envía API y confirma solo al aceptar: $success', (
       tester,

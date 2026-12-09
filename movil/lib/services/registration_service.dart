@@ -3,6 +3,7 @@ import 'package:ti_soporte_accion/services/api_client.dart';
 class RegistrationService {
   RegistrationService({ApiClient? api}) : _api = api ?? ApiClient();
   final ApiClient _api;
+  String? get configurationIssue => _api.configurationIssue;
   static bool validEmail(String value) =>
       value.trim().length <= 254 &&
       RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value.trim());

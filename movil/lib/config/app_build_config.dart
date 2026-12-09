@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// Compile-time configuration passed by Flutter's `--dart-define` options.
 abstract final class AppBuildConfig {
+  static const firebaseApiKey = String.fromEnvironment('FIREBASE_API_KEY');
   static const keycloakIssuer = String.fromEnvironment('KEYCLOAK_ISSUER');
   static const keycloakClientId = String.fromEnvironment('KEYCLOAK_CLIENT_ID');
   static const keycloakAllowHttp = bool.fromEnvironment('KEYCLOAK_ALLOW_HTTP');
