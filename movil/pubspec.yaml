@@ -63,6 +63,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icons/Soporte en Acción Pixelado.png
+    - assets/art/landing-alex.png
   fonts:
     - family: SpaceGrotesk
       fonts:

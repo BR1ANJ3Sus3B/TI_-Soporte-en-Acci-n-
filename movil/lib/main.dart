@@ -5,6 +5,7 @@ import 'package:ti_soporte_accion/screens/achievement_detail_screen.dart';
 import 'package:ti_soporte_accion/screens/achievements_screen.dart';
 import 'package:ti_soporte_accion/screens/home_screen.dart';
 import 'package:ti_soporte_accion/screens/login_screen.dart';
+import 'package:ti_soporte_accion/screens/landing_screen.dart';
 import 'package:ti_soporte_accion/screens/map_screen.dart';
 import 'package:ti_soporte_accion/screens/mission_detail_screen.dart';
 import 'package:ti_soporte_accion/screens/missions_screen.dart';
@@ -52,6 +53,7 @@ class TiSoporteApp extends StatelessWidget {
         RegistrationScreen.routeName: (_) => const RegistrationScreen(),
         SplashScreen.routeName: (_) => const SplashScreen(),
         LoginScreen.routeName: (_) => const LoginScreen(),
+        LandingScreen.routeName: (_) => const LandingScreen(),
         HomeScreen.routeName: (_) => const HomeScreen(),
         MissionsScreen.routeName: (_) => const MissionsScreen(),
         MissionDetailScreen.routeName: (_) => const MissionDetailScreen(),

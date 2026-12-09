@@ -3,7 +3,7 @@ import 'package:ti_soporte_accion/services/auth_service.dart';
 import 'package:ti_soporte_accion/theme/app_colors.dart';
 import 'package:ti_soporte_accion/theme/app_typography.dart';
 
-/// Pantalla inicial de NovaTech; conserva el flujo automático hacia login.
+/// Pantalla inicial de NovaTech, seguida de la portada pública.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -37,11 +37,7 @@ class _SplashScreenState extends State<SplashScreen>
       await Future<void>.delayed(const Duration(milliseconds: 700));
     }
     if (!mounted) return;
-    Navigator.of(context).pushReplacementNamed(
-      (AuthService.instance.isAuthenticated || AuthService.instance.isGuest)
-          ? '/home'
-          : '/login',
-    );
+    Navigator.of(context).pushReplacementNamed('/landing');
   }
 
   @override

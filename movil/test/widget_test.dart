@@ -5,6 +5,6 @@ void main() {
   testWidgets('TiSoporteApp build smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(const TiSoporteApp());
     await tester.pumpAndSettle(const Duration(seconds: 3));
-    expect(find.text('TI: Soporte en Acción'), findsWidgets);
+    expect(find.text('Conviértete en el héroe del soporte TI'), findsOneWidget);
   });
 }
