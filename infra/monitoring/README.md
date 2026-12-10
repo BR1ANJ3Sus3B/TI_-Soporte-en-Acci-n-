@@ -18,6 +18,18 @@ Estas capturas corresponden al monitoreo ejecutado localmente el 9 de diciembre 
 
 ![Gráfica de errores y registros locales de Loki](evidencias/grafana-errores-loki.jpg)
 
+**Destinos de Prometheus:** las capturas muestran el estado de las consultas configuradas y la conexión a las métricas de la API en Render. `UP` indica que Prometheus pudo ejecutar la consulta; para las pruebas HTTP, el resultado de disponibilidad se consulta en el tablero general.
+
+![Destinos de servicios en Prometheus](evidencias/prometheus-servicios.jpg)
+
+![Destino de métricas de la API en Prometheus](evidencias/prometheus-api.jpg)
+
+**Reglas de alerta:** las reglas se evalúan y en el momento de la captura no estaban disparadas. Todavía no hay un receptor configurado para enviar notificaciones.
+
+![Reglas de alerta en Prometheus](evidencias/prometheus-alertas.jpg)
+
+No hay evidencias de monitoreo directo de MongoDB Atlas, Firebase, aplicaciones móviles o costos, ni de registros de Render en Loki: esas integraciones todavía están pendientes.
+
 ## Preparar
 
 1. Inicia Docker Desktop y espera a que su motor esté activo.
