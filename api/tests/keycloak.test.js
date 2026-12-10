@@ -3,7 +3,13 @@ import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { after, before, describe, it } from 'node:test';
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose';
-import { verifyAccessToken } from '../src/middleware/authenticate.js';
+import { firebaseRoles, verifyAccessToken } from '../src/middleware/authenticate.js';
+
+it('limita los roles Firebase a claims autorizados y asigna jugador por defecto', () => {
+  assert.deepEqual(firebaseRoles({}), ['jugador']);
+  assert.deepEqual(firebaseRoles({ app_roles: ['docente', 'administrador', 'desconocido', 'docente'] }), ['docente', 'administrador']);
+  assert.deepEqual(firebaseRoles({ app_roles: 'administrador' }), ['jugador']);
+});
 
 describe('Keycloak JWT validation (local JWKS fixture)', () => {
   let server;

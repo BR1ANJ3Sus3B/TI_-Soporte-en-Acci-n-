@@ -3,6 +3,8 @@ import mongoose from 'mongoose';
 const ProgressSchema = new mongoose.Schema({
   subject: { type: String, required: true, unique: true, index: true },
   xp: { type: Number, min: 0, default: 0 },
+  shopSpentXp: { type: Number, min: 0, default: 0 },
+  shopItems: [{ type: String, trim: true }],
   level: { type: Number, min: 1, default: null },
   // No se calcula sin una regla de subida de nivel acordada/configurada.
   nextLevelXp: { type: Number, min: 1, default: null },

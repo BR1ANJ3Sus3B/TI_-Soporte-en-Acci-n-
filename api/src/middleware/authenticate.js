@@ -49,6 +49,13 @@ export function rolesFromClaims(claims, clientId = env.keycloakClientId) {
   return [...roles];
 }
 
+// Firebase custom claims are issued by the trusted identity provider, never by the client.
+export function firebaseRoles(claims) {
+  const allowed = new Set(['jugador', 'estudiante', 'docente', 'administrador', 'editor', 'institucion']);
+  const configured = Array.isArray(claims?.app_roles) ? claims.app_roles.filter((role) => typeof role === 'string' && allowed.has(role)) : [];
+  return configured.length ? [...new Set(configured)] : ['jugador'];
+}
+
 export function createAuthenticate({ verifier = verifyAccessToken, config = env } = {}) {
   return async function authenticate(request, _response, next) {
     const match = /^Bearer\s+([^\s]+)$/i.exec(request.get('authorization') ?? '');
@@ -58,7 +65,7 @@ export function createAuthenticate({ verifier = verifyAccessToken, config = env 
       request.auth = {
         subject: claims.iss === `https://securetoken.google.com/${config.firebaseProjectId}` ? `firebase:${claims.sub}` : claims.sub,
         claims,
-        roles: rolesFromClaims(claims, config.keycloakClientId),
+        roles: claims.iss === `https://securetoken.google.com/${config.firebaseProjectId}` ? firebaseRoles(claims) : rolesFromClaims(claims, config.keycloakClientId),
       };
       return next();
     } catch (error) {

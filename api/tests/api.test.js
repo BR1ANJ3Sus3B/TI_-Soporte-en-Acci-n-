@@ -68,6 +68,31 @@ async function withApi(options, run) {
   }
 }
 
+it('canjea puntos de forma atómica sin permitir duplicados ni precios del cliente', async () => {
+  const models = makeModels();
+  const state = { xp: 150, shopSpentXp: 0, shopItems: [] };
+  models.Progress.findOneAndUpdate = async (filter, update) => {
+    if (!update.$inc) return state;
+    assert.equal(filter.subject, claims.sub);
+    const item = update.$addToSet.shopItems;
+    const price = update.$inc.shopSpentXp;
+    assert.equal(price, 100);
+    assert.ok(filter.$expr);
+    if (state.shopItems.includes(item) || state.xp - state.shopSpentXp < price) return null;
+    state.shopSpentXp += price; state.shopItems.push(item);
+    return state;
+  };
+  await withApi({ models, verifier: async () => claims, config }, async (base) => {
+    const headers = { Authorization: 'Bearer test', 'Content-Type': 'application/json' };
+    const buy = (body) => fetch(`${base}/api/v1/shop/purchase`, { method: 'POST', headers, body: JSON.stringify(body) });
+    assert.equal((await buy({ item: 'jacket', price: 0 })).status, 400);
+    assert.equal((await buy({ item: 'jacket' })).status, 200);
+    assert.equal((await buy({ item: 'jacket' })).status, 409);
+    assert.equal(state.xp, 150);
+    assert.equal(state.shopSpentXp, 100);
+  });
+});
+
 describe('API REST', () => {
   it('expone liveness y métricas sin sesión', async () => {
     await withApi({ models: makeModels(), config }, async (base) => {
