@@ -47,6 +47,10 @@ export function observeHttpRequests(request, response, next) {
     const duration = Number(process.hrtime.bigint() - start) / 1e9;
     httpRequests.inc(labels);
     httpDuration.observe(labels, duration);
+    // Sólo se registran rutas normalizadas y tiempos: nunca tokens, cuerpo o parámetros.
+    if (normalizedRoute !== '/metrics') {
+      console.log(JSON.stringify({ event: 'http_request', ...labels, duration_ms: Math.round(duration * 1000) }));
+    }
   });
   next();
 }

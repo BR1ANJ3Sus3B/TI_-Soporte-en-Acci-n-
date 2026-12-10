@@ -1,0 +1,19 @@
+groups:
+  - name: ti-soporte
+    rules:
+      - alert: ServicioHttpNoDisponible
+        expr: probe_success{job="servicios-http"} == 0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: Un servicio no responde correctamente por HTTP
+          description: Revisa el servicio y la conexión de red local.
+      - alert: TiSoporteApiDown
+        expr: up{job="ti-soporte-api"} == 0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: La API no responde a Prometheus
+          description: Revisa el servicio en Render y el token de métricas.
