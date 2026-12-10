@@ -13,6 +13,8 @@ Se conserva también el [resumen original de bocetos a lápiz](recursos/vista_ge
 
 ## Abrir los entregables
 
+- [**Galería actualizada: mockups, wireframes y sketches con el estilo de la app móvil**](revision-movil/index.html). Las vistas estructurales se generan en el navegador a partir de la misma composición; no sustituyen los PNG originales. Las pantallas que no se identificaron en Flutter se marcan como propuestas y los datos son ilustrativos.
+
 - [**Navegación de sketches: 20 pantallas y cinco roles**](wireframes/navegacion.html). Pulsa los controles del teléfono en modo interactivo o usa las acciones laterales con los bocetos originales. Incluye historial, volver, reiniciar y navegación anterior/siguiente. Comprobación en navegador: `node scripts/verificar_roles.cjs --navegacion`.
 - [**20 wireframes P01–P20: galería y PNG individuales**](wireframes/index.html) · [Descargar ZIP](wireframes/wireframes-20.zip)
 - [**Wireframes de inicio por rol: jugador, docente, administrador, editor e institución**](wireframes/index.html)
