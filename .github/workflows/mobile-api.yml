@@ -1,0 +1,124 @@
+name: API y móvil - pruebas y despliegue
+
+on:
+  push:
+    branches: [feature/mobile-flutter]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy_api:
+        description: Desplegar la API verificada en Render
+        required: true
+        type: boolean
+        default: false
+      build_mobile_release:
+        description: Generar paquete Android firmado
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-api-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run check
+
+  movil:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: movil
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Compilar APK de prueba
+        run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-sin-configuracion
+          path: movil/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy-api:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_api && github.ref == 'refs/heads/feature/mobile-flutter'
+    needs: [api, movil]
+    runs-on: ubuntu-latest
+    environment: produccion-api
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Desplegar el commit verificado y comprobar estado
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ vars.RENDER_API_SERVICE_ID }}
+          DEPLOY_COMMIT: ${{ github.sha }}
+          API_HEALTH_URL: https://ti-soporte-api-movil.onrender.com/health/ready
+        run: node scripts/deploy-render.mjs
+
+  release-android:
+    if: github.event_name == 'workflow_dispatch' && inputs.build_mobile_release && github.ref == 'refs/heads/feature/mobile-flutter'
+    needs: [api, movil]
+    runs-on: ubuntu-latest
+    environment: produccion-movil
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          cache: true
+      - name: Preparar la firma Android
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -eu
+          test -n "$KEYSTORE_BASE64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+          for value in "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD"; do
+            [[ "$value" =~ ^[A-Za-z0-9._-]+$ ]] || { echo 'La firma requiere alias y contraseñas sin caracteres especiales en key.properties.' >&2; exit 1; }
+          done
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/android-release.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/android-release.jks" "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > movil/android/key.properties
+      - name: Compilar paquete firmado
+        working-directory: movil
+        env:
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+        run: |
+          test -n "$FIREBASE_API_KEY"
+          flutter pub get
+          flutter build appbundle --release --dart-define="FIREBASE_API_KEY=$FIREBASE_API_KEY" --dart-define=API_BASE_URL=https://ti-soporte-api-movil.onrender.com/api/v1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release-firmado
+          path: movil/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
