@@ -1,5 +1,6 @@
-import { useNavigate, useParams, NavLink } from 'react-router-dom';
+import { useParams, NavLink } from 'react-router-dom';
 import { ArrowRight, BookOpen, Building2, ClipboardCheck, GraduationCap, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { useAuth } from './auth';
 
 const roles = [
   { id: 'estudiante', label: 'Estudiante/Jugador', title: 'Tu espacio de aprendizaje', icon: GraduationCap, description: 'Consulta tus misiones y sigue tu actividad en este dispositivo.', cards: [{ title: 'Misiones', text: 'Explora los incidentes disponibles y sus objetivos.', to: '/misiones' }, { title: 'Mi progreso', text: 'Revisa la actividad guardada en este navegador.', to: '/progreso' }, { title: 'Guías de apoyo', text: 'Encuentra material para preparar cada actividad.', to: '/guias' }] },
@@ -11,18 +12,12 @@ const roles = [
 
 export function RolePreview() {
   const { roleId } = useParams();
-  const navigate = useNavigate();
+  const { user, hasRole } = useAuth();
   const role = roles.find((item) => item.id === roleId);
-  if (!role) return <div className="page"><h1>Vista no encontrada</h1><NavLink to="/roles/estudiante">Ver roles disponibles</NavLink></div>;
+  if (!role || !user || !hasRole(role.id)) return <div className="page"><h1>Acceso restringido</h1><p>Esta sección requiere un rol confirmado por la API.</p><NavLink to="/perfil">Volver a mi perfil</NavLink></div>;
   const Icon = role.icon;
   return <div className="page role-preview">
-    <div className="role-intro"><div><p className="eyebrow">EXPLORA LA PLATAFORMA</p><h1>Vistas por rol</h1><p>Conoce las herramientas previstas para cada persona del proyecto.</p></div><div className="role-symbol"><Icon size={32} aria-hidden="true" /></div></div>
-    <div className="notice role-disclaimer"><LockKeyhole size={21} /><div><strong>Vista de demostración</strong><br />Seleccionar un rol solo cambia esta pantalla. Las cuentas y permisos reales aún no están configurados.</div></div>
-    <label className="role-select-label" htmlFor="role-view">Rol de la vista</label>
-    <nav className="role-tabs" aria-label="Vistas de roles">{roles.map((item) => <NavLink key={item.id} className={({isActive}) => isActive ? 'role-tab selected' : 'role-tab'} to={`/roles/${item.id}`}>{item.label}</NavLink>)}</nav>
-    <select id="role-view" className="role-select" value={role.id} onChange={(event) => navigate(`/roles/${event.target.value}`)}>
-      {roles.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-    </select>
+    <div className="role-intro"><div><p className="eyebrow">TU ESPACIO NOVATECH</p><h1>Panel de {role.label}</h1><p>Tu rol fue consultado en la API. Algunas herramientas siguen en preparación.</p></div><div className="role-symbol"><Icon size={32} aria-hidden="true" /></div></div>
     <section className="role-banner"><span className="role-banner-icon"><Icon size={25} /></span><div><p className="eyebrow">{role.label}</p><h2>{role.title}</h2><p>{role.description}</p></div></section>
     <h2 className="role-section-title">Herramientas de esta vista</h2>
     <div className="role-card-grid">{role.cards.map((card) => <article className="card role-card" key={card.title}><span className="role-card-icon"><ArrowRight size={19} /></span><h3>{card.title}</h3><p>{card.text}</p>{card.to ? <NavLink to={card.to}>Abrir sección <ArrowRight size={16} /></NavLink> : <span className="role-pending"><LockKeyhole size={14} /> Disponible con permisos reales</span>}</article>)}</div>

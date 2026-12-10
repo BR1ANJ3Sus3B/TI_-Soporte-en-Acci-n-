@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { NavLink, Navigate, Route, Routes, useParams } from 'react-router-dom';
-import { ArrowRight, Award, BookOpen, CircleUserRound, CloudOff, Download, Gauge, Home, Map, Menu, MonitorCog, Network, Search, Settings as SettingsIcon, ShieldCheck, ShoppingBag, Target, X } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, CircleUserRound, CloudOff, Download, Gauge, Home, Map, Menu, MonitorCog, Network, Search, Settings as SettingsIcon, ShieldCheck, ShoppingBag, Target, X, Clock3, Sparkles } from 'lucide-react';
 import { CameraTool } from './camera-tool';
 import { AccountProgressSync, queueAccountView, useCloudViews } from './account-progress';
 import { SecurityLookup } from './security-lookup';
+import { Landing } from './landing';
+import { PushSettings } from './push';
 import { Shop } from './shop';
+import { RolePreview } from './role-preview';
 import { useAuth } from './auth';
 import { useAchievements, useGuides, useLevels, useMission, useMissions, useProgress, useResource, type Guide } from './catalog';
 import type { Mission } from './domain';
@@ -84,13 +87,30 @@ function Dashboard() {
   const { user } = useAuth();
   const missions = useMissions();
   const progress = useProgress();
-  return <Page title="Centro de aprendizaje" subtitle="Tu misión es aprender a resolver con seguridad.">
-    <section className="dashboard-hero" aria-label="Bienvenida"><div><span className="hero-kicker">CENTRO DE OPERACIONES · NOVATECH</span><h2>Tu próxima misión comienza aquí</h2><p>Explora incidentes, consulta guías y sigue aprendiendo a tu ritmo.</p><NavLink className="button" to="/misiones">Explorar misiones <ArrowRight size={17} /></NavLink></div><div className="hero-emblem" aria-hidden="true"><ShieldCheck size={64} /><span>SOPORTE<br />EN ACCIÓN</span></div></section>
-    <div className="notice"><BookOpen />{user ? `Sesión de ${user.name}. La sincronización de progreso todavía no está configurada.` : 'Exploras como invitado. El avance local no otorga XP ni recompensas oficiales.'}</div>
-    <div className="stats"><Stat label="Misiones exploradas" value={String(guest.viewed.length)} detail="actividad local" /><Stat label="XP oficial" value={progress.data ? String(progress.data.xp) : '—'} detail={user ? 'verificada en API' : 'no disponible'} /><Stat label="Nivel verificado" value={progress.data ? String(progress.data.level) : '—'} detail={user ? 'cuenta actual' : 'no disponible'} /></div>
-    {user && <PrivateNotice loading={progress.loading} error={progress.error} available={Boolean(progress.data)} />}
-    <section className="section"><div className="section-head"><h2>Misiones disponibles</h2><NavLink to="/misiones">Ver catálogo</NavLink></div><ResourceNotice {...missions} /><MissionGrid missions={missions.data.filter((m) => m.status === 'Disponible')} /></section>
-    <section className="section"><h2>Accesos rápidos</h2><div className="quick"><NavLink to="/mapa"><Map />Mapa de niveles</NavLink><NavLink to="/guias"><BookOpen />Guías de apoyo</NavLink><NavLink to="/taller"><Target />Taller de práctica</NavLink></div></section>
+  const cloud = useCloudViews();
+  const available = missions.data.filter((mission) => mission.status === 'Disponible');
+  const lastId = guest.viewed.at(-1);
+  const lastMission = missions.data.find((mission) => mission.id === lastId);
+  const suggested = available.find((mission) => !guest.viewed.includes(mission.id)) ?? available[0];
+  return <Page title="Tu centro de operaciones" subtitle="Todo lo que necesitas para continuar tu aprendizaje.">
+    <section className="dashboard-hero dashboard-welcome" aria-label="Bienvenida"><div><span className="hero-kicker">CENTRO DE OPERACIONES · NOVATECH</span><h2>{user ? '¡Qué bueno verte de nuevo!' : 'Tu próxima misión comienza aquí'}</h2><p>Prepárate para resolver incidentes, desarrollar tus habilidades y avanzar a tu ritmo.</p><NavLink className="button" to={suggested ? `/misiones/${encodeURIComponent(suggested.id)}` : '/misiones'}>{suggested ? 'Explorar misión' : 'Ver misiones'} <ArrowRight size={17} /></NavLink></div><div className="hero-emblem" aria-hidden="true"><ShieldCheck size={64} /><span>SOPORTE<br />EN ACCIÓN</span></div></section>
+    <section aria-labelledby="dashboard-summary"><div className="dashboard-section-title"><div><span className="dashboard-kicker">TU ACTIVIDAD</span><h2 id="dashboard-summary">Tu resumen</h2></div><NavLink to="/progreso">Ver progreso <ArrowRight size={16} /></NavLink></div>
+      <div className="dashboard-metrics">
+        <article className="dashboard-metric"><span className="dashboard-metric-icon cyan"><Target size={20} /></span><div><span>Misiones exploradas</span><strong>{guest.viewed.length}</strong><small>En este dispositivo</small></div></article>
+        <article className="dashboard-metric"><span className="dashboard-metric-icon violet"><Sparkles size={20} /></span><div><span>Experiencia oficial</span><strong>{progress.data ? `${progress.data.xp} XP` : '—'}</strong><small>{progress.data ? 'Datos de la API' : 'Aún no disponible'}</small></div></article>
+        <article className="dashboard-metric"><span className="dashboard-metric-icon amber"><Gauge size={20} /></span><div><span>Misiones disponibles</span><strong>{missions.loading ? '—' : available.length}</strong><small>{missions.source === 'api' ? 'Catálogo de la API' : 'Contenido local'}</small></div></article>
+        <article className="dashboard-metric"><span className="dashboard-metric-icon green"><ShieldCheck size={20} /></span><div><span>Consultas en tu cuenta</span><strong>{cloud.count ?? '—'}</strong><small>{cloud.count !== null ? 'Guardadas en la nube' : user ? 'Sin datos disponibles' : 'Inicia sesión para consultar'}</small></div></article>
+      </div>
+    </section>
+    <div className="dashboard-columns">
+      <section className="dashboard-panel"><div className="dashboard-section-title"><div><span className="dashboard-kicker">SIGUE APRENDIENDO</span><h2>Tu próxima misión</h2></div><Target size={21} aria-hidden="true" /></div>
+        {missions.loading ? <p role="status">Cargando misiones…</p> : suggested ? <><span className="tag">{suggested.category}</span><h3>{suggested.title}</h3><p>{suggested.description}</p><div className="dashboard-mission-meta"><Clock3 size={16} /> {suggested.duration} <span>·</span> {suggested.difficulty}</div><NavLink className="dashboard-link" to={`/misiones/${encodeURIComponent(suggested.id)}`}>Ver misión <ArrowRight size={16} /></NavLink></> : <p>No hay misiones disponibles por ahora.</p>}
+      </section>
+      <section className="dashboard-panel"><div className="dashboard-section-title"><div><span className="dashboard-kicker">TU RECORRIDO</span><h2>Actividad reciente</h2></div><Clock3 size={21} aria-hidden="true" /></div>
+        {lastMission ? <><div className="dashboard-activity"><span className="dashboard-activity-dot" /><div><strong>{lastMission.title}</strong><p>Consultada en este dispositivo</p></div></div><NavLink className="dashboard-link" to={`/misiones/${encodeURIComponent(lastMission.id)}`}>Volver a la misión <ArrowRight size={16} /></NavLink></> : <div className="dashboard-empty"><BookOpen size={25} /><p>Aún no has explorado una misión en este dispositivo.</p><NavLink className="dashboard-link" to="/misiones">Descubrir misiones <ArrowRight size={16} /></NavLink></div>}
+      </section>
+    </div>
+    <section className="section dashboard-shortcuts"><div className="dashboard-section-title"><div><span className="dashboard-kicker">EXPLORA NOVATECH</span><h2>Accesos rápidos</h2></div></div><div className="dashboard-shortcut-grid"><NavLink to="/mapa"><Map /><span><strong>Mapa de niveles</strong><small>Descubre tu recorrido</small></span><ArrowRight size={17} /></NavLink><NavLink to="/guias"><BookOpen /><span><strong>Guías de apoyo</strong><small>Consulta recursos</small></span><ArrowRight size={17} /></NavLink><NavLink to="/logros"><Award /><span><strong>Mis logros</strong><small>Revisa tus insignias</small></span><ArrowRight size={17} /></NavLink><NavLink to="/taller"><MonitorCog /><span><strong>Taller de práctica</strong><small>Explora herramientas</small></span><ArrowRight size={17} /></NavLink></div></section>
   </Page>;
 }
 function MissionGrid({ missions }: { missions: Mission[] }) {
@@ -153,6 +173,7 @@ function GuideDetail() {
 }
 function Profile() {
   const { user, logout } = useAuth();
+  const roleId = user?.roles.includes('administrador') ? 'administrador' : user?.roles.includes('docente') ? 'docente' : user?.roles.includes('editor') ? 'editor' : user?.roles.includes('institucion') ? 'institucion' : user?.roles.some(role => role === 'jugador' || role === 'estudiante') ? 'estudiante' : null;
   const guest = useGuest();
   const initial = user?.email?.trim().charAt(0).toLocaleUpperCase() || 'N';
   const lastActivity = guest.updatedAt ? new Date(guest.updatedAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Sin actividad';
@@ -162,9 +183,10 @@ function Profile() {
       <div className="profile-identity"><div className="profile-avatar" aria-hidden="true">{user ? initial : <CircleUserRound />}</div><div className="profile-identity-copy"><span className="profile-kicker">MI CUENTA · NOVATECH</span><h2>{user ? user.email : 'Invitado'}</h2><span className={`profile-badge ${user ? 'connected' : ''}`}><span aria-hidden="true">●</span> {user ? 'Sesión activa' : 'Modo invitado'}</span></div></div>
       <p className="profile-welcome">{user ? 'Tu espacio para seguir aprendiendo y consultar tu actividad.' : 'Explora el contenido público o inicia sesión para acceder a tu cuenta.'}</p>
       {user ? <button className="button ghost profile-logout" onClick={() => void logout()}>Cerrar sesión</button> : <NavLink className="button profile-logout" to="/login">Iniciar sesión <ArrowRight size={16} /></NavLink>}
+      {roleId && <NavLink className="button ghost" to={`/roles/${roleId}`}>Abrir mi panel</NavLink>}
     </section>
     <div className="profile-content-grid"><section className="profile-panel"><div className="profile-panel-heading"><div><span className="profile-kicker">TU ACTIVIDAD</span><h2>Tu recorrido</h2></div><span className="profile-panel-icon"><Gauge size={20} /></span></div><p>Un vistazo a las misiones que has explorado en este dispositivo.</p><div className="profile-metrics"><div><strong>{guest.viewed.length}</strong><span>Misiones exploradas</span></div><div><strong className="profile-date">{lastActivity}</strong><span>Última actividad local</span></div></div><NavLink className="profile-action" to="/progreso">Ver mi actividad <ArrowRight size={16} /></NavLink></section>
-    <section className="profile-panel"><div className="profile-panel-heading"><div><span className="profile-kicker">TU CUENTA</span><h2>Información</h2></div><span className="profile-panel-icon"><ShieldCheck size={20} /></span></div><dl className="profile-info"><div><dt>Estado</dt><dd>{user ? 'Conectada' : 'Invitado'}</dd></div><div><dt>Correo</dt><dd>{user?.email ?? 'Sin cuenta'}</dd></div><div><dt>Rol</dt><dd>Pendiente de asignación</dd></div></dl><p className="profile-note"><CloudOff size={17} /> La actividad se guarda en este dispositivo. La sincronización entre dispositivos aún no está disponible.</p></section></div>
+    <section className="profile-panel"><div className="profile-panel-heading"><div><span className="profile-kicker">TU CUENTA</span><h2>Información</h2></div><span className="profile-panel-icon"><ShieldCheck size={20} /></span></div><dl className="profile-info"><div><dt>Estado</dt><dd>{user ? 'Conectada' : 'Invitado'}</dd></div><div><dt>Correo</dt><dd>{user?.email ?? 'Sin cuenta'}</dd></div><div><dt>Rol</dt><dd>{user?.roles.length ? user.roles.join(', ') : 'Sin rol confirmado por la API'}</dd></div></dl><p className="profile-note"><CloudOff size={17} /> Las misiones consultadas en este dispositivo son actividad local. El progreso oficial se consulta en la API.</p></section></div>
     <section className="profile-next"><div><span className="profile-kicker">SIGUE APRENDIENDO</span><h2>¿Listo para tu siguiente desafío?</h2><p>Encuentra una misión y continúa explorando el mundo del soporte TI.</p></div><NavLink className="button" to="/misiones">Explorar misiones <ArrowRight size={16} /></NavLink></section>
   </Page>;
 }
@@ -179,7 +201,7 @@ function Settings() {
     setMessage(persisted ? 'Actividad local borrada y cambio guardado.' : 'Actividad borrada de esta sesión. El almacenamiento está bloqueado y el cambio no pudo persistirse.');
     setClearing(false);
   }
-  return <Page title="Ajustes" subtitle="Controla la experiencia local de este dispositivo."><div className="grid"><section className="card"><Download /><h2>Instalar aplicación</h2>{installed ? <p>La aplicación está instalada en este dispositivo.</p> : install ? <button className="button" onClick={() => void install().catch(() => setMessage('No se pudo abrir la instalación. Usa el menú de tu navegador.'))}>Instalar PWA</button> : <p>Usa «Instalar aplicación» en el menú del navegador. En iPhone o iPad, abre Compartir → Añadir a pantalla de inicio.</p>}</section><section className="card"><ShieldCheck /><h2>Privacidad</h2><p>La actividad de invitado se guarda en este dispositivo. La PWA consulta únicamente datos públicos de la API.</p></section><section className="card"><BookOpen /><h2>Almacenamiento local</h2><p>Se conservan las misiones exploradas en este navegador.</p><button className="button ghost" disabled={clearing} onClick={() => void erase()}>{clearing ? 'Borrando…' : 'Borrar actividad local'}</button></section></div>{message && <p className="notice" role="status">{message}</p>}<NavLink to="/sobre-software">Sobre el software</NavLink></Page>;
+  return <Page title="Ajustes" subtitle="Controla la experiencia local de este dispositivo."><div className="grid"><section className="card"><Download /><h2>Instalar aplicación</h2>{installed ? <p>La aplicación está instalada en este dispositivo.</p> : install ? <button className="button" onClick={() => void install().catch(() => setMessage('No se pudo abrir la instalación. Usa el menú de tu navegador.'))}>Instalar PWA</button> : <p>Usa «Instalar aplicación» en el menú del navegador. En iPhone o iPad, abre Compartir → Añadir a pantalla de inicio.</p>}</section><PushSettings /><section className="card"><BookOpen /><h2>Almacenamiento local</h2><p>Se conservan las misiones exploradas en este navegador.</p><button className="button ghost" disabled={clearing} onClick={() => void erase()}>{clearing ? 'Borrando…' : 'Borrar actividad local'}</button></section></div>{message && <p className="notice" role="status">{message}</p>}<NavLink to="/sobre-software">Sobre el software</NavLink></Page>;
 }
 function Help() { return <Page title="Ayuda"><section className="card"><h2>Cómo usar la plataforma</h2><p>Consulta misiones y guías de la API. Tu actividad se guarda en este dispositivo; los datos oficiales de cuenta no están disponibles.</p><NavLink to="/misiones">Ver misiones</NavLink></section></Page>; }
 function Workshop() { return <Page title="Taller de práctica" subtitle="Herramientas para observar y documentar un incidente."><div className="grid"><CameraTool /><section className="card"><h2>Práctica desde el videojuego</h2><p>La PWA permite consultar objetivos y resultados; la ejecución de actividades se realiza en Unity.</p><NavLink to="/misiones">Ver misiones</NavLink></section></div></Page>; }
@@ -189,7 +211,7 @@ function NotFound() { return <Page title="Ruta no encontrada"><p>Esta pantalla n
 export function App() {
   useEffect(() => { void restoreGuest(); }, []);
   return <><AccountProgressSync /><Routes>
-    <Route path="/" element={<Navigate to="/splash" replace />} />
+    <Route path="/" element={<Landing />} />
     <Route path="/auth/callback" element={<Navigate to="/inicio" replace />} />
     <Route path="/splash" element={<SplashScreen />} /><Route path="/cargando" element={<LoadingScreen />} />
     <Route path="/login" element={<LoginScreen />} /><Route path="/registro" element={<RegistrationScreen />} /><Route path="/acceso-anterior" element={<Navigate to="/login" replace />} />
@@ -202,7 +224,7 @@ export function App() {
       <Route path="/equipo" element={<Navigate to="/sobre-equipo" replace />} /><Route path="/ayuda" element={<Help />} /><Route path="/taller" element={<Workshop />} />
       <Route path="/progreso" element={<Progress />} /><Route path="/logros" element={<Achievements />} />
       <Route path="/tienda" element={<Shop />} /><Route path="/seguridad" element={<SecurityLookup />} />
-      <Route path="/roles/:roleId" element={<Page title="Acceso pendiente"><p>Las pantallas por rol estarán disponibles cuando se configure el inicio de sesión y se verifiquen los permisos de tu cuenta.</p></Page>} /><Route path="/roles" element={<Navigate to="/inicio" replace />} />
+      <Route path="/roles/:roleId" element={<RolePreview />} /><Route path="/roles" element={<Navigate to="/inicio" replace />} />
       <Route path="/perfil" element={<Profile />} /><Route path="/ajustes" element={<Settings />} />
       <Route path="/monitoreo" element={<Page title="Acceso restringido"><p>El monitoreo requiere autenticación de administrador en la API.</p></Page>} />
       <Route path="/offline" element={<Offline />} /><Route path="*" element={<NotFound />} />

@@ -3,6 +3,8 @@ import { pathToFileURL } from 'node:url';
 
 // Solamente se publican lecturas anónimas del catálogo educativo.
 const allowed = /^\/api\/v1\/(?:missions|guides)(?:\/[A-Za-z0-9_-]+)?$|^\/api\/v1\/(?:levels|achievements|areas)$/;
+const privateRead = /^\/api\/v1\/(?:profile|progress|shop)$/;
+const privatePurchase = '/api/v1/shop/purchase';
 
 export function createPwaApi({ upstream, origins = [], fetchImpl = fetch } = {}) {
   const base = new URL(upstream);
@@ -17,16 +19,25 @@ export function createPwaApi({ upstream, origins = [], fetchImpl = fetch } = {})
     if (origin && origins.includes(origin)) response.setHeader('Access-Control-Allow-Origin', origin);
     if (request.method === 'OPTIONS') {
       if (!origin || !origins.includes(origin)) return response.writeHead(403).end();
-      response.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-      response.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      response.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
       return response.writeHead(204).end();
     }
-    if (request.method !== 'GET') return response.writeHead(405, { Allow: 'GET, OPTIONS' }).end();
     const url = new URL(request.url ?? '/', 'http://localhost');
+    const purchase = request.method === 'POST' && url.pathname === privatePurchase;
+    if (request.method !== 'GET' && !purchase) return response.writeHead(405, { Allow: 'GET, POST, OPTIONS' }).end();
     if (url.pathname === '/health/live') return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ status: 'ok' }));
-    if (!allowed.test(url.pathname) || url.search) return response.writeHead(404).end();
+    if ((!allowed.test(url.pathname) && !privateRead.test(url.pathname) && !purchase) || url.search) return response.writeHead(404).end();
+    const authorization = request.headers.authorization;
+    if ((privateRead.test(url.pathname) || purchase) && (!authorization || !/^Bearer\s+[^\s]+$/i.test(authorization))) return response.writeHead(401).end();
     try {
-      const result = await fetchImpl(new URL(url.pathname, base), { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(10000), redirect: 'error' });
+      let body;
+      if (purchase) {
+        const chunks = []; let size = 0;
+        for await (const chunk of request) { size += chunk.length; if (size > 1024) return response.writeHead(413).end(); chunks.push(chunk); }
+        body = Buffer.concat(chunks);
+      }
+      const result = await fetchImpl(new URL(url.pathname, base), { method: purchase ? 'POST' : 'GET', body, headers: { Accept: 'application/json', ...((privateRead.test(url.pathname) || purchase) ? { Authorization: authorization } : {}), ...(purchase ? { 'Content-Type': 'application/json' } : {}) }, signal: AbortSignal.timeout(10000), redirect: 'error' });
       const data = await result.text();
       response.writeHead(result.status, { 'Content-Type': 'application/json; charset=utf-8' }).end(data);
     } catch {

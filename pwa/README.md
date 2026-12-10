@@ -119,3 +119,15 @@ Para habilitarla, crear la base de datos Firestore `(default)` en la ubicación 
 ### Auditoría local
 
 Con la compilación de producción y el servidor iniciados (`npm run build` y `npm start`), ejecutar `npm run audit:pwa`. Configura `CHROME_PATH` si el navegador no se detecta automáticamente. El resultado local no sustituye el informe de la URL HTTPS pública requerida por la rúbrica.
+
+### Notificaciones push
+
+La PWA solicita permiso únicamente al pulsar «Activar notificaciones» en Ajustes. Para habilitarla hacen falta la API FCM HTTP v1, una clave pública VAPID, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_VAPID_KEY` y publicar las reglas de `firestore.rules`. El token del dispositivo se guarda bajo la cuenta en Firestore; el service worker solo muestra mensajes dirigidos a la cuenta activada en ese navegador. Al cerrar sesión o desactivar la función se elimina el marcador local; se intenta retirar también el registro remoto. El navegador puede limitar la entrega, y HTTPS o localhost es obligatorio.
+
+El emisor `scripts/send-push.mjs` se ejecuta únicamente en un entorno de confianza, con Application Default Credentials y permisos de lectura de los dispositivos en Firestore y envío a FCM. Definir `FIREBASE_PROJECT_ID` y ejecutar `node scripts/send-push.mjs UID "Mensaje educativo"`. No exponer el script mediante un endpoint público ni incluir credenciales administrativas en la PWA. El emisor es manual: no programa campañas y no se ha probado con Firebase real.
+
+### Integración de cuenta y tienda en desarrollo
+
+La PWA envía el token Firebase a las rutas protegidas de perfil, progreso y tienda. La API móvil debe verificarlo y devolver los roles; la API PWA reenvía únicamente estas rutas permitidas. Los usuarios Firebase reciben el rol básico `jugador`; los demás roles requieren `app_roles` en atributos personalizados firmados y asignados por un administrador confiable. La interfaz no asigna permisos y el servidor debe comprobarlos para cada operación.
+
+El progreso oficial se lee de la API móvil y se actualiza al aprobar intentos; consultar una misión no otorga XP. La tienda permite canjear puntos calculados a partir de la XP aprobada, sin reducir la XP histórica, y guarda el inventario en la cuenta. El catálogo de canje inicial incluye cuatro artículos; sus precios son provisionales y la aplicación de artículos en Unity, el contenido adicional y los anuncios aún no están integrados. Para usar estos cambios hay que desplegar tanto la API móvil como la API PWA y reconstruir la PWA, además de verificar con cuentas reales y configurar CORS. Las pruebas locales no acreditan que esos despliegues estén activos.

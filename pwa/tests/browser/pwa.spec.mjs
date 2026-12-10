@@ -1,5 +1,49 @@
 import { expect, test } from '@playwright/test';
 
+test('la portada presenta la historia, áreas y preguntas en móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  for (const name of ['Una nueva aventura comienza en NovaTech', 'Así se juega', 'Conoce las áreas', 'No trabajas solo', 'Preguntas frecuentes', 'Creado para aprender haciendo']) {
+    await expect(page.getByRole('heading', { name })).toBeVisible();
+  }
+  await page.getByText('¿Qué puedo consultar sin conexión?').click();
+  await expect(page.getByText(/Después de cargar la PWA con Internet/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('la portada permite abrir el dashboard y el inicio de sesión', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /héroe del soporte TI/ })).toBeVisible();
+  await page.getByRole('link', { name: /Comenzar aventura/ }).click();
+  await expect(page.getByRole('heading', { name: 'Tu centro de operaciones' })).toBeVisible();
+  await page.getByRole('link', { name: 'Acceder' }).click();
+  await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
+  await page.getByRole('link', { name: 'Volver a la portada' }).click();
+  await expect(page.getByRole('heading', { name: /héroe del soporte TI/ })).toBeVisible();
+  await page.goto('/splash');
+  await expect(page).toHaveURL(/\/inicio$/);
+});
+
+test('el dashboard muestra la actividad local y permite abrir una misión', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/inicio');
+  await expect(page.getByRole('heading', { name: 'Tu centro de operaciones' })).toBeVisible();
+  await expect(page.getByText('En este dispositivo', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Actividad reciente' })).toBeVisible();
+  await page.getByRole('link', { name: 'Explorar misión' }).click();
+  await expect(page).toHaveURL(/\/misiones\//);
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('ti-soporte-guest-progress') ?? '{}').viewed?.length ?? 0)).toBeGreaterThan(0);
+  await page.goto('/inicio');
+  await expect(page.getByText('Consultada en este dispositivo')).toBeVisible();
+});
+
+test('no solicita permisos de notificaciones sin configuración', async ({ page }) => {
+  await page.goto('/ajustes');
+  await expect(page.getByRole('heading', { name: 'Notificaciones' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Activar notificaciones' })).toBeDisabled();
+  await expect(page.getByText('Disponible cuando se termine de configurar Firebase.')).toBeVisible();
+});
+
 test('la tienda muestra las cuatro categorías en móvil', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/tienda');
@@ -7,7 +51,7 @@ test('la tienda muestra las cuatro categorías en móvil', async ({ page }) => {
   for (const title of ['Personalización de Alex', 'Objetos decorativos', 'Contenido adicional', 'Anuncios opcionales']) {
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
   }
-  await expect(page.getByText('Las categorías son una vista previa', { exact: false })).toBeVisible();
+  await expect(page.getByText('Inicia sesión para canjear artículos.', { exact: false })).toBeVisible();
   await expect(page.locator('.shop-hero img')).toBeVisible();
   const images = await page.locator('.product-art img').evaluateAll((items) => items.map((item) => item.getAttribute('src')));
   expect(new Set(images).size).toBe(8);
@@ -16,7 +60,7 @@ test('la tienda muestra las cuatro categorías en móvil', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Chaqueta NovaTech' })).toHaveCount(0);
   const product = page.locator('.product-card').filter({ has: page.getByRole('heading', { name: 'Planta de escritorio' }) });
   await product.getByRole('button', { name: 'Ver detalles' }).click();
-  await expect(product.getByText('Aún no tiene precio', { exact: false })).toBeVisible();
+  await expect(product.getByText('Inicia sesión para consultar su disponibilidad.', { exact: false })).toBeVisible();
 });
 
 test('la cámara se solicita solo al pulsar y explica si se rechaza el permiso', async ({ page }) => {
@@ -34,7 +78,7 @@ test('la cámara se solicita solo al pulsar y explica si se rechaza el permiso',
 
 test('las vistas por rol no son seleccionables sin una cuenta verificada', async ({ page }) => {
   await page.goto('/roles/estudiante');
-  await expect(page.getByRole('heading', { name: 'Acceso pendiente' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Acceso restringido' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Vistas por rol' })).toHaveCount(0);
   await page.goto('/monitoreo');
   await expect(page.getByRole('heading', { name: 'Acceso restringido' })).toBeVisible();

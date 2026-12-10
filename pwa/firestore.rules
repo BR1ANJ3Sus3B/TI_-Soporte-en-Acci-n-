@@ -9,5 +9,14 @@ service cloud.firestore {
         && request.resource.data.missionId == missionId;
       allow delete: if false;
     }
+    match /users/{uid}/pushDevices/{deviceId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && deviceId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && request.resource.data.keys().hasOnly(['token'])
+        && request.resource.data.token is string
+        && request.resource.data.token.size() > 0
+        && request.resource.data.token.size() <= 4096;
+    }
   }
 }

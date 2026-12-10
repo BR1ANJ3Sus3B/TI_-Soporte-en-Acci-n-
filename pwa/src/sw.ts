@@ -6,8 +6,29 @@ import { ExpirationPlugin } from 'workbox-expiration';
 import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { isPublicApiRequest } from './cache-policy';
 import { sendBackgroundViews, syncTag } from './background-views';
+import { initializeApp } from '@firebase/app';
+import { getMessaging, onBackgroundMessage } from '@firebase/messaging/sw';
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<{ url: string; revision: string | null }> };
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const existing = clients.find(client => new URL(client.url).origin === self.location.origin) as WindowClient | undefined;
+    if (existing) { await existing.focus(); return; }
+    await self.clients.openWindow('/inicio');
+  })());
+});
+
+if (import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID && import.meta.env.VITE_FIREBASE_PROJECT_ID && import.meta.env.VITE_FIREBASE_APP_ID && import.meta.env.VITE_FIREBASE_API_KEY) {
+  const app = initializeApp({ apiKey: import.meta.env.VITE_FIREBASE_API_KEY, projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID, appId: import.meta.env.VITE_FIREBASE_APP_ID, messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID });
+  onBackgroundMessage(getMessaging(app), async payload => {
+    const marker = await (await caches.open('push-account-v1')).match('/__push_account__');
+    if (!marker || await marker.text() !== payload.data?.uid) return;
+    await self.registration.showNotification('TI: Soporte en Acción', { body: payload.data?.body || 'Tienes una novedad de aprendizaje.', icon: '/icons/icon-192.png' });
+  });
+}
 
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();

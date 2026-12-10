@@ -5,7 +5,7 @@ import { useAuth } from './auth';
 import { restoreGuest } from './lib';
 import { firebaseConfigured, requestPasswordReset, socialEnabled, type SocialProvider } from './firebase-auth';
 
-function PublicShell({ children }: { children: ReactNode }) { return <main className="public-shell"><Link className="brand" to="/login"><span className="brand-mark"><Network /></span><span>TI: <b>Soporte</b><small>EN ACCIÓN · NOVATECH</small></span></Link>{children}</main>; }
+function PublicShell({ children }: { children: ReactNode }) { return <main className="public-shell"><Link className="brand" to="/" aria-label="Ir a la portada"><span className="brand-mark"><Network /></span><span>TI: <b>Soporte</b><small>EN ACCIÓN · NOVATECH</small></span></Link>{children}</main>; }
 function Alert({ children, tone = 'info' }: { children: ReactNode; tone?: 'info' | 'error' | 'success' }) { return <p className={`public-alert ${tone}`} role={tone === 'error' ? 'alert' : 'status'}>{tone === 'error' ? <CircleAlert /> : tone === 'success' ? <CircleCheck /> : <ShieldCheck />}{children}</p>; }
 function Back() { return <Link className="back-link" to="/login"><ArrowLeft size={17} /> Volver al inicio de sesión</Link>; }
 
@@ -13,13 +13,13 @@ export function SplashScreen() { const navigate = useNavigate(); useEffect(() =>
 
 export function LoadingScreen() {
   const navigate = useNavigate();
-  const { ready, user } = useAuth();
+  const { ready } = useAuth();
   useEffect(() => {
     if (!ready) return;
     let active = true;
-    void restoreGuest().then(() => { if (active) navigate(user ? '/inicio' : '/login', { replace: true }); });
+    void restoreGuest().then(() => { if (active) navigate('/inicio', { replace: true }); });
     return () => { active = false; };
-  }, [ready, user, navigate]);
+  }, [ready, navigate]);
   return <PublicShell><section className="public-card loading-card"><div className="spinner" aria-hidden="true" /><h1>Preparando tu entorno</h1><p role="status">Comprobando sesión y actividad local…</p><Link className="button ghost" to="/inicio">Explorar contenido público</Link></section></PublicShell>;
 }
 
@@ -57,7 +57,7 @@ function SocialLogin() {
   </div>;
 }
 export function LoginScreen() {
-  return <PublicShell><section className="login-layout"><div><p className="eyebrow">BIENVENIDO A NOVATECH</p><h1>Aprende soporte TI <em>en acción.</em></h1><p className="lead">Explora misiones y practica tus habilidades de soporte técnico.</p><div className="feature-list"><span><ShieldCheck /> Accede con tu cuenta</span><span><CloudOff /> Contenido público sin conexión</span></div></div><section className="public-card login-card"><h2>Iniciar sesión</h2><p>Ingresa con tu correo y contraseña.</p><AccountForm register={false} /><SocialLogin /><div className="text-actions"><Link to="/registro">Crear cuenta</Link><Link to="/recuperar-cuenta">Recuperar cuenta</Link></div></section></section></PublicShell>;
+  return <PublicShell><section className="login-layout"><div><Link className="back-link" to="/"><ArrowLeft size={17} /> Volver a la portada</Link><p className="eyebrow">BIENVENIDO A NOVATECH</p><h1>Tu aventura en soporte TI <em>comienza aquí.</em></h1><p className="lead">Explora misiones y practica tus habilidades de soporte técnico.</p><div className="feature-list"><span><ShieldCheck /> Accede con tu cuenta</span><span><CloudOff /> Contenido público sin conexión</span></div></div><section className="public-card login-card"><h2>Iniciar sesión</h2><p>Ingresa con tu correo y contraseña.</p><AccountForm register={false} /><SocialLogin /><div className="text-actions"><Link to="/registro">Crear cuenta</Link><Link to="/recuperar-cuenta">Recuperar cuenta</Link></div></section></section></PublicShell>;
 }
 export function RegistrationScreen() { return <PublicShell><section className="public-card form-card"><Back /><UsersRound className="page-icon" /><p className="eyebrow">ÚNETE A NOVATECH</p><h1>Crear cuenta</h1><p>Regístrate con tu correo y una contraseña para acceder a tu cuenta.</p><AccountForm register /><SocialLogin /></section></PublicShell>; }
 
