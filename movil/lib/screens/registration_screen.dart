@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ti_soporte_accion/services/api_client.dart';
-import 'package:ti_soporte_accion/services/auth_service.dart';
 import 'package:ti_soporte_accion/services/registration_service.dart';
 import 'package:ti_soporte_accion/theme/app_colors.dart';
 import 'package:ti_soporte_accion/theme/app_typography.dart';
@@ -32,7 +31,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       _error = null;
     });
     try {
-      await _service.register(_name.text, _email.text, _password.text);
+      final sent = await _service.register(
+        _name.text,
+        _email.text,
+        _password.text,
+      );
       if (!mounted) return;
       _password.clear();
       _confirm.clear();
@@ -40,6 +43,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         setState(() {
           _submitted = true;
           _resendAfter = DateTime.now().add(const Duration(seconds: 60));
+          if (!sent) _error = 'La cuenta se creó, pero no se pudo enviar el correo. Intenta reenviarlo.';
         });
       }
     } catch (error) {
@@ -97,9 +101,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       _error = null;
     });
     try {
-      if (await AuthService.instance.login() && mounted) {
-        Navigator.of(context).pushNamedAndRemoveUntil('/home', (_) => false);
-      }
+      if (mounted) Navigator.of(context).pop();
     } catch (_) {
       if (mounted) {
         setState(
@@ -157,7 +159,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       ),
                       Text(
                         _submitted
-                            ? 'Solicitud recibida. Si la cuenta puede recibir verificación, encontrarás las instrucciones en tu correo. Si ya tienes cuenta, inicia sesión o recupera el acceso en Keycloak.'
+                            ? 'Tu cuenta fue creada. Revisa tu correo para verificarla y después inicia sesión.'
                             : 'Comienza tu aventura tecnológica',
                         style: AppTypography.body(
                           15,
@@ -165,13 +167,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      if (!_submitted && _service.configurationIssue != null) ...[
+                      if (!_submitted &&
+                          _service.configurationIssue != null) ...[
                         NovaPanel(
                           accent: AppColors.warning,
                           child: Text(
                             'El registro no está disponible en esta compilación. '
                             '${_service.configurationIssue} '
-                            'Vuelve a iniciar Flutter con la configuración de la API.',
+                            'Vuelve a compilar la aplicación con la configuración de Firebase.',
                             style: AppTypography.body(
                               13,
                               color: AppColors.warning,
@@ -269,8 +272,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         ),
                         const SizedBox(height: 20),
                         FilledButton(
-                          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                          onPressed: _busy || _service.configurationIssue != null
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(50),
+                          ),
+                          onPressed:
+                              _busy || _service.configurationIssue != null
                               ? null
                               : _submit,
                           child: const Text('Crear cuenta'),
@@ -285,9 +291,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         ),
                       ],
                       TextButton(
-                        onPressed: _busy || !AuthService.instance.isConfigured
-                            ? null
-                            : _login,
+                        onPressed: _busy ? null : _login,
                         child: const Text('Iniciar sesión'),
                       ),
                       if (_busy) const LinearProgressIndicator(),
