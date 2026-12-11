@@ -28,6 +28,8 @@ El contenido completo del proyecto (objetivos, roles, arquitectura, requerimient
 - [Documento completo del proyecto](proyecto/README.md)
 - [Costos unitarios, presupuesto y valoración comercial](costos-unitarios/README.md)
 - [EDT — Estructura de Desglose del Trabajo](edt/README.md)
+- [ADR-001 — Arquitectura de servicios compartidos](adr/ADR-001-arquitectura-servicios-compartidos.md)
+- [Especificación de Requerimientos de Software (SRS)](requerimientos/README.md)
 - [Cobertura documental](proyecto/COBERTURA_DOCUMENTAL.md)
 - [Inventario de imágenes](inventario-imagenes.json)
 - [Documentación DevOps](devops/README.md)

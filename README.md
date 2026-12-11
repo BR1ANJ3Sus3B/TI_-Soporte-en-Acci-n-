@@ -60,6 +60,8 @@ Cada componente conserva su README con el detalle de su propósito, organizació
 - [Documento completo del proyecto](docs/proyecto/README.md)
 - [Costos unitarios, presupuesto y valoración comercial](docs/costos-unitarios/README.md)
 - [EDT — Estructura de Desglose del Trabajo](docs/edt/README.md)
+- [ADR-001 — Arquitectura de servicios compartidos](docs/adr/ADR-001-arquitectura-servicios-compartidos.md)
+- [Especificación de Requerimientos de Software (SRS)](docs/requerimientos/README.md)
 - [Índice de documentación](docs/README.md)
 - [Cobertura documental](docs/proyecto/COBERTURA_DOCUMENTAL.md)
 - [Inventario de imágenes](docs/inventario-imagenes.json)
