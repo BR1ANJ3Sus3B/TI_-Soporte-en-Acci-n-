@@ -1,0 +1,31 @@
+// Sólo recopila contenedores del proyecto local de la API.
+discovery.docker "api" {
+  host = "unix:///var/run/docker.sock"
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=ti-soporte-api", "com.docker.compose.service=api"]
+  }
+}
+
+discovery.relabel "api_logs" {
+  targets = []
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex = "/(.*)"
+    target_label = "container"
+  }
+}
+
+loki.source.docker "api" {
+  host = "unix:///var/run/docker.sock"
+  targets = discovery.docker.api.targets
+  labels = {"project" = "ti-soporte-api"}
+  relabel_rules = discovery.relabel.api_logs.rules
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

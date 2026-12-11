@@ -1,0 +1,334 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c4f204135be7243aed8780bd72d789, type: 3}
+  m_Name: CatalogoMaletin
+  m_EditorClassIdentifier: Assembly-CSharp::CatalogoMaletin
+  objetos:
+  - id: ram_ddr4
+    nombre: Memoria RAM DDR4
+    descripcion: Memoria temporal que utiliza el equipo mientras trabaja.
+    uso: "Sustituye un m\xF3dulo defectuoso de la misma generaci\xF3n."
+    categoria: 0
+    tipo: 0
+    maximo: 4
+    consumible: 1
+    requerido: 0
+    compatibilidad: Ranura DIMM DDR4
+    icono: {fileID: 21300000, guid: 976c3f2d5a7893a4ebf122e3ff1351fb, type: 3}
+  - id: hdd_sata
+    nombre: Disco duro HDD
+    descripcion: "Disco mec\xE1nico de almacenamiento no vol\xE1til."
+    uso: "Permite recuperar capacidad sin confundir una aver\xEDa l\xF3gica con una f\xEDsica."
+    categoria: 0
+    tipo: 0
+    maximo: 2
+    consumible: 1
+    requerido: 0
+    compatibilidad: "Bah\xEDa SATA de 3,5 pulgadas"
+    icono: {fileID: 21300000, guid: 5adf2e024e03e214bb6b7649a75c23eb, type: 3}
+  - id: ssd_sata
+    nombre: Unidad SSD
+    descripcion: "Almacenamiento s\xF3lido sin partes m\xF3viles."
+    uso: "Sustituye el almacenamiento tras verificar conexi\xF3n y respaldo."
+    categoria: 0
+    tipo: 0
+    maximo: 3
+    consumible: 1
+    requerido: 0
+    compatibilidad: Puerto SATA
+    icono: {fileID: 21300000, guid: f2ca5a0963733f84a9a37c99fb6ffb0d, type: 3}
+  - id: fuente_alimentacion
+    nombre: Fuente de repuesto
+    descripcion: Convierte la corriente para alimentar los componentes internos.
+    uso: "Inst\xE1lala despu\xE9s de aislar y diagnosticar el equipo del taller."
+    categoria: 0
+    tipo: 0
+    maximo: 1
+    consumible: 1
+    requerido: 1
+    compatibilidad: Equipo del taller (M02)
+    icono: {fileID: 21300000, guid: eacf294be901bd94c85549fa903107fa, type: 3}
+  - id: ventilador
+    nombre: Ventilador
+    descripcion: Mueve aire para disipar el calor.
+    uso: "Sustituye un ventilador detenido del tama\xF1o y conector adecuados."
+    categoria: 0
+    tipo: 0
+    maximo: 2
+    consumible: 1
+    requerido: 0
+    compatibilidad: Chasis y cabezal de ventilador
+    icono: {fileID: 21300000, guid: 6f029ed9e001fbe48b105e6ccb86615d, type: 3}
+  - id: tarjeta_madre
+    nombre: Tarjeta madre
+    descripcion: "Placa que conecta el procesador, memoria y perif\xE9ricos."
+    uso: "Verifica formato, socket y generaci\xF3n de memoria antes de reemplazarla."
+    categoria: 0
+    tipo: 0
+    maximo: 1
+    consumible: 1
+    requerido: 0
+    compatibilidad: Chasis y socket compatibles
+    icono: {fileID: 21300000, guid: 5e6e480cad0bc6e499724be3f8177f5f, type: 3}
+  - id: procesador
+    nombre: Procesador
+    descripcion: Ejecuta las instrucciones del equipo.
+    uso: "Comprueba socket, firmware y refrigeraci\xF3n antes de instalarlo."
+    categoria: 0
+    tipo: 0
+    maximo: 1
+    consumible: 1
+    requerido: 0
+    compatibilidad: Socket y firmware compatibles
+    icono: {fileID: 21300000, guid: a6f52fca223f04f45902f0732ab34c51, type: 3}
+  - id: pasta_termica
+    nombre: "Pasta t\xE9rmica"
+    descripcion: "Mejora el contacto t\xE9rmico entre el procesador y el disipador."
+    uso: Se aplica al reinstalar el disipador.
+    categoria: 0
+    tipo: 0
+    maximo: 3
+    consumible: 1
+    requerido: 0
+    compatibilidad: Superficie de contacto del disipador
+    icono: {fileID: 21300000, guid: c1065adb0e5779744b15d1e12f279f4b, type: 3}
+  - id: parche_red
+    nombre: Parche de red
+    descripcion: Cable Ethernet corto para unir puertos o paneles cercanos.
+    uso: "Con\xE9ctalo al puerto identificado despu\xE9s de diagnosticar el enlace."
+    categoria: 1
+    tipo: 0
+    maximo: 1
+    consumible: 1
+    requerido: 1
+    compatibilidad: Switch del laboratorio (M03)
+    icono: {fileID: 21300000, guid: 82c38cd1102dc6d4f88efc747c354960, type: 3}
+  - id: ethernet
+    nombre: Cable Ethernet
+    descripcion: Transporta datos de la red local.
+    uso: Conecta un equipo de red a una roseta o puerto compatible.
+    categoria: 1
+    tipo: 0
+    maximo: 4
+    consumible: 1
+    requerido: 0
+    compatibilidad: Puerto RJ45
+    icono: {fileID: 21300000, guid: 385ccd8d7d9979f45ac3e39a5b575bab, type: 3}
+  - id: rj45
+    nombre: Conector RJ45
+    descripcion: Conector de ocho contactos empleado en Ethernet.
+    uso: Termina un cable respetando el orden de conductores.
+    categoria: 1
+    tipo: 0
+    maximo: 6
+    consumible: 1
+    requerido: 0
+    compatibilidad: Cable de par trenzado
+    icono: {fileID: 21300000, guid: fce53e10d43b7bb4693638b1119ba850, type: 3}
+  - id: router
+    nombre: Router
+    descripcion: "Encamina tr\xE1fico entre distintas redes."
+    uso: Se utiliza cuando es necesario conectar dos redes.
+    categoria: 1
+    tipo: 0
+    maximo: 1
+    consumible: 1
+    requerido: 0
+    compatibilidad: Enlace WAN y red local
+    icono: {fileID: 21300000, guid: 6a80fab85a24e8244a5bc123710a3728, type: 3}
+  - id: switch_reserva
+    nombre: Switch de reserva
+    descripcion: Une equipos dentro de una red local.
+    uso: "Ampl\xEDa o sustituye puertos de acceso siguiendo el plano de red."
+    categoria: 1
+    tipo: 0
+    maximo: 1
+    consumible: 1
+    requerido: 0
+    compatibilidad: Red Ethernet local
+    icono: {fileID: 21300000, guid: 7a90bee742537b74996615f01c4fa4a4, type: 3}
+  - id: adaptador_red
+    nombre: Adaptador de red
+    descripcion: "A\xF1ade o reemplaza una interfaz de conexi\xF3n."
+    uso: "Prueba la conexi\xF3n del equipo mediante una interfaz compatible."
+    categoria: 1
+    tipo: 0
+    maximo: 2
+    consumible: 1
+    requerido: 0
+    compatibilidad: USB y el controlador correspondiente
+    icono: {fileID: 21300000, guid: ba6990415c1a93c40b44a01c344719ba, type: 3}
+  - id: cable_alimentacion
+    nombre: "Cable de alimentaci\xF3n"
+    descripcion: "Lleva corriente desde la toma el\xE9ctrica al equipo."
+    uso: "Inst\xE1lalo en el equipo de Sof\xEDa una vez comprobada la alimentaci\xF3n."
+    categoria: 3
+    tipo: 0
+    maximo: 1
+    consumible: 1
+    requerido: 1
+    compatibilidad: Computadora del primer incidente (M01)
+    icono: {fileID: 21300000, guid: 71f4fe44ac952db47ace5e08d99fc4ec, type: 3}
+  - id: destornillador
+    nombre: Destornillador
+    descripcion: Herramienta para abrir un gabinete.
+    uso: Usa la punta correcta y trabaja con el gabinete desconectado.
+    categoria: 2
+    tipo: 1
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Gabinete del taller (M02)
+    icono: {fileID: 21300000, guid: 2cdd207759e816c408839a261b1abcea, type: 3}
+  - id: multimetro
+    nombre: "Mult\xEDmetro"
+    descripcion: "Instrumento para medir magnitudes el\xE9ctricas."
+    uso: Comprueba la continuidad con el equipo desenergizado.
+    categoria: 2
+    tipo: 1
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Equipo del taller (M02)
+    icono: {fileID: 21300000, guid: 4e1b1211443c16043b2a08e2d70f5454, type: 3}
+  - id: kit_limpieza
+    nombre: Kit de limpieza
+    descripcion: Cepillo y materiales para retirar polvo externo.
+    uso: Limpia con el equipo apagado y sin rociar componentes.
+    categoria: 2
+    tipo: 1
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Mantenimiento preventivo
+    icono: {fileID: 21300000, guid: 3b1743b129b39614190f96b5c5908eba, type: 3}
+  - id: usb
+    nombre: Memoria USB
+    descripcion: "Almacenamiento port\xE1til para archivos y diagn\xF3sticos autorizados."
+    uso: "\xDAsala \xFAnicamente en equipos y tareas autorizados."
+    categoria: 2
+    tipo: 1
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Puerto USB
+    icono: {fileID: 21300000, guid: 1f1c4d11f9beb08428b7f0ec33dc751f, type: 3}
+  - id: kit_reparacion
+    nombre: "Herramientas de reparaci\xF3n"
+    descripcion: Estuche de herramientas para desmontaje.
+    uso: Selecciona la herramienta correcta sin forzar las piezas.
+    categoria: 2
+    tipo: 1
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Mantenimiento preventivo
+    icono: {fileID: 21300000, guid: 2c95d913194ef6d438ce5d5ae72ce77d, type: 3}
+  - id: laptop
+    nombre: "Computadora port\xE1til"
+    descripcion: "Equipo port\xE1til de diagn\xF3stico."
+    uso: "Permite consultar documentaci\xF3n y comprobaciones del enlace."
+    categoria: 2
+    tipo: 1
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Switch del laboratorio (M03)
+    icono: {fileID: 21300000, guid: 00133d5dcd7312b4893f5beabd942880, type: 3}
+  - id: probador_cables
+    nombre: Probador de cables
+    descripcion: Prueba continuidad y orden de hilos en un latiguillo.
+    uso: "Ayuda a comprobar un enlace f\xEDsico antes de cambiar el cable."
+    categoria: 2
+    tipo: 1
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Switch del laboratorio (M03)
+    icono: {fileID: 21300000, guid: 6f0fac394eeb7db408a1f397b2e6d659, type: 3}
+  - id: tarjeta_acceso
+    nombre: Tarjeta de acceso
+    descripcion: "Identificaci\xF3n del personal autorizado."
+    uso: "Guarda la identificaci\xF3n como referencia del expediente."
+    categoria: 3
+    tipo: 2
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Control de acceso
+    icono: {fileID: 21300000, guid: 832f05e0f70c8e444a2c2ac41a5d8a0b, type: 3}
+  - id: documento
+    nombre: Documento de mantenimiento
+    descripcion: "Gu\xEDa de los equipos instalados en NovaTech."
+    uso: Consulta las especificaciones antes de elegir un repuesto.
+    categoria: 4
+    tipo: 2
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Archivo
+    icono: {fileID: 21300000, guid: 4a76a669d50d86845973d70c121c2f1b, type: 3}
+  - id: reporte_incidente
+    nombre: Reporte de incidente
+    descripcion: "Resumen de s\xEDntomas y comprobaciones de soporte."
+    uso: Documenta lo comprobado para evitar repetir pruebas.
+    categoria: 4
+    tipo: 2
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Mesa de ayuda
+    icono: {fileID: 21300000, guid: 5501d9cedcaf1ad439b9b5fcb27bec69, type: 3}
+  - id: registro_servidor
+    nombre: Registro de servidor
+    descripcion: Extracto de actividad de una sala de servidores.
+    uso: "Consulta su cronolog\xEDa como contexto del expediente."
+    categoria: 4
+    tipo: 2
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: "\xC1rea de servidores"
+    icono: {fileID: 21300000, guid: be3fdffbe8bf6d44dbce8dd4fe67808e, type: 3}
+  - id: respaldo_verificado
+    nombre: Respaldo verificado
+    descripcion: Copia de confianza conservada fuera del servidor afectado.
+    uso: "\xDAsala en la consola despu\xE9s de contener y diagnosticar el incidente."
+    categoria: 3
+    tipo: 0
+    maximo: 1
+    consumible: 1
+    requerido: 1
+    compatibilidad: Consola de respaldo (M04)
+    icono: {fileID: 21300000, guid: 1ff168a091e282e438546ee5756f987c, type: 3}
+  - id: evidencia_adicional
+    nombre: Evidencia digital
+    descripcion: "Anexo del expediente t\xE9cnico; no sustituye una pista de campa\xF1a."
+    uso: "Conserva el registro para consultarlo en el malet\xEDn."
+    categoria: 4
+    tipo: 2
+    maximo: 1
+    consumible: 0
+    requerido: 0
+    compatibilidad: Expediente NovaTech
+    icono: {fileID: 21300000, guid: ced4cafb1a8fe6a4090db26546a39d63, type: 3}
+  - id: taller_desbloqueado
+    nombre: Acceso al taller
+    descripcion: "Autorizaci\xF3n del primer reporte."
+    uso: Permite acceder al taller al progresar en la historia.
+    categoria: 3
+    tipo: 2
+    maximo: 1
+    consumible: 0
+    requerido: 1
+    compatibilidad: "Campa\xF1a"
+    icono: {fileID: 21300000, guid: b75169eece057cd46956e35b6f72f0ff, type: 3}

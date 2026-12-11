@@ -1,0 +1,20 @@
+save=C:/Users/jesus/AppData/LocalLow/DefaultCompany/My project (2)\novatech_progreso.json existe=True
+banner=DÍA 2 — PROBLEMAS DE HARDWARE
+objetivo=MISIÓN 02 — PROBLEMAS DE HARDWARE | Ve al taller de reparación y habla con Marco.
+objetivo tras intro=MISIÓN 02 — PROBLEMAS DE HARDWARE | Ve al taller de reparación y habla con Marco.
+ticket=EnInvestigacion objetivos=0 solucion=-
+estado M02=EnProgreso
+objetivo=Desenergiza el equipo antes de abrir el gabinete.
+decision seguridad visible=True
+tras seguridad: EnProceso objetivos=1 solucion=- | obj=Inspecciona el interior del equipo e identifica la causa.
+decision causa visible=True
+tras causa: EnProceso objetivos=2 solucion=- | obj=Retira una fuente de repuesto de la estantería del taller.
+inventario=fuente_alimentacion, | obj=Instala la fuente de repuesto en el equipo del taller.
+tras instalar: EnProceso objetivos=4 solucion=- | inv=vacio | obj=Enciende el equipo y comprueba que arranca.
+tras verificar: EnProceso objetivos=5 solucion=- | equipo=Encendida | obj=Reporta la solución a Martín en recepción.
+banner final=¡MISIÓN 02 COMPLETADA!
+M02 completada=True
+xp=225 reputacion=25 insignias=2
+ticket final=Resuelto objetivos=5 solucion=140 caracteres
+objetivo final=SIGUIENTE REPORTE | Habla con Martín para recibir el siguiente reporte.
+save restaurado desde respaldo

@@ -29,28 +29,22 @@ class MissionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Expanded(
-                  child: Text(
-                    mission.title,
-                    style: AppTypography.heading(17, weight: FontWeight.w600),
-                  ),
-                ),
-                StatusChip(
-                  status: mission.status,
-                  text: mission.isCompleted
-                      ? 'Completada'
-                      : (mission.status == MissionStatus.inProgress
-                            ? 'En curso'
-                            : 'Disponible'),
-                ),
-              ],
+            StatusChip(
+              status: mission.status,
+              text: mission.isCompleted
+                  ? 'Completada'
+                  : (mission.status == MissionStatus.inProgress
+                        ? 'En curso'
+                        : 'Disponible'),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              mission.title,
+              style: AppTypography.heading(18, weight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             Text(
-              'Categoría: ${mission.area} • Departamento: ${mission.department}',
+              '${mission.area} · ${mission.department}',
               style: const TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 12,
@@ -78,25 +72,15 @@ class MissionCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: <Widget>[
-                TextButton.icon(
-                  onPressed: onTap,
-                  icon: const Icon(
-                    Icons.visibility_rounded,
-                    color: AppColors.primaryCyan,
-                  ),
-                  label: Text(
-                    'Ver detalle',
-                    style: const TextStyle(
-                      color: AppColors.primaryCyan,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
+            const SizedBox(height: 4),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: onTap,
+                iconAlignment: IconAlignment.end,
+                icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                label: const Text('Ver detalle'),
+              ),
             ),
           ],
         ),

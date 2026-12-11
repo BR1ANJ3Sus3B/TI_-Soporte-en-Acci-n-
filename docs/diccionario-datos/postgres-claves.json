@@ -1,0 +1,1978 @@
+[
+  {
+    "table_name": "admin_event_entity",
+    "constraint_name": "constraint_admin_event_entity",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "associated_policy",
+    "constraint_name": "constraint_farsrpap",
+    "constraint_type": "p",
+    "column_name": "policy_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "associated_policy",
+    "constraint_name": "constraint_farsrpap",
+    "constraint_type": "p",
+    "column_name": "associated_policy_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "associated_policy",
+    "constraint_name": "fk_frsr5s213xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "associated_policy_id",
+    "referenced_table": "resource_server_policy",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "associated_policy",
+    "constraint_name": "fk_frsrpas14xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "policy_id",
+    "referenced_table": "resource_server_policy",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "authentication_execution",
+    "constraint_name": "constraint_auth_exec_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "authentication_execution",
+    "constraint_name": "fk_auth_exec_flow",
+    "constraint_type": "f",
+    "column_name": "flow_id",
+    "referenced_table": "authentication_flow",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "authentication_execution",
+    "constraint_name": "fk_auth_exec_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "authentication_flow",
+    "constraint_name": "constraint_auth_flow_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "authentication_flow",
+    "constraint_name": "fk_auth_flow_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "authenticator_config",
+    "constraint_name": "constraint_auth_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "authenticator_config",
+    "constraint_name": "fk_auth_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "authenticator_config_entry",
+    "constraint_name": "constraint_auth_cfg_pk",
+    "constraint_type": "p",
+    "column_name": "authenticator_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "authenticator_config_entry",
+    "constraint_name": "constraint_auth_cfg_pk",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "broker_link",
+    "constraint_name": "constr_broker_link_pk",
+    "constraint_type": "p",
+    "column_name": "identity_provider",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "broker_link",
+    "constraint_name": "constr_broker_link_pk",
+    "constraint_type": "p",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client",
+    "constraint_name": "constraint_7",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client",
+    "constraint_name": "uk_b71cjlbenv945rb6gcon438at",
+    "constraint_type": "u",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client",
+    "constraint_name": "uk_b71cjlbenv945rb6gcon438at",
+    "constraint_type": "u",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_attributes",
+    "constraint_name": "constraint_3c",
+    "constraint_type": "p",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_attributes",
+    "constraint_name": "constraint_3c",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_attributes",
+    "constraint_name": "fk3c47c64beacca966",
+    "constraint_type": "f",
+    "column_name": "client_id",
+    "referenced_table": "client",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "client_auth_flow_bindings",
+    "constraint_name": "c_cli_flow_bind",
+    "constraint_type": "p",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_auth_flow_bindings",
+    "constraint_name": "c_cli_flow_bind",
+    "constraint_type": "p",
+    "column_name": "binding_name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_initial_access",
+    "constraint_name": "cnstr_client_init_acc_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_initial_access",
+    "constraint_name": "fk_client_init_acc_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "client_node_registrations",
+    "constraint_name": "constraint_84",
+    "constraint_type": "p",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_node_registrations",
+    "constraint_name": "constraint_84",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_node_registrations",
+    "constraint_name": "fk4129723ba992f594",
+    "constraint_type": "f",
+    "column_name": "client_id",
+    "referenced_table": "client",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "client_scope",
+    "constraint_name": "pk_cli_template",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_scope",
+    "constraint_name": "uk_cli_scope",
+    "constraint_type": "u",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_scope",
+    "constraint_name": "uk_cli_scope",
+    "constraint_type": "u",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_scope_attributes",
+    "constraint_name": "fk_cl_scope_attr_scope",
+    "constraint_type": "f",
+    "column_name": "scope_id",
+    "referenced_table": "client_scope",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "client_scope_attributes",
+    "constraint_name": "pk_cl_tmpl_attr",
+    "constraint_type": "p",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_scope_attributes",
+    "constraint_name": "pk_cl_tmpl_attr",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_scope_client",
+    "constraint_name": "c_cli_scope_bind",
+    "constraint_type": "p",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_scope_client",
+    "constraint_name": "c_cli_scope_bind",
+    "constraint_type": "p",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_scope_role_mapping",
+    "constraint_name": "fk_cl_scope_rm_scope",
+    "constraint_type": "f",
+    "column_name": "scope_id",
+    "referenced_table": "client_scope",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "client_scope_role_mapping",
+    "constraint_name": "pk_template_scope",
+    "constraint_type": "p",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "client_scope_role_mapping",
+    "constraint_name": "pk_template_scope",
+    "constraint_type": "p",
+    "column_name": "role_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "component",
+    "constraint_name": "constr_component_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "component",
+    "constraint_name": "fk_component_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "component_config",
+    "constraint_name": "constr_component_config_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "component_config",
+    "constraint_name": "fk_component_config",
+    "constraint_type": "f",
+    "column_name": "component_id",
+    "referenced_table": "component",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "composite_role",
+    "constraint_name": "constraint_composite_role",
+    "constraint_type": "p",
+    "column_name": "composite",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "composite_role",
+    "constraint_name": "constraint_composite_role",
+    "constraint_type": "p",
+    "column_name": "child_role",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "composite_role",
+    "constraint_name": "fk_a63wvekftu8jo1pnj81e7mce2",
+    "constraint_type": "f",
+    "column_name": "composite",
+    "referenced_table": "keycloak_role",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "composite_role",
+    "constraint_name": "fk_gr7thllb9lu8q4vqa4524jjy8",
+    "constraint_type": "f",
+    "column_name": "child_role",
+    "referenced_table": "keycloak_role",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "credential",
+    "constraint_name": "constraint_f",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "credential",
+    "constraint_name": "fk_pfyr0glasqyl0dei3kl69r6v0",
+    "constraint_type": "f",
+    "column_name": "user_id",
+    "referenced_table": "user_entity",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "databasechangeloglock",
+    "constraint_name": "databasechangeloglock_pkey",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "default_client_scope",
+    "constraint_name": "fk_r_def_cli_scope_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "default_client_scope",
+    "constraint_name": "r_def_cli_scope_bind",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "default_client_scope",
+    "constraint_name": "r_def_cli_scope_bind",
+    "constraint_type": "p",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "event_entity",
+    "constraint_name": "constraint_4",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "constraint_name": "constr_fed_user_attr_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_consent",
+    "constraint_name": "constr_fed_user_consent_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_consent_cl_scope",
+    "constraint_name": "constraint_fgrntcsnt_clsc_pm",
+    "constraint_type": "p",
+    "column_name": "user_consent_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_consent_cl_scope",
+    "constraint_name": "constraint_fgrntcsnt_clsc_pm",
+    "constraint_type": "p",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_credential",
+    "constraint_name": "constr_fed_user_cred_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_group_membership",
+    "constraint_name": "constr_fed_user_group",
+    "constraint_type": "p",
+    "column_name": "group_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_group_membership",
+    "constraint_name": "constr_fed_user_group",
+    "constraint_type": "p",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_required_action",
+    "constraint_name": "constr_fed_required_action",
+    "constraint_type": "p",
+    "column_name": "required_action",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_required_action",
+    "constraint_name": "constr_fed_required_action",
+    "constraint_type": "p",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_role_mapping",
+    "constraint_name": "constr_fed_user_role",
+    "constraint_type": "p",
+    "column_name": "role_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "fed_user_role_mapping",
+    "constraint_name": "constr_fed_user_role",
+    "constraint_type": "p",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "federated_identity",
+    "constraint_name": "constraint_40",
+    "constraint_type": "p",
+    "column_name": "identity_provider",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "federated_identity",
+    "constraint_name": "constraint_40",
+    "constraint_type": "p",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "federated_identity",
+    "constraint_name": "fk404288b92ef007a6",
+    "constraint_type": "f",
+    "column_name": "user_id",
+    "referenced_table": "user_entity",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "federated_user",
+    "constraint_name": "constr_federated_user",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "group_attribute",
+    "constraint_name": "constraint_group_attribute_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "group_attribute",
+    "constraint_name": "fk_group_attribute_group",
+    "constraint_type": "f",
+    "column_name": "group_id",
+    "referenced_table": "keycloak_group",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "group_role_mapping",
+    "constraint_name": "constraint_group_role",
+    "constraint_type": "p",
+    "column_name": "role_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "group_role_mapping",
+    "constraint_name": "constraint_group_role",
+    "constraint_type": "p",
+    "column_name": "group_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "group_role_mapping",
+    "constraint_name": "fk_group_role_group",
+    "constraint_type": "f",
+    "column_name": "group_id",
+    "referenced_table": "keycloak_group",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "identity_provider",
+    "constraint_name": "constraint_2b",
+    "constraint_type": "p",
+    "column_name": "internal_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "identity_provider",
+    "constraint_name": "fk2b4ebc52ae5c3b34",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "identity_provider",
+    "constraint_name": "uk_2daelwnibji49avxsrtuf6xj33",
+    "constraint_type": "u",
+    "column_name": "provider_alias",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "identity_provider",
+    "constraint_name": "uk_2daelwnibji49avxsrtuf6xj33",
+    "constraint_type": "u",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "identity_provider_config",
+    "constraint_name": "constraint_d",
+    "constraint_type": "p",
+    "column_name": "identity_provider_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "identity_provider_config",
+    "constraint_name": "constraint_d",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "identity_provider_config",
+    "constraint_name": "fkdc4897cf864c4e43",
+    "constraint_type": "f",
+    "column_name": "identity_provider_id",
+    "referenced_table": "identity_provider",
+    "referenced_column": "internal_id"
+  },
+  {
+    "table_name": "identity_provider_mapper",
+    "constraint_name": "constraint_idpm",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "identity_provider_mapper",
+    "constraint_name": "fk_idpm_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "idp_mapper_config",
+    "constraint_name": "constraint_idpmconfig",
+    "constraint_type": "p",
+    "column_name": "idp_mapper_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "idp_mapper_config",
+    "constraint_name": "constraint_idpmconfig",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "idp_mapper_config",
+    "constraint_name": "fk_idpmconfig",
+    "constraint_type": "f",
+    "column_name": "idp_mapper_id",
+    "referenced_table": "identity_provider_mapper",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "jgroups_ping",
+    "constraint_name": "constraint_jgroups_ping",
+    "constraint_type": "p",
+    "column_name": "address",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "keycloak_group",
+    "constraint_name": "constraint_group",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "keycloak_group",
+    "constraint_name": "sibling_names",
+    "constraint_type": "u",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "keycloak_group",
+    "constraint_name": "sibling_names",
+    "constraint_type": "u",
+    "column_name": "parent_group",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "keycloak_group",
+    "constraint_name": "sibling_names",
+    "constraint_type": "u",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "keycloak_role",
+    "constraint_name": "UK_J3RWUVD56ONTGSUHOGM184WW2-2",
+    "constraint_type": "u",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "keycloak_role",
+    "constraint_name": "UK_J3RWUVD56ONTGSUHOGM184WW2-2",
+    "constraint_type": "u",
+    "column_name": "client_realm_constraint",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "keycloak_role",
+    "constraint_name": "constraint_a",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "keycloak_role",
+    "constraint_name": "fk_6vyqfe4cn4wlq8r6kt5vdsj5c",
+    "constraint_type": "f",
+    "column_name": "realm",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "migration_model",
+    "constraint_name": "constraint_migmod",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "migration_model",
+    "constraint_name": "uk_migration_update_time",
+    "constraint_type": "u",
+    "column_name": "update_time",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "migration_model",
+    "constraint_name": "uk_migration_version",
+    "constraint_type": "u",
+    "column_name": "version",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "offline_client_session",
+    "constraint_name": "constraint_offl_cl_ses_pk3",
+    "constraint_type": "p",
+    "column_name": "user_session_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "offline_client_session",
+    "constraint_name": "constraint_offl_cl_ses_pk3",
+    "constraint_type": "p",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "offline_client_session",
+    "constraint_name": "constraint_offl_cl_ses_pk3",
+    "constraint_type": "p",
+    "column_name": "client_storage_provider",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "offline_client_session",
+    "constraint_name": "constraint_offl_cl_ses_pk3",
+    "constraint_type": "p",
+    "column_name": "external_client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "offline_client_session",
+    "constraint_name": "constraint_offl_cl_ses_pk3",
+    "constraint_type": "p",
+    "column_name": "offline_flag",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "offline_user_session",
+    "constraint_name": "constraint_offl_us_ses_pk2",
+    "constraint_type": "p",
+    "column_name": "user_session_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "offline_user_session",
+    "constraint_name": "constraint_offl_us_ses_pk2",
+    "constraint_type": "p",
+    "column_name": "offline_flag",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "org",
+    "constraint_name": "ORG_pkey",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "org",
+    "constraint_name": "uk_org_alias",
+    "constraint_type": "u",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "org",
+    "constraint_name": "uk_org_alias",
+    "constraint_type": "u",
+    "column_name": "alias",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "org",
+    "constraint_name": "uk_org_group",
+    "constraint_type": "u",
+    "column_name": "group_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "org",
+    "constraint_name": "uk_org_name",
+    "constraint_type": "u",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "org",
+    "constraint_name": "uk_org_name",
+    "constraint_type": "u",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "org_domain",
+    "constraint_name": "ORG_DOMAIN_pkey",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "org_domain",
+    "constraint_name": "ORG_DOMAIN_pkey",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "policy_config",
+    "constraint_name": "constraint_dpc",
+    "constraint_type": "p",
+    "column_name": "policy_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "policy_config",
+    "constraint_name": "constraint_dpc",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "policy_config",
+    "constraint_name": "fkdc34197cf864c4e43",
+    "constraint_type": "f",
+    "column_name": "policy_id",
+    "referenced_table": "resource_server_policy",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "protocol_mapper",
+    "constraint_name": "constraint_pcm",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "protocol_mapper",
+    "constraint_name": "fk_cli_scope_mapper",
+    "constraint_type": "f",
+    "column_name": "client_scope_id",
+    "referenced_table": "client_scope",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "protocol_mapper",
+    "constraint_name": "fk_pcm_realm",
+    "constraint_type": "f",
+    "column_name": "client_id",
+    "referenced_table": "client",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "protocol_mapper_config",
+    "constraint_name": "constraint_pmconfig",
+    "constraint_type": "p",
+    "column_name": "protocol_mapper_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "protocol_mapper_config",
+    "constraint_name": "constraint_pmconfig",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "protocol_mapper_config",
+    "constraint_name": "fk_pmconfig",
+    "constraint_type": "f",
+    "column_name": "protocol_mapper_id",
+    "referenced_table": "protocol_mapper",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "realm",
+    "constraint_name": "constraint_4a",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm",
+    "constraint_name": "uk_orvsdmla56612eaefiq6wl5oi",
+    "constraint_type": "u",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_attribute",
+    "constraint_name": "constraint_9",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_attribute",
+    "constraint_name": "constraint_9",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_attribute",
+    "constraint_name": "fk_8shxd6l3e9atqukacxgpffptw",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "realm_default_groups",
+    "constraint_name": "con_group_id_def_groups",
+    "constraint_type": "u",
+    "column_name": "group_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_default_groups",
+    "constraint_name": "constr_realm_default_groups",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_default_groups",
+    "constraint_name": "constr_realm_default_groups",
+    "constraint_type": "p",
+    "column_name": "group_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_default_groups",
+    "constraint_name": "fk_def_groups_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "realm_enabled_event_types",
+    "constraint_name": "constr_realm_enabl_event_types",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_enabled_event_types",
+    "constraint_name": "constr_realm_enabl_event_types",
+    "constraint_type": "p",
+    "column_name": "value",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_enabled_event_types",
+    "constraint_name": "fk_h846o4h0w8epx5nwedrf5y69j",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "realm_events_listeners",
+    "constraint_name": "constr_realm_events_listeners",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_events_listeners",
+    "constraint_name": "constr_realm_events_listeners",
+    "constraint_type": "p",
+    "column_name": "value",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_events_listeners",
+    "constraint_name": "fk_h846o4h0w8epx5nxev9f5y69j",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "realm_localizations",
+    "constraint_name": "realm_localizations_pkey",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_localizations",
+    "constraint_name": "realm_localizations_pkey",
+    "constraint_type": "p",
+    "column_name": "locale",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_required_credential",
+    "constraint_name": "constraint_92",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_required_credential",
+    "constraint_name": "constraint_92",
+    "constraint_type": "p",
+    "column_name": "type",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_required_credential",
+    "constraint_name": "fk_5hg65lybevavkqfki3kponh9v",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "realm_smtp_config",
+    "constraint_name": "constraint_e",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_smtp_config",
+    "constraint_name": "constraint_e",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_smtp_config",
+    "constraint_name": "fk_70ej8xdxgxd0b9hh6180irr0o",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "realm_supported_locales",
+    "constraint_name": "constr_realm_supported_locales",
+    "constraint_type": "p",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_supported_locales",
+    "constraint_name": "constr_realm_supported_locales",
+    "constraint_type": "p",
+    "column_name": "value",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "realm_supported_locales",
+    "constraint_name": "fk_supported_locales_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "redirect_uris",
+    "constraint_name": "constraint_redirect_uris",
+    "constraint_type": "p",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "redirect_uris",
+    "constraint_name": "constraint_redirect_uris",
+    "constraint_type": "p",
+    "column_name": "value",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "redirect_uris",
+    "constraint_name": "fk_1burs8pb4ouj97h5wuppahv9f",
+    "constraint_type": "f",
+    "column_name": "client_id",
+    "referenced_table": "client",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "required_action_config",
+    "constraint_name": "constraint_req_act_cfg_pk",
+    "constraint_type": "p",
+    "column_name": "required_action_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "required_action_config",
+    "constraint_name": "constraint_req_act_cfg_pk",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "required_action_provider",
+    "constraint_name": "constraint_req_act_prv_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "required_action_provider",
+    "constraint_name": "fk_req_act_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_attribute",
+    "constraint_name": "fk_5hrm2vlf9ql5fu022kqepovbr",
+    "constraint_type": "f",
+    "column_name": "resource_id",
+    "referenced_table": "resource_server_resource",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_attribute",
+    "constraint_name": "res_attr_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_policy",
+    "constraint_name": "constraint_farsrpp",
+    "constraint_type": "p",
+    "column_name": "resource_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_policy",
+    "constraint_name": "constraint_farsrpp",
+    "constraint_type": "p",
+    "column_name": "policy_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_policy",
+    "constraint_name": "fk_frsrpos53xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "resource_id",
+    "referenced_table": "resource_server_resource",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_policy",
+    "constraint_name": "fk_frsrpp213xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "policy_id",
+    "referenced_table": "resource_server_policy",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_scope",
+    "constraint_name": "constraint_farsrsp",
+    "constraint_type": "p",
+    "column_name": "resource_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_scope",
+    "constraint_name": "constraint_farsrsp",
+    "constraint_type": "p",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_scope",
+    "constraint_name": "fk_frsrpos13xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "resource_id",
+    "referenced_table": "resource_server_resource",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_scope",
+    "constraint_name": "fk_frsrps213xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "scope_id",
+    "referenced_table": "resource_server_scope",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_server",
+    "constraint_name": "pk_resource_server",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "constraint_fapmt",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "fk_frsrho213xcx4wnkog82sspmt",
+    "constraint_type": "f",
+    "column_name": "resource_server_id",
+    "referenced_table": "resource_server",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "fk_frsrho213xcx4wnkog83sspmt",
+    "constraint_type": "f",
+    "column_name": "resource_id",
+    "referenced_table": "resource_server_resource",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "fk_frsrho213xcx4wnkog84sspmt",
+    "constraint_type": "f",
+    "column_name": "scope_id",
+    "referenced_table": "resource_server_scope",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "fk_frsrpo2128cx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "policy_id",
+    "referenced_table": "resource_server_policy",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "uk_frsr6t700s9v50bu18ws5pmt",
+    "constraint_type": "u",
+    "column_name": "owner",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "uk_frsr6t700s9v50bu18ws5pmt",
+    "constraint_type": "u",
+    "column_name": "requester",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "uk_frsr6t700s9v50bu18ws5pmt",
+    "constraint_type": "u",
+    "column_name": "resource_server_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "uk_frsr6t700s9v50bu18ws5pmt",
+    "constraint_type": "u",
+    "column_name": "resource_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "constraint_name": "uk_frsr6t700s9v50bu18ws5pmt",
+    "constraint_type": "u",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_policy",
+    "constraint_name": "constraint_farsrp",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_policy",
+    "constraint_name": "fk_frsrpo213xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "resource_server_id",
+    "referenced_table": "resource_server",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "constraint_name": "uk_frsrpt700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_policy",
+    "constraint_name": "uk_frsrpt700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "resource_server_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_resource",
+    "constraint_name": "constraint_farsr",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_resource",
+    "constraint_name": "fk_frsrho213xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "resource_server_id",
+    "referenced_table": "resource_server",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "constraint_name": "uk_frsr6t700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_resource",
+    "constraint_name": "uk_frsr6t700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "owner",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_resource",
+    "constraint_name": "uk_frsr6t700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "resource_server_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_scope",
+    "constraint_name": "constraint_farsrs",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_scope",
+    "constraint_name": "fk_frsrso213xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "resource_server_id",
+    "referenced_table": "resource_server",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "resource_server_scope",
+    "constraint_name": "uk_frsrst700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_server_scope",
+    "constraint_name": "uk_frsrst700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "resource_server_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_uris",
+    "constraint_name": "constraint_resour_uris_pk",
+    "constraint_type": "p",
+    "column_name": "resource_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_uris",
+    "constraint_name": "constraint_resour_uris_pk",
+    "constraint_type": "p",
+    "column_name": "value",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "resource_uris",
+    "constraint_name": "fk_resource_server_uris",
+    "constraint_type": "f",
+    "column_name": "resource_id",
+    "referenced_table": "resource_server_resource",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "revoked_token",
+    "constraint_name": "constraint_rt",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "role_attribute",
+    "constraint_name": "constraint_role_attribute_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "role_attribute",
+    "constraint_name": "fk_role_attribute_id",
+    "constraint_type": "f",
+    "column_name": "role_id",
+    "referenced_table": "keycloak_role",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "scope_mapping",
+    "constraint_name": "constraint_81",
+    "constraint_type": "p",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "scope_mapping",
+    "constraint_name": "constraint_81",
+    "constraint_type": "p",
+    "column_name": "role_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "scope_mapping",
+    "constraint_name": "fk_ouse064plmlr732lxjcn1q5f1",
+    "constraint_type": "f",
+    "column_name": "client_id",
+    "referenced_table": "client",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "scope_policy",
+    "constraint_name": "constraint_farsrsps",
+    "constraint_type": "p",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "scope_policy",
+    "constraint_name": "constraint_farsrsps",
+    "constraint_type": "p",
+    "column_name": "policy_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "scope_policy",
+    "constraint_name": "fk_frsrasp13xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "policy_id",
+    "referenced_table": "resource_server_policy",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "scope_policy",
+    "constraint_name": "fk_frsrpass3xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "scope_id",
+    "referenced_table": "resource_server_scope",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "server_config",
+    "constraint_name": "SERVER_CONFIG_pkey",
+    "constraint_type": "p",
+    "column_name": "server_config_key",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_attribute",
+    "constraint_name": "constraint_user_attribute_pk",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_attribute",
+    "constraint_name": "fk_5hrm2vlf9ql5fu043kqepovbr",
+    "constraint_type": "f",
+    "column_name": "user_id",
+    "referenced_table": "user_entity",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_consent",
+    "constraint_name": "constraint_grntcsnt_pm",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_consent",
+    "constraint_name": "fk_grntcsnt_user",
+    "constraint_type": "f",
+    "column_name": "user_id",
+    "referenced_table": "user_entity",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_consent",
+    "constraint_name": "uk_external_consent",
+    "constraint_type": "u",
+    "column_name": "client_storage_provider",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_consent",
+    "constraint_name": "uk_external_consent",
+    "constraint_type": "u",
+    "column_name": "external_client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_consent",
+    "constraint_name": "uk_external_consent",
+    "constraint_type": "u",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_consent",
+    "constraint_name": "uk_local_consent",
+    "constraint_type": "u",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_consent",
+    "constraint_name": "uk_local_consent",
+    "constraint_type": "u",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_consent_client_scope",
+    "constraint_name": "constraint_grntcsnt_clsc_pm",
+    "constraint_type": "p",
+    "column_name": "user_consent_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_consent_client_scope",
+    "constraint_name": "constraint_grntcsnt_clsc_pm",
+    "constraint_type": "p",
+    "column_name": "scope_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_consent_client_scope",
+    "constraint_name": "fk_grntcsnt_clsc_usc",
+    "constraint_type": "f",
+    "column_name": "user_consent_id",
+    "referenced_table": "user_consent",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_entity",
+    "constraint_name": "constraint_fb",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_entity",
+    "constraint_name": "uk_dykn684sl8up1crfei6eckhd7",
+    "constraint_type": "u",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_entity",
+    "constraint_name": "uk_dykn684sl8up1crfei6eckhd7",
+    "constraint_type": "u",
+    "column_name": "email_constraint",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_entity",
+    "constraint_name": "uk_ru8tt6t700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "realm_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_entity",
+    "constraint_name": "uk_ru8tt6t700s9v50bu18ws5ha6",
+    "constraint_type": "u",
+    "column_name": "username",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_federation_config",
+    "constraint_name": "constraint_f9",
+    "constraint_type": "p",
+    "column_name": "user_federation_provider_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_federation_config",
+    "constraint_name": "constraint_f9",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_federation_config",
+    "constraint_name": "fk_t13hpu1j94r2ebpekr39x5eu5",
+    "constraint_type": "f",
+    "column_name": "user_federation_provider_id",
+    "referenced_table": "user_federation_provider",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_federation_mapper",
+    "constraint_name": "constraint_fedmapperpm",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_federation_mapper",
+    "constraint_name": "fk_fedmapperpm_fedprv",
+    "constraint_type": "f",
+    "column_name": "federation_provider_id",
+    "referenced_table": "user_federation_provider",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_federation_mapper",
+    "constraint_name": "fk_fedmapperpm_realm",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_federation_mapper_config",
+    "constraint_name": "constraint_fedmapper_cfg_pm",
+    "constraint_type": "p",
+    "column_name": "user_federation_mapper_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_federation_mapper_config",
+    "constraint_name": "constraint_fedmapper_cfg_pm",
+    "constraint_type": "p",
+    "column_name": "name",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_federation_mapper_config",
+    "constraint_name": "fk_fedmapper_cfg",
+    "constraint_type": "f",
+    "column_name": "user_federation_mapper_id",
+    "referenced_table": "user_federation_mapper",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "constraint_name": "constraint_5c",
+    "constraint_type": "p",
+    "column_name": "id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_federation_provider",
+    "constraint_name": "fk_1fj32f6ptolw2qy60cd8n01e8",
+    "constraint_type": "f",
+    "column_name": "realm_id",
+    "referenced_table": "realm",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_group_membership",
+    "constraint_name": "constraint_user_group",
+    "constraint_type": "p",
+    "column_name": "group_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_group_membership",
+    "constraint_name": "constraint_user_group",
+    "constraint_type": "p",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_group_membership",
+    "constraint_name": "fk_user_group_user",
+    "constraint_type": "f",
+    "column_name": "user_id",
+    "referenced_table": "user_entity",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_required_action",
+    "constraint_name": "constraint_required_action",
+    "constraint_type": "p",
+    "column_name": "required_action",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_required_action",
+    "constraint_name": "constraint_required_action",
+    "constraint_type": "p",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_required_action",
+    "constraint_name": "fk_6qj3w1jw9cvafhe19bwsiuvmd",
+    "constraint_type": "f",
+    "column_name": "user_id",
+    "referenced_table": "user_entity",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "user_role_mapping",
+    "constraint_name": "constraint_c",
+    "constraint_type": "p",
+    "column_name": "role_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_role_mapping",
+    "constraint_name": "constraint_c",
+    "constraint_type": "p",
+    "column_name": "user_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "user_role_mapping",
+    "constraint_name": "fk_c4fqv34p1mbylloxang7b1q3l",
+    "constraint_type": "f",
+    "column_name": "user_id",
+    "referenced_table": "user_entity",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "web_origins",
+    "constraint_name": "constraint_web_origins",
+    "constraint_type": "p",
+    "column_name": "client_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "web_origins",
+    "constraint_name": "constraint_web_origins",
+    "constraint_type": "p",
+    "column_name": "value",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "web_origins",
+    "constraint_name": "fk_lojpho213xcx4wnkog82ssrfy",
+    "constraint_type": "f",
+    "column_name": "client_id",
+    "referenced_table": "client",
+    "referenced_column": "id"
+  },
+  {
+    "table_name": "workflow_state",
+    "constraint_name": "pk_workflow_state",
+    "constraint_type": "p",
+    "column_name": "execution_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "workflow_state",
+    "constraint_name": "uq_workflow_resource",
+    "constraint_type": "u",
+    "column_name": "workflow_id",
+    "referenced_table": null,
+    "referenced_column": null
+  },
+  {
+    "table_name": "workflow_state",
+    "constraint_name": "uq_workflow_resource",
+    "constraint_type": "u",
+    "column_name": "resource_id",
+    "referenced_table": null,
+    "referenced_column": null
+  }
+]

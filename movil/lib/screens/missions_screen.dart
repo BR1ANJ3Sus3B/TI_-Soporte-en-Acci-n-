@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ti_soporte_accion/models/mission.dart';
 import 'package:ti_soporte_accion/services/app_data_repository.dart';
+import 'package:ti_soporte_accion/services/auth_service.dart';
 import 'package:ti_soporte_accion/theme/app_colors.dart';
 import 'package:ti_soporte_accion/theme/app_typography.dart';
 import 'package:ti_soporte_accion/widgets/async_content.dart';
@@ -43,9 +44,15 @@ class _MissionsScreenState extends State<MissionsScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-                child: Text(
-                  _area == null ? 'Misiones' : 'Misiones · $_area',
-                  style: AppTypography.heading(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('CENTRO DE OPERACIONES', style: AppTypography.label(11, color: AppColors.cyan)),
+                    const SizedBox(height: 8),
+                    Text(_area == null ? 'Misiones' : 'Misiones · $_area', style: AppTypography.heading(24)),
+                    const SizedBox(height: 4),
+                    Text('Encuentra tu próximo desafío', style: AppTypography.label(13)),
+                  ],
                 ),
               ),
               if (repository.demoMode)
@@ -59,7 +66,9 @@ class _MissionsScreenState extends State<MissionsScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Text(
-                    'Catálogo recibido de la API autenticada.',
+                    AuthService.instance.isGuest
+                        ? 'Catálogo público: puede mostrarse una copia local sin conexión.'
+                        : 'Catálogo público de la API.',
                     style: AppTypography.label(
                       12,
                       color: AppColors.primaryCyan,
@@ -104,9 +113,23 @@ class _MissionsScreenState extends State<MissionsScreen> {
                       return matchesArea && matchesFilter;
                     }).toList()..sort((a, b) => a.id.compareTo(b.id));
                     if (missions.isEmpty) {
-                      return const Center(
-                        child: Text(
-                          'No hay misiones que coincidan con este filtro.',
+                      return Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.search_off_rounded, size: 40, color: AppColors.textSecondary),
+                              const SizedBox(height: 12),
+                              const Text('No hay misiones que coincidan con este filtro.', textAlign: TextAlign.center),
+                              const SizedBox(height: 12),
+                              if (_filter != _MissionFilter.all)
+                                OutlinedButton(
+                                  onPressed: () => setState(() => _filter = _MissionFilter.all),
+                                  child: const Text('Ver todas'),
+                                ),
+                            ],
+                          ),
                         ),
                       );
                     }
@@ -159,8 +182,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
     const routes = <String>[
       '/home',
       '/missions',
-      '/map',
-      '/progress',
+      '/achievements',
       '/profile',
     ];
     if (index != 1) Navigator.of(context).pushReplacementNamed(routes[index]);

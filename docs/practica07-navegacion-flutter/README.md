@@ -13,6 +13,8 @@ Se conserva también el [resumen original de bocetos a lápiz](recursos/vista_ge
 
 ## Abrir los entregables
 
+- [**Galería actualizada: mockups, wireframes y sketches con el estilo de la app móvil**](revision-movil/index.html). Las vistas estructurales se generan en el navegador a partir de la misma composición; no sustituyen los PNG originales. Las pantallas que no se identificaron en Flutter se marcan como propuestas y los datos son ilustrativos.
+
 - [**Navegación de sketches: 20 pantallas y cinco roles**](wireframes/navegacion.html). Pulsa los controles del teléfono en modo interactivo o usa las acciones laterales con los bocetos originales. Incluye historial, volver, reiniciar y navegación anterior/siguiente. Comprobación en navegador: `node scripts/verificar_roles.cjs --navegacion`.
 - [**20 wireframes P01–P20: galería y PNG individuales**](wireframes/index.html) · [Descargar ZIP](wireframes/wireframes-20.zip)
 - [**Wireframes de inicio por rol: jugador, docente, administrador, editor e institución**](wireframes/index.html)
@@ -125,3 +127,11 @@ El mismo selector aparece en `mockups-color/index.html`. Ahí, el modo **Normal*
 ### Panel de ficha ampliado (actualización)
 
 En `prototipo/index.html`, la ficha lateral se presenta con más anchura, imagen móvil más grande y tipografías mejoradas. El botón **⛶ Ampliar ficha** abre el panel grande sobre el diagrama; **↙ Reducir ficha** o la tecla **Esc** lo devuelve a su tamaño habitual. Los controles **Normal / Lápiz**, el rol, la pantalla seleccionada y la navegación permanecen disponibles. Diseño adaptable a pantallas pequeñas.
+
+
+## Navegación unificada
+
+Abre [Navegación de pantallas](wireframes/navegacion.html) o el [diagrama interactivo](prototipo/index.html). Los tres tipos de recursos se pueden consultar sin cambiar de pantalla ni de rol. Las imágenes PNG se recorren mediante las acciones laterales; las vistas interactivas permiten usar botones del teléfono. Los wireframes PNG de P09 son genéricos; el wireframe interactivo adapta el inicio al rol.
+
+### Wireframes corregidos
+Los modos wireframe, wireframepng e interactive de la navegación unificada abren los PNG estructurales de cajas y líneas, sin marco de teléfono. La navegación se realiza con los controles laterales. P09 es una imagen genérica; los permisos y destinos sí dependen del rol.

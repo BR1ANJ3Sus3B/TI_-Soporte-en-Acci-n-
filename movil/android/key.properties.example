@@ -1,0 +1,5 @@
+# Copia a key.properties y completa tus valores locales. No subas el archivo real.
+storeFile=../upload-keystore.jks
+storePassword=CAMBIAR
+keyAlias=upload
+keyPassword=CAMBIAR

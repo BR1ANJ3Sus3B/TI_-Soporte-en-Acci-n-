@@ -7,6 +7,7 @@ export const env = Object.freeze({
   keycloakAudience: csv(process.env.KEYCLOAK_AUDIENCE),
   keycloakJwksUri: process.env.KEYCLOAK_JWKS_URI ?? '',
   keycloakClientId: process.env.KEYCLOAK_CLIENT_ID ?? '',
+  firebaseProjectId: (process.env.FIREBASE_PROJECT_ID ?? '').trim(),
   corsOrigins: csv(process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://localhost:4173'),
   logLevel: process.env.LOG_LEVEL ?? 'info',
   metricsBearerToken: process.env.METRICS_BEARER_TOKEN ?? '',
@@ -22,5 +23,5 @@ export const env = Object.freeze({
 });
 
 export function isAuthConfigured(config = env) {
-  return Boolean(config.keycloakIssuer && config.keycloakAudience.length);
+  return Boolean((config.keycloakIssuer && config.keycloakAudience.length) || config.firebaseProjectId);
 }

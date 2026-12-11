@@ -1,0 +1,3572 @@
+[
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "admin_event_time",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "operation_type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "auth_realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "auth_client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "auth_user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "ip_address",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "resource_path",
+    "data_type": "character varying",
+    "character_maximum_length": 2550,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "representation",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "error",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "resource_type",
+    "data_type": "character varying",
+    "character_maximum_length": 64,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "admin_event_entity",
+    "column_name": "details_json",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "associated_policy",
+    "column_name": "policy_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "associated_policy",
+    "column_name": "associated_policy_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "alias",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "authenticator",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "flow_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "requirement",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "priority",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "authenticator_flow",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "auth_flow_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_execution",
+    "column_name": "auth_config",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_flow",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authentication_flow",
+    "column_name": "alias",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_flow",
+    "column_name": "description",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_flow",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authentication_flow",
+    "column_name": "provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authentication_flow",
+    "column_name": "top_level",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authentication_flow",
+    "column_name": "built_in",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authenticator_config",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authenticator_config",
+    "column_name": "alias",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authenticator_config",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authenticator_config_entry",
+    "column_name": "authenticator_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "authenticator_config_entry",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "authenticator_config_entry",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "broker_link",
+    "column_name": "identity_provider",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "broker_link",
+    "column_name": "storage_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "broker_link",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "broker_link",
+    "column_name": "broker_user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "broker_link",
+    "column_name": "broker_username",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "broker_link",
+    "column_name": "token",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "broker_link",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "full_scope_allowed",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "not_before",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "public_client",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "secret",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "base_url",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "bearer_only",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "management_url",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "surrogate_auth_required",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "protocol",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "node_rereg_timeout",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "frontchannel_logout",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "consent_required",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "service_accounts_enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "client_authenticator_type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "root_url",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "description",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "registration_token",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client",
+    "column_name": "standard_flow_enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "implicit_flow_enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "direct_access_grants_enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client",
+    "column_name": "always_display_in_console",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_attributes",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_attributes",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_attributes",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_auth_flow_bindings",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_auth_flow_bindings",
+    "column_name": "flow_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_auth_flow_bindings",
+    "column_name": "binding_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_initial_access",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_initial_access",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_initial_access",
+    "column_name": "timestamp",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_initial_access",
+    "column_name": "expiration",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_initial_access",
+    "column_name": "count",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_initial_access",
+    "column_name": "remaining_count",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_node_registrations",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_node_registrations",
+    "column_name": "value",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_node_registrations",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_scope",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_scope",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_scope",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_scope",
+    "column_name": "description",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_scope",
+    "column_name": "protocol",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_scope_attributes",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_scope_attributes",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 2048,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "client_scope_attributes",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_scope_client",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_scope_client",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_scope_client",
+    "column_name": "default_scope",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_scope_role_mapping",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "client_scope_role_mapping",
+    "column_name": "role_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "component",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "component",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "component",
+    "column_name": "parent_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "component",
+    "column_name": "provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "component",
+    "column_name": "provider_type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "component",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "component",
+    "column_name": "sub_type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "component_config",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "component_config",
+    "column_name": "component_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "component_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "component_config",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "composite_role",
+    "column_name": "composite",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "composite_role",
+    "column_name": "child_role",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "salt",
+    "data_type": "bytea",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "created_date",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "user_label",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "secret_data",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "credential_data",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "priority",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "credential",
+    "column_name": "version",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "author",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "filename",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "dateexecuted",
+    "data_type": "timestamp without time zone",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "orderexecuted",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "exectype",
+    "data_type": "character varying",
+    "character_maximum_length": 10,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "md5sum",
+    "data_type": "character varying",
+    "character_maximum_length": 35,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "description",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "comments",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "tag",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "liquibase",
+    "data_type": "character varying",
+    "character_maximum_length": 20,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "contexts",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "labels",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangelog",
+    "column_name": "deployment_id",
+    "data_type": "character varying",
+    "character_maximum_length": 10,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangeloglock",
+    "column_name": "id",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "databasechangeloglock",
+    "column_name": "locked",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "databasechangeloglock",
+    "column_name": "lockgranted",
+    "data_type": "timestamp without time zone",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "databasechangeloglock",
+    "column_name": "lockedby",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "default_client_scope",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "default_client_scope",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "default_client_scope",
+    "column_name": "default_scope",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "details_json",
+    "data_type": "character varying",
+    "character_maximum_length": 2550,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "error",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "ip_address",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "session_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "event_time",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "event_entity",
+    "column_name": "details_json_long_value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "storage_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 2024,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "long_value_hash",
+    "data_type": "bytea",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "long_value_hash_lower_case",
+    "data_type": "bytea",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_attribute",
+    "column_name": "long_value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "storage_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "created_date",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "last_updated_date",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "client_storage_provider",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_consent",
+    "column_name": "external_client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_consent_cl_scope",
+    "column_name": "user_consent_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_consent_cl_scope",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "salt",
+    "data_type": "bytea",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "created_date",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "storage_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "user_label",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "secret_data",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "credential_data",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_credential",
+    "column_name": "priority",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_group_membership",
+    "column_name": "group_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_group_membership",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_group_membership",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_group_membership",
+    "column_name": "storage_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_required_action",
+    "column_name": "required_action",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_required_action",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_required_action",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_required_action",
+    "column_name": "storage_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "fed_user_role_mapping",
+    "column_name": "role_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_role_mapping",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_role_mapping",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "fed_user_role_mapping",
+    "column_name": "storage_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "federated_identity",
+    "column_name": "identity_provider",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "federated_identity",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "federated_identity",
+    "column_name": "federated_user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "federated_identity",
+    "column_name": "federated_username",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "federated_identity",
+    "column_name": "token",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "federated_identity",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "federated_user",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "federated_user",
+    "column_name": "storage_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "federated_user",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "group_attribute",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "group_attribute",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "group_attribute",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "group_attribute",
+    "column_name": "group_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "group_role_mapping",
+    "column_name": "role_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "group_role_mapping",
+    "column_name": "group_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "internal_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "provider_alias",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "store_token",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "authenticate_by_default",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "add_token_role",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "trust_email",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "first_broker_login_flow_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "post_broker_login_flow_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "provider_display_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "link_only",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "organization_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider",
+    "column_name": "hide_on_login",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider_config",
+    "column_name": "identity_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider_config",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "identity_provider_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider_mapper",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider_mapper",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider_mapper",
+    "column_name": "idp_alias",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider_mapper",
+    "column_name": "idp_mapper_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "identity_provider_mapper",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "idp_mapper_config",
+    "column_name": "idp_mapper_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "idp_mapper_config",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "idp_mapper_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "jgroups_ping",
+    "column_name": "address",
+    "data_type": "character varying",
+    "character_maximum_length": 200,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "jgroups_ping",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 200,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "jgroups_ping",
+    "column_name": "cluster_name",
+    "data_type": "character varying",
+    "character_maximum_length": 200,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "jgroups_ping",
+    "column_name": "ip",
+    "data_type": "character varying",
+    "character_maximum_length": 200,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "jgroups_ping",
+    "column_name": "coord",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_group",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "keycloak_group",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_group",
+    "column_name": "parent_group",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "keycloak_group",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_group",
+    "column_name": "type",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "keycloak_group",
+    "column_name": "description",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_role",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "keycloak_role",
+    "column_name": "client_realm_constraint",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_role",
+    "column_name": "client_role",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "keycloak_role",
+    "column_name": "description",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_role",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_role",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_role",
+    "column_name": "client",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "keycloak_role",
+    "column_name": "realm",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "migration_model",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "migration_model",
+    "column_name": "version",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "migration_model",
+    "column_name": "update_time",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_client_session",
+    "column_name": "user_session_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_client_session",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_client_session",
+    "column_name": "offline_flag",
+    "data_type": "character varying",
+    "character_maximum_length": 4,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_client_session",
+    "column_name": "timestamp",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "offline_client_session",
+    "column_name": "data",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "offline_client_session",
+    "column_name": "client_storage_provider",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_client_session",
+    "column_name": "external_client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_client_session",
+    "column_name": "version",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "user_session_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "created_on",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "offline_flag",
+    "data_type": "character varying",
+    "character_maximum_length": 4,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "data",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "last_session_refresh",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "broker_session_id",
+    "data_type": "character varying",
+    "character_maximum_length": 1024,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "offline_user_session",
+    "column_name": "version",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "org",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org",
+    "column_name": "enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org",
+    "column_name": "group_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org",
+    "column_name": "description",
+    "data_type": "character varying",
+    "character_maximum_length": 4000,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "org",
+    "column_name": "alias",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org",
+    "column_name": "redirect_url",
+    "data_type": "character varying",
+    "character_maximum_length": 2048,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "org_domain",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org_domain",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org_domain",
+    "column_name": "verified",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "org_domain",
+    "column_name": "org_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "policy_config",
+    "column_name": "policy_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "policy_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "policy_config",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "protocol_mapper",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "protocol_mapper",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "protocol_mapper",
+    "column_name": "protocol",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "protocol_mapper",
+    "column_name": "protocol_mapper_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "protocol_mapper",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "protocol_mapper",
+    "column_name": "client_scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "protocol_mapper_config",
+    "column_name": "protocol_mapper_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "protocol_mapper_config",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "protocol_mapper_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "access_code_lifespan",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "user_action_lifespan",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "access_token_lifespan",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "account_theme",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "admin_theme",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "email_theme",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "events_enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "events_expiration",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "login_theme",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "not_before",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "password_policy",
+    "data_type": "character varying",
+    "character_maximum_length": 2550,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "registration_allowed",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "remember_me",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "reset_password_allowed",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "social",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "ssl_required",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "sso_idle_timeout",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "sso_max_lifespan",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "update_profile_on_soc_login",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "verify_email",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "master_admin_client",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "login_lifespan",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "internationalization_enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "default_locale",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "reg_email_as_username",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "admin_events_enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "admin_events_details_enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "edit_username_allowed",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "otp_policy_counter",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "otp_policy_window",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "otp_policy_period",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "otp_policy_digits",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "otp_policy_alg",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "otp_policy_type",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "browser_flow",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "registration_flow",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "direct_grant_flow",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "reset_credentials_flow",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "client_auth_flow",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "offline_session_idle_timeout",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "revoke_refresh_token",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "access_token_life_implicit",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "login_with_email_allowed",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "duplicate_emails_allowed",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "docker_auth_flow",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "refresh_token_max_reuse",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "allow_user_managed_access",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "sso_max_lifespan_remember_me",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "sso_idle_timeout_remember_me",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm",
+    "column_name": "default_role",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm_attribute",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_attribute",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_attribute",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm_default_groups",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_default_groups",
+    "column_name": "group_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_enabled_event_types",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_enabled_event_types",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_events_listeners",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_events_listeners",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_localizations",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_localizations",
+    "column_name": "locale",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_localizations",
+    "column_name": "texts",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_required_credential",
+    "column_name": "type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_required_credential",
+    "column_name": "form_label",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm_required_credential",
+    "column_name": "input",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_required_credential",
+    "column_name": "secret",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_required_credential",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_smtp_config",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_smtp_config",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "realm_smtp_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_supported_locales",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "realm_supported_locales",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "redirect_uris",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "redirect_uris",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "required_action_config",
+    "column_name": "required_action_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "required_action_config",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "required_action_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "required_action_provider",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "required_action_provider",
+    "column_name": "alias",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "required_action_provider",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "required_action_provider",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "required_action_provider",
+    "column_name": "enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "required_action_provider",
+    "column_name": "default_action",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "required_action_provider",
+    "column_name": "provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "required_action_provider",
+    "column_name": "priority",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_attribute",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_attribute",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_attribute",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_attribute",
+    "column_name": "resource_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_policy",
+    "column_name": "resource_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_policy",
+    "column_name": "policy_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_scope",
+    "column_name": "resource_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_scope",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server",
+    "column_name": "allow_rs_remote_mgmt",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server",
+    "column_name": "policy_enforce_mode",
+    "data_type": "smallint",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server",
+    "column_name": "decision_strategy",
+    "data_type": "smallint",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "owner",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "requester",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "created_timestamp",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "granted_timestamp",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "resource_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "resource_server_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_perm_ticket",
+    "column_name": "policy_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "column_name": "description",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "column_name": "type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "column_name": "decision_strategy",
+    "data_type": "smallint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "column_name": "logic",
+    "data_type": "smallint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "column_name": "resource_server_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_policy",
+    "column_name": "owner",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "column_name": "type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "column_name": "icon_uri",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "column_name": "owner",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "column_name": "resource_server_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "column_name": "owner_managed_access",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_resource",
+    "column_name": "display_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_scope",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_scope",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_scope",
+    "column_name": "icon_uri",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_server_scope",
+    "column_name": "resource_server_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_server_scope",
+    "column_name": "display_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "resource_uris",
+    "column_name": "resource_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "resource_uris",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "revoked_token",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "revoked_token",
+    "column_name": "expire",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "role_attribute",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "role_attribute",
+    "column_name": "role_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "role_attribute",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "role_attribute",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "scope_mapping",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "scope_mapping",
+    "column_name": "role_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "scope_policy",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "scope_policy",
+    "column_name": "policy_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "server_config",
+    "column_name": "server_config_key",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "server_config",
+    "column_name": "value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "server_config",
+    "column_name": "version",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_attribute",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_attribute",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_attribute",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_attribute",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_attribute",
+    "column_name": "long_value_hash",
+    "data_type": "bytea",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_attribute",
+    "column_name": "long_value_hash_lower_case",
+    "data_type": "bytea",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_attribute",
+    "column_name": "long_value",
+    "data_type": "text",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_consent",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_consent",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_consent",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_consent",
+    "column_name": "created_date",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_consent",
+    "column_name": "last_updated_date",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_consent",
+    "column_name": "client_storage_provider",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_consent",
+    "column_name": "external_client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_consent_client_scope",
+    "column_name": "user_consent_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_consent_client_scope",
+    "column_name": "scope_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "email",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "email_constraint",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "email_verified",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "enabled",
+    "data_type": "boolean",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "federation_link",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "first_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "last_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "username",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "created_timestamp",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "service_account_client_link",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_entity",
+    "column_name": "not_before",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_config",
+    "column_name": "user_federation_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_config",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_federation_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_mapper",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_mapper",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_mapper",
+    "column_name": "federation_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_mapper",
+    "column_name": "federation_mapper_type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_mapper",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_mapper_config",
+    "column_name": "user_federation_mapper_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_mapper_config",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_federation_mapper_config",
+    "column_name": "name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "column_name": "id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "column_name": "changed_sync_period",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "column_name": "display_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "column_name": "full_sync_period",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "column_name": "last_sync",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "column_name": "priority",
+    "data_type": "integer",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "column_name": "provider_name",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_federation_provider",
+    "column_name": "realm_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "user_group_membership",
+    "column_name": "group_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_group_membership",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_group_membership",
+    "column_name": "membership_type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_required_action",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_required_action",
+    "column_name": "required_action",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_role_mapping",
+    "column_name": "role_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "user_role_mapping",
+    "column_name": "user_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "web_origins",
+    "column_name": "client_id",
+    "data_type": "character varying",
+    "character_maximum_length": 36,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "web_origins",
+    "column_name": "value",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workflow_state",
+    "column_name": "execution_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workflow_state",
+    "column_name": "resource_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workflow_state",
+    "column_name": "workflow_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workflow_state",
+    "column_name": "workflow_provider_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "workflow_state",
+    "column_name": "resource_type",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "workflow_state",
+    "column_name": "scheduled_step_id",
+    "data_type": "character varying",
+    "character_maximum_length": 255,
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "workflow_state",
+    "column_name": "scheduled_step_timestamp",
+    "data_type": "bigint",
+    "character_maximum_length": null,
+    "is_nullable": "YES"
+  }
+]

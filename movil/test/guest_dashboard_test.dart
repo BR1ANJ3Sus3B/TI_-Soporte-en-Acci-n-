@@ -10,6 +10,30 @@ import 'package:ti_soporte_accion/models/mission.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('invitado conserva el catálogo público al perder conexión', () async {
+    FlutterSecureStorage.setMockInitialValues({});
+    final auth = AuthService();
+    await auth.continueAsGuest();
+    var online = true;
+    final api = ApiClient(
+      authService: auth,
+      baseUrl: 'https://api.example.test/api/v1',
+      client: MockClient((_) async => online
+          ? http.Response('[{"id":"remote-1","title":"Mision remota","description":"Prueba","category":"Redes","xp":10,"difficulty":"basic","status":"Disponible"}]', 200)
+          : http.Response('{}', 503)),
+    );
+    final repository = AppDataRepository(api: api, authService: auth, demoMode: false);
+    expect((await repository.getMissions()).single.id, 'remote-1');
+    await repository.startGuestMission('remote-1');
+    online = false;
+    final offline = await repository.getMissions();
+    expect(offline.single.id, 'remote-1');
+    expect(offline.single.status, MissionStatus.inProgress);
+    expect((await repository.getProgressSummary()).xp, 0);
+    api.close();
+    auth.dispose();
+  });
+
   test('catálogo remoto conserva actividad local al reiniciar', () async {
     FlutterSecureStorage.setMockInitialValues({});
     final auth = AuthService();

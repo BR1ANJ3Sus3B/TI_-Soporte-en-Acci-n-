@@ -50,4 +50,12 @@ class AppTypography {
         color: color,
         height: 1.25,
       );
+
+  static TextStyle pixel(double size, {Color color = AppColors.warning}) =>
+      TextStyle(
+        fontFamily: 'PressStart2P',
+        fontSize: size,
+        color: color,
+        height: 1.45,
+      );
 }

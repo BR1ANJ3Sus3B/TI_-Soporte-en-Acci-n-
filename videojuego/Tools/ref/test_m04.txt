@@ -1,0 +1,20 @@
+save=C:/Users/jesus/AppData/LocalLow/DefaultCompany/My project (2)\novatech_progreso.json existe=True
+banner=DÍA 4 — CÓDIGO ROJO
+objetivo=MISIÓN 04 — CÓDIGO ROJO | Habla con Martín en recepción: hay un incidente crítico activo.
+ticket=EnInvestigacion prioridad=Critica objetivos=0 solucion=-
+estado M04=EnProgreso
+objetivo=Contén el incidente: aísla el servidor afectado.
+decision contencion visible=True
+respuesta incorrecta -> EnInvestigacion prioridad=Critica objetivos=0 solucion=-
+tras contencion: EnProceso prioridad=Critica objetivos=1 solucion=- | obj=Identifica cómo entró el ataque al servidor.
+tras vector: EnProceso prioridad=Critica objetivos=2 solucion=- | obj=Retira el respaldo verificado del armario del área de servidores.
+inventario=respaldo_verificado, | obj=Restaura el servidor desde el respaldo con la consola.
+decision restauracion visible=True
+tras restaurar: EnProceso prioridad=Critica objetivos=4 solucion=- | inv=vacio | obj=Comprueba en el servidor que los servicios responden.
+tras verificar: EnProceso prioridad=Critica objetivos=5 solucion=- | servidor=Encendida | obj=Reporta el cierre del incidente a Martín en recepción.
+banner final=¡MISIÓN 04 COMPLETADA!
+M04 completada=True
+xp=475 reputacion=35 insignias=4
+caso_cerrado=True
+ticket final=Resuelto prioridad=Critica objetivos=5 solucion=171 caracteres
+save restaurado desde respaldo

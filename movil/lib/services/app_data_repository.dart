@@ -7,6 +7,7 @@ import 'package:ti_soporte_accion/models/skill.dart';
 import 'package:ti_soporte_accion/services/api_client.dart';
 import 'package:ti_soporte_accion/services/auth_service.dart';
 import 'package:ti_soporte_accion/services/guest_progress_store.dart';
+import 'package:ti_soporte_accion/services/guest_catalog_cache.dart';
 
 class DashboardData {
   const DashboardData({required this.profile, required this.currentMission});
@@ -102,16 +103,25 @@ class AppDataRepository {
     if (_guest) {
       try {
         if (_api.isConfigured) {
-          final catalog = _asList(await _api.getPublicJson('/missions'))
+          final items = _asList(await _api.getPublicJson('/missions'));
+          final catalog = items
               .map(Mission.fromJson)
               .toList(growable: false);
+          await GuestCatalogCache().write(items);
           return _guestMissions(
             await GuestProgressStore.instance.read(),
             catalog: catalog,
           );
         }
       } on ApiException {
-        // El catálogo incorporado permite seguir aprendiendo sin conexión.
+        // Se conserva la última copia pública si la red deja de estar disponible.
+      }
+      final cached = await GuestCatalogCache().read();
+      if (cached != null) {
+        return _guestMissions(
+          await GuestProgressStore.instance.read(),
+          catalog: cached.map(Mission.fromJson).toList(growable: false),
+        );
       }
       return _guestMissions(await GuestProgressStore.instance.read());
     }

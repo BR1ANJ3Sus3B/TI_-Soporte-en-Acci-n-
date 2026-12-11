@@ -122,7 +122,7 @@ class AppTheme {
           disabledForegroundColor: AppColors.textSecondary,
           disabledBackgroundColor: AppColors.borderPrimary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppColors.radiusMedium),
+            borderRadius: BorderRadius.circular(AppColors.radiusSmall),
           ),
           textStyle: const TextStyle(
             fontFamily: 'SpaceGrotesk',
@@ -134,9 +134,9 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primaryCyan,
-          side: const BorderSide(color: AppColors.borderSecondary),
+          side: const BorderSide(color: AppColors.primaryCyan, width: 1.5),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppColors.radiusMedium),
+            borderRadius: BorderRadius.circular(AppColors.radiusSmall),
           ),
         ),
       ),

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ti_soporte_accion/screens/login_screen.dart';
 import 'package:ti_soporte_accion/services/auth_service.dart';
 import 'package:ti_soporte_accion/widgets/session_gate.dart';
+import 'package:ti_soporte_accion/widgets/social_login_icons.dart';
 
 class FakeAppAuth extends FlutterAppAuth {
   Duration lifetime = const Duration(minutes: 5);
@@ -118,10 +119,32 @@ void main() {
     expect(auth.displayName, 'Usuario de prueba');
     expect(auth.email, 'test@example.com');
     expect(auth.roles, contains('estudiante'));
-    expect(auth.roleLabel, 'Jugador');
+    expect(auth.roleLabel, 'Estudiante/Jugador');
     expect(await auth.accessToken(), 'access');
     expect(tokenStore.value, isNotNull);
     expect(provider.request!.redirectUrl, AuthService.redirectUri);
+  });
+
+  test('dirige el acceso social al proveedor elegido en Keycloak', () async {
+    for (final socialProvider in SocialIdentityProvider.values) {
+      expect(await auth.login(provider: socialProvider), isTrue);
+      expect(provider.request!.additionalParameters,
+          <String, String>{'kc_idp_hint': socialProvider.alias});
+    }
+  });
+
+  testWidgets('el botón GitHub sustituye a Facebook y responde al toque',
+      (tester) async {
+    debugDefaultTargetPlatformOverride = null;
+    SocialIdentityProvider? selected;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SocialLoginIcons(onSelected: (provider) => selected = provider),
+      ),
+    ));
+    expect(find.byTooltip('Continuar con Facebook'), findsNothing);
+    await tester.tap(find.byTooltip('Continuar con GitHub'));
+    expect(selected, SocialIdentityProvider.github);
   });
 
   test('cancelar el navegador no autentica al usuario', () async {

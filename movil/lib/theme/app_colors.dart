@@ -6,18 +6,19 @@ class AppColors {
 
   static const Color primaryCyan = Color(0xFF4AE4EC);
   static const Color backgroundDark = Color(0xFF06132A);
+  static const Color backgroundAlt = Color(0xFF101C34);
   static const Color surfaceDark = Color(0xFF020D25);
-  static const Color containerDark = Color(0xFF0F1B33);
-  static const Color success = Color(0xFF10B981);
-  static const Color successLight = Color(0xFF4ADE80);
-  static const Color warning = Color(0xFFF59E0B);
+  static const Color containerDark = Color(0xFF0B1324);
+  static const Color success = Color(0xFF41DEA7);
+  static const Color successLight = Color(0xFF41DEA7);
+  static const Color warning = Color(0xFFFFB45B);
   static const Color error = Color(0xFFEF4444);
-  static const Color purple = Color(0xFFA855F7);
-  static const Color purpleSecondary = Color(0xFF8B5CF6);
-  static const Color textPrimary = Color(0xFFF8FAFC);
-  static const Color textSecondary = Color(0xFF94A3B8);
-  static const Color borderPrimary = Color(0xFF1E293B);
-  static const Color borderSecondary = Color(0xFF334155);
+  static const Color purple = Color(0xFF9A7CFF);
+  static const Color purpleSecondary = Color(0xFF9A7CFF);
+  static const Color textPrimary = Color(0xFFF3F7FF);
+  static const Color textSecondary = Color(0xFFA9B7CC);
+  static const Color borderPrimary = Color(0xFF34445F);
+  static const Color borderSecondary = Color(0xFF34445F);
 
   // Alias de compatibilidad para conservar las APIs visuales existentes.
   static const Color background = backgroundDark;
@@ -29,20 +30,20 @@ class AppColors {
   static const Color border = borderPrimary;
   static const Color cardHighlight = surfaceDark;
 
-  static const double radiusSmall = 12;
-  static const double radiusMedium = 16;
-  static const double radiusLarge = 20;
+  static const double radiusSmall = 8;
+  static const double radiusMedium = 12;
+  static const double radiusLarge = 16;
 
   static const LinearGradient backgroundGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomCenter,
-    colors: <Color>[backgroundDark, surfaceDark],
+    colors: <Color>[backgroundDark, backgroundAlt, surfaceDark],
   );
 
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: <Color>[primaryCyan, Color(0xFF2DD4E0)],
+    colors: <Color>[primaryCyan, primaryCyan],
   );
 
   static const LinearGradient cardGradient = LinearGradient(

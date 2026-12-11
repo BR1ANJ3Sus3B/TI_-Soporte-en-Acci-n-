@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "accountId": "039c2804-614a-4df2-b41a-4fd0c62e67bc",
+      "teamId": 54896,
+      "projectGuid": "71460fe1-84ba-4ad9-b019-e056e39a6d82",
+      "projectName": "videojuego",
+      "updatedAt": "2026-12-06T01:25:09.756Z"
+    },
+    {
+      "accountId": "33ed22e7-6489-4d88-97ba-1c68091545b9",
+      "teamId": 55371,
+      "projectGuid": "7beed4ea-fbfe-40bd-9391-cff6610c3e23",
+      "projectName": "videojuego",
+      "updatedAt": "2026-12-07T15:27:20.918Z"
+    }
+  ]
+}

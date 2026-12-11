@@ -129,18 +129,15 @@ class MapScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: CustomBottomNav(
-        currentIndex: 2,
+        currentIndex: 0,
         onTap: (int index) {
           const routes = <String>[
             '/home',
             '/missions',
-            '/map',
-            '/progress',
+            '/achievements',
             '/profile',
           ];
-          if (index != 2) {
-            Navigator.of(context).pushReplacementNamed(routes[index]);
-          }
+          Navigator.of(context).pushReplacementNamed(routes[index]);
         },
       ),
     );

@@ -4,6 +4,21 @@ La app usa `flutter_appauth` con Authorization Code + PKCE en el navegador del
 sistema; es un cliente público y no lleva Client Secret. La pantalla Stitch y el
 modo invitado siguen disponibles aunque no se compile con Keycloak.
 
+## Acceso social
+
+Los botones Google, GitHub y LinkedIn invocan el mismo flujo seguro de AppAuth,
+con `kc_idp_hint` igual al alias `google`, `github` o `linkedin` respectivamente.
+En el realm de Keycloak deben existir proveedores de identidad habilitados con
+esos alias. Cada proveedor requiere su propio cliente OAuth y su secreto,
+configurados **solo en Keycloak**, además de la URI de retorno de Keycloak que
+indique su pantalla de configuración. No incluyas secretos de Google, GitHub o
+LinkedIn en Flutter ni en `--dart-define`.
+
+Si un proveedor no está configurado en Keycloak, su botón puede abrir la página
+normal de Keycloak o mostrar un error del servidor; el cliente móvil por sí solo
+no puede completar ese inicio de sesión. La vista web de Flutter tampoco ejecuta
+AppAuth: prueba el acceso social en Android o iOS con los valores de Keycloak.
+
 ## Configuración local verificada
 
 Inspección local del 2026-11-22:
