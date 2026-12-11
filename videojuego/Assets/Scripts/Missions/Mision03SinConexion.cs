@@ -63,6 +63,10 @@ public sealed class Mision03SinConexion : MonoBehaviour
         if (switchRed != null) { switchRed.AlInteractuar += AlInteractuarSwitch; switchRed.EstablecerTextoInteraccion("Revisar el switch del laboratorio"); }
         if (terminalRed != null) { terminalRed.AlInteractuar += AlInteractuarTerminal; terminalRed.EstablecerTextoInteraccion("Usar la terminal de red"); }
         if (panelParches != null) panelParches.AlExaminar += AlExaminarPanel;
+        var maletin = InventoryService.Instancia;
+        maletin?.RegistrarUso(switchRed, ItemParche, () => fase == Fase.ConectarPuerto, AlInteractuarSwitch);
+        maletin?.RegistrarUso(switchRed, "probador_cables", () => fase == Fase.DiagnosticoEnlace, AlInteractuarSwitch);
+        maletin?.RegistrarUso(terminalRed, "laptop", () => fase == Fase.ProbarConectividad, AlInteractuarTerminal);
 
         GameUI.Instancia?.ConfigurarJugador("Alex");
 
@@ -309,7 +313,7 @@ public sealed class Mision03SinConexion : MonoBehaviour
         {
             new DialogueLine("Richard", "Sofía me confirmó que ya navega. ¿Qué encontraste en el switch?"),
             new DialogueLine("Richard", "Sin enlace en el puerto y el parche de la roseta desconectado: eso explica el «Sin conexión»."),
-            new DialogueLine("Richard", "Conectaste al puerto correcto y lo verificaste con ping. Un cierre de cableado impecable.")
+            new DialogueLine("Richard", "La conexión está reparada. Pero hay algo raro en el registro: " + CampanaNovaTech.Pista(2))
         }, CerrarTicketYCompletar);
     }
 
@@ -340,7 +344,7 @@ public sealed class Mision03SinConexion : MonoBehaviour
         GameUI.Instancia?.MostrarBanner("¡MISIÓN 03 COMPLETADA!",
             "TKT-3001 cerrado: parche de red reconectado al puerto correcto y conectividad verificada.\n" +
             "+" + xp + " XP   ·   +10 reputación   ·   Área de servidores desbloqueada\n" +
-            "Habla con Richard para continuar.",
+            "Pista 3/4 archivada. Habla con Richard para continuar.",
             null);
     }
 

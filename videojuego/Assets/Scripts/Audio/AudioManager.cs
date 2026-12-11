@@ -12,6 +12,7 @@ using UnityEngine.SceneManagement;
 public sealed class AudioManager : MonoBehaviour
 {
     private const string RutaMenu = "Audio/Musica/Menu";
+    private const string RutaIntroduccion = "Audio/Musica/Introduccion";
     private const string RutaOficina = "Audio/Musica/Oficina";
     private const string RutaRedes = "Audio/Musica/Redes";
     private const string RutaPaso = "Audio/Sfx/Paso";
@@ -138,9 +139,21 @@ public sealed class AudioManager : MonoBehaviour
         }
     }
 
-    private void PonerTema(string escena)
+    public static void ReproducirIntroduccion()
     {
-        var clip = CargarClip(TemaDe(escena));
+        if (instancia != null) instancia.CambiarTema(RutaIntroduccion);
+    }
+
+    public static void RestaurarTemaDeEscena()
+    {
+        if (instancia != null) instancia.PonerTema(SceneManager.GetActiveScene().name);
+    }
+
+    private void PonerTema(string escena) => CambiarTema(TemaDe(escena));
+
+    private void CambiarTema(string ruta)
+    {
+        var clip = CargarClip(ruta);
         if (clip == null || clip == temaActual) return;
 
         temaActual = clip;

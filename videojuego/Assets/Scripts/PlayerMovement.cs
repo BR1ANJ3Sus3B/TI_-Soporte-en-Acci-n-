@@ -36,18 +36,16 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         // Movimiento con WASD
-        bool interfazAbierta = (GameUI.Instancia != null &&
+        bool interfazAbierta = FinalSabotaje.CinematicaActiva || (GameUI.Instancia != null &&
             (GameUI.Instancia.DecisionVisible || GameUI.Instancia.BannerVisible || GameUI.Instancia.PanelVisible)) ||
             (DialogueRunner.Instancia != null && DialogueRunner.Instancia.Activo);
-        movimiento.x = interfazAbierta ? 0 : Input.GetAxisRaw("Horizontal");
-        movimiento.y = interfazAbierta ? 0 : Input.GetAxisRaw("Vertical");
-
-        movimiento = movimiento.normalized;
+        movimiento = interfazAbierta ? Vector2.zero : Vector2.ClampMagnitude(
+            (GameUI.Instancia?.Controles?.Eje ?? Vector2.zero) +
+            new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
 
         // Detectar si Alex está corriendo
-        corriendo =
-            Input.GetKey(KeyCode.LeftShift) ||
-            Input.GetKey(KeyCode.RightShift);
+        corriendo = !interfazAbierta && (GameUI.Instancia?.Controles?.Corriendo == true ||
+            Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
 
         // Indicar si está en movimiento
         bool estaMoviendose = movimiento != Vector2.zero;

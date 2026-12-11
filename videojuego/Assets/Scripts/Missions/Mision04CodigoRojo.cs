@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Misión 04 — Código rojo.
@@ -49,7 +48,6 @@ public sealed class Mision04CodigoRojo : MonoBehaviour
     [SerializeField] private ObjetoExaminable armarioRespaldo;
 
     private Fase fase = Fase.Introduccion;
-    private bool esperandoSiguiente;
     private readonly Color colorAlerta = new Color(1f, 0.46f, 0.42f);
 
     private string Titulo => definicion != null
@@ -65,6 +63,7 @@ public sealed class Mision04CodigoRojo : MonoBehaviour
         if (servidor != null) { servidor.AlInteractuar += AlInteractuarServidor; servidor.EstablecerTextoInteraccion("Revisar el servidor crítico"); }
         if (consola != null) { consola.AlInteractuar += AlInteractuarConsola; consola.EstablecerTextoInteraccion("Usar la consola de respaldo"); }
         if (armarioRespaldo != null) armarioRespaldo.AlExaminar += AlExaminarArmario;
+        InventoryService.Instancia?.RegistrarUso(consola, ItemRespaldo, () => fase == Fase.Restaurar, AlInteractuarConsola);
 
         GameUI.Instancia?.ConfigurarJugador("Alex");
 
@@ -128,6 +127,7 @@ public sealed class Mision04CodigoRojo : MonoBehaviour
     {
         if (ticket.estado == EstadoTicket.Resuelto)
         {
+            MissionService.Instancia?.EstablecerEstado(IdMision, MissionStatus.Completada);
             RestaurarCompletada();
             return;
         }
@@ -187,11 +187,9 @@ public sealed class Mision04CodigoRojo : MonoBehaviour
     private void RestaurarCompletada()
     {
         fase = Fase.Completada;
-        esperandoSiguiente = true;
         servidor?.Encender();
         consola?.Encender();
-        GameUI.Instancia?.MostrarObjetivo("INCIDENTE CERRADO",
-            "Habla con Martín para cerrar el día.");
+        FinalSabotaje.MostrarObjetivoActual();
     }
 
     // -------------------------------------------------------------- Martín
@@ -208,8 +206,7 @@ public sealed class Mision04CodigoRojo : MonoBehaviour
                 CierreDeMartin();
                 break;
             case Fase.Completada:
-                if (esperandoSiguiente) Despedida();
-                else DialogoSuelto("Martín", "El incidente quedó documentado. Fue un día duro.");
+                Despedida();
                 break;
             default:
                 DialogoSuelto("Martín", PistaDeMartin());
@@ -294,7 +291,7 @@ public sealed class Mision04CodigoRojo : MonoBehaviour
         {
             new DialogueLine("Martín", "Richard me pasó el parte: aislaste el servidor antes de tocar nada."),
             new DialogueLine("Martín", "Identificaste el adjunto del correo, restauraste el respaldo verificado y comprobaste los servicios."),
-            new DialogueLine("Martín", "Esto es exactamente el protocolo. El caso queda cerrado y documentado.")
+            new DialogueLine("Martín", "Los cuatro incidentes apuntan al mismo lugar. " + CampanaNovaTech.Pista(3))
         }, CerrarTicketYCompletar);
     }
 
@@ -316,36 +313,27 @@ public sealed class Mision04CodigoRojo : MonoBehaviour
         MissionService.Instancia?.EstablecerEstado(IdMision, MissionStatus.Completada);
 
         fase = Fase.Completada;
-        esperandoSiguiente = true;
 
         int xp = definicion != null ? definicion.recompensaXp : 125;
-        GameUI.Instancia?.MostrarObjetivo("INCIDENTE CERRADO",
-            "Habla con Martín para cerrar el día.");
+        FinalSabotaje.MostrarObjetivoActual();
         AudioManager.Exito();
         GameUI.Instancia?.MostrarBanner("¡MISIÓN 04 COMPLETADA!",
             "TKT-4001 cerrado: servidor aislado, respaldo restaurado y servicios verificados.\n" +
             "+" + xp + " XP   ·   +10 reputación   ·   Informe de incidente archivado\n" +
-            "Habla con Martín para cerrar el día.",
-            null);
+            "Pista 4/4 archivada. Consulta tu objetivo para continuar la investigación.",
+            FinalSabotaje.MostrarObjetivoActual);
     }
 
     private void Despedida()
     {
-        var lineas = new[]
-        {
-            new DialogueLine("Martín", "El edificio vuelve a estar operativo. Hoy aprendiste lo que no enseña ningún manual."),
-            new DialogueLine("Martín", "Cuando quieras, volvemos a la mesa de ayuda. NovaTech te necesita.")
-        };
-
-        if (DialogueRunner.Instancia != null) DialogueRunner.Instancia.Reproducir(lineas, VolverAlMenu);
-        else VolverAlMenu();
-    }
-
-    private void VolverAlMenu()
-    {
-        const string menu = "MainMenu";
-        if (Application.CanStreamedLevelBeLoaded(menu)) SceneManager.LoadScene(menu);
-        else GameUI.Instancia?.MostrarAviso("No se encontró el menú principal.", Color.white);
+        var datos = ProgressService.Instancia?.Datos;
+        if (CampanaNovaTech.FinalResuelto(datos))
+            DialogoSuelto("Martín", "La policía recibió el expediente y el edificio vuelve a estar operativo. Bien hecho, Alex.");
+        else if (CampanaNovaTech.PuedeInvestigar(datos))
+            DialogoSuelto("Martín", "Busca la pared falsa en el lado este del laboratorio de redes. Yo estaré atento a la radio.");
+        else
+            DialogoSuelto("Martín", "Todavía faltan reportes. Completa las misiones pendientes para juntar las cuatro pistas.");
+        FinalSabotaje.MostrarObjetivoActual();
     }
 
     // ------------------------------------------------------------- Richard

@@ -10,8 +10,8 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Update()
     {
-        if (DialogueRunner.Instancia != null &&
-            (DialogueRunner.Instancia.Activo || DialogueRunner.Instancia.CerradoEsteFrame))
+        if (FinalSabotaje.CinematicaActiva || (DialogueRunner.Instancia != null &&
+            (DialogueRunner.Instancia.Activo || DialogueRunner.Instancia.CerradoEsteFrame)))
         {
             cercano = null;
             return;
@@ -23,7 +23,8 @@ public class PlayerInteractor : MonoBehaviour
             return;
         }
         cercano = InteractableBase.MasCercano(transform.position, alcance);
-        if (cercano != null && Input.GetKeyDown(teclaInteraccion))
+        bool toque = GameUI.Instancia?.Controles?.ConsumirInteraccion() == true;
+        if (cercano != null && (Input.GetKeyDown(teclaInteraccion) || toque))
         {
             AudioManager.Interaccion();
             cercano.Interactuar();
@@ -32,28 +33,35 @@ public class PlayerInteractor : MonoBehaviour
 
     private void OnGUI()
     {
-        if (cercano == null || !cercano.PuedeInteractuar) return;
+        if (cercano == null || !cercano.PuedeInteractuar || GameUI.Instancia?.DialogoVisible == true) return;
 
         // Se dibuja en el mismo espacio virtual que el resto de la interfaz (960x540).
-        float escala = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
+        Rect segura = ControlesTactiles.AreaSegura;
+        float escala = Mathf.Min(segura.width / 960f, segura.height / 540f);
+        if (escala <= 0) return;
         var matrizAnterior = GUI.matrix;
-        GUI.matrix = Matrix4x4.Scale(new Vector3(escala, escala, 1f));
+        GUI.matrix = Matrix4x4.TRS(new Vector3(segura.xMin, Screen.height - segura.yMax, 0),
+            Quaternion.identity, new Vector3(escala, escala, 1));
 
-        float ancho = Screen.width / escala;
-        float alto = Screen.height / escala;
+        float ancho = segura.width / escala;
+        float alto = segura.height / escala;
 
         if (estiloPrompt == null)
         {
             estiloPrompt = new GUIStyle(GUI.skin.label)
             {
-                fontSize = 16,
+                fontSize = 14,
+                wordWrap = true,
                 fontStyle = FontStyle.Bold,
                 alignment = TextAnchor.MiddleCenter,
                 normal = { textColor = new Color(0.88f, 0.96f, 1f) }
             };
         }
 
-        var area = new Rect((ancho - 460f) * 0.5f, alto - 98f, 460f, 44f);
+        float w = Mathf.Min(360f, ancho * .39f);
+        var contenido = new GUIContent((ControlesTactiles.Activos ? "" : "[ E ]   ") + cercano.TextoInteraccion);
+        float h = Mathf.Max(28f, estiloPrompt.CalcHeight(contenido, w - 24f) + 8f);
+        var area = new Rect((ancho - w) * .5f, alto - 49f - h, w, h);
         var colorAnterior = GUI.color;
 
         GUI.color = new Color(0f, 0f, 0f, 0.45f);
@@ -68,8 +76,7 @@ public class PlayerInteractor : MonoBehaviour
 
         GUI.color = colorAnterior;
 
-        GUI.Label(new Rect(area.x + 16f, area.y + 11f, area.width - 32f, area.height - 22f),
-            "[ E ]   " + cercano.TextoInteraccion, estiloPrompt);
+        GUI.Label(new Rect(area.x + 12f, area.y + 4f, area.width - 24f, area.height - 8f), contenido, estiloPrompt);
 
         GUI.matrix = matrizAnterior;
     }

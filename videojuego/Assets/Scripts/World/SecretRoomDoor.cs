@@ -29,6 +29,8 @@ public class SecretRoomDoor : InteractableBase
 
     public string MensajeBloqueado => mensajeBloqueado;
 
+    public override bool PuedeInteractuar => base.PuedeInteractuar && !Desbloqueada;
+
     public override string TextoInteraccion =>
         Desbloqueada ? "La pared está abierta" : "Examinar la pared del fondo";
 

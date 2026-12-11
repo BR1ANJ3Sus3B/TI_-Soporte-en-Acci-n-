@@ -12,6 +12,80 @@ public class InventoryService : MonoBehaviour
     public static InventoryService Instancia { get; private set; }
 
     public event Action AlCambiar;
+    private readonly List<UsoLocal> usos = new List<UsoLocal>();
+    private sealed class UsoLocal
+    {
+        public InteractableBase Equipo;
+        public string Id;
+        public Func<bool> Disponible;
+        public Action Ejecutar;
+    }
+
+    public void RegistrarUso(InteractableBase equipo, string id, Func<bool> disponible, Action ejecutar)
+    {
+        if (equipo == null || ejecutar == null) return;
+        usos.RemoveAll(u => u.Equipo == equipo && u.Id == id);
+        usos.Add(new UsoLocal { Equipo = equipo, Id = id, Disponible = disponible, Ejecutar = ejecutar });
+    }
+
+    public bool IntentarUso(string id, Vector2 posicion, Action antesDeEjecutar, out string aviso)
+    {
+        aviso = "Acércate al equipo autorizado para usar el objeto.";
+        if (!Contiene(id)) return false;
+        UsoLocal mejor = null;
+        bool equipoCercano = false;
+        float distancia = float.PositiveInfinity;
+        foreach (var uso in usos)
+        {
+            if (uso.Equipo == null || !uso.Equipo.PuedeInteractuar) continue;
+            float d = Vector2.Distance(posicion, uso.Equipo.PuntoInteraccion);
+            if (d > Mathf.Max(1.9f, uso.Equipo.RadioInteraccion)) continue;
+            equipoCercano = true;
+            if (uso.Id != id || d >= distancia) continue;
+            distancia = d;
+            mejor = uso;
+        }
+        if (mejor == null)
+        {
+            if (equipoCercano) aviso = "Este componente no corresponde con el diagnóstico del equipo";
+            return false;
+        }
+        if (mejor.Disponible != null && !mejor.Disponible())
+        {
+            aviso = "Primero identifica la causa del problema antes de cambiar componentes.";
+            return false;
+        }
+        antesDeEjecutar?.Invoke();
+        mejor.Ejecutar();
+        aviso = null;
+        return true;
+    }
+
+    private void Start()
+    {
+        if (Instancia == this) RecoleccionNovaTech.Poblar(gameObject.scene);
+    }
+
+    public bool YaRecogido(string clave) => ProgressService.Instancia?.Datos?.objetosRecogidos?.Contains(clave) == true;
+
+    public bool Recoger(DefinicionMaletin definicion, string clave)
+    {
+        var datos = ProgressService.Instancia?.Datos;
+        if (datos == null || definicion == null || string.IsNullOrWhiteSpace(clave) || YaRecogido(clave)) return false;
+        var item = Obtener(definicion.id);
+        if (item != null && item.Cantidad >= definicion.maximo)
+        {
+            GameUI.Instancia?.MostrarAviso("No hay espacio para más unidades de " + definicion.nombre + ".", Color.white);
+            return false;
+        }
+        if (item == null) Lista.Add(new ItemInventario(definicion.id, definicion.nombre, definicion.descripcion));
+        else item.cantidad = item.Cantidad + 1;
+        if (datos.objetosRecogidos == null) datos.objetosRecogidos = new List<string>();
+        datos.objetosRecogidos.Add(clave);
+        Notificar();
+        GameUI.Instancia?.MostrarToast("+1 " + definicion.nombre + " · añadido al inventario.", definicion.icono);
+        return true;
+    }
 
     private readonly List<ItemInventario> respaldo = new List<ItemInventario>();
 
@@ -78,7 +152,10 @@ public class InventoryService : MonoBehaviour
     public bool Quitar(string id)
     {
         if (string.IsNullOrEmpty(id)) return false;
-        if (Lista.RemoveAll(item => item != null && item.id == id) == 0) return false;
+        var item = Obtener(id);
+        if (item == null) return false;
+        if (item.Cantidad > 1) item.cantidad = item.Cantidad - 1;
+        else Lista.Remove(item);
         Notificar();
         return true;
     }

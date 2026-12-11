@@ -43,6 +43,11 @@ public class ProgressService : MonoBehaviour
         if (Instancia == this) Instancia = null;
     }
 
+    void OnApplicationQuit()
+    {
+        SaveService.Borrar();
+    }
+
     private void Sanear()
     {
         if (datos == null) datos = new SaveData();
@@ -51,6 +56,7 @@ public class ProgressService : MonoBehaviour
         if (datos.objetivos == null) datos.objetivos = new List<string>();
         if (datos.tickets == null) datos.tickets = new List<TicketData>();
         if (datos.inventario == null) datos.inventario = new List<ItemInventario>();
+        if (datos.objetosRecogidos == null) datos.objetosRecogidos = new List<string>();
         if (datos.misionActiva == null) datos.misionActiva = "";
     }
 
@@ -76,6 +82,9 @@ public class ProgressService : MonoBehaviour
         datos.misionesCompletadas.Add(id);
         if (datos.misionActiva == id) datos.misionActiva = "";
         Guardar();
+        for (int i = 0; i < CampanaNovaTech.Total; i++)
+            if (CampanaNovaTech.Completada(datos, i) && id == "M0" + (i + 1))
+                GameUI.Instancia?.MostrarToast("Pista " + (i + 1) + "/" + CampanaNovaTech.Total + " archivada.", CatalogoMaletin.Buscar("evidencia_adicional")?.icono);
     }
 
     public void EstablecerMisionActiva(string id)
@@ -96,6 +105,7 @@ public class ProgressService : MonoBehaviour
         if (cantidad <= 0) return;
         datos.xp += cantidad;
         Guardar();
+        GameUI.Instancia?.MostrarToast("+" + cantidad + " XP obtenidos.");
     }
 
     public void OtorgarReputacion(int cantidad)

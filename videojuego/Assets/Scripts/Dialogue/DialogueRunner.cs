@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// Reproductor de conversaciones. Encola las líneas y las muestra de una en una; el
-/// jugador avanza con E, Espacio o clic. Al cerrar la última línea devuelve el control
+/// jugador avanza con E, Espacio, clic en PC o el botón Continuar en móvil. Al cerrar la última línea devuelve el control
 /// y ejecuta la acción de cierre, que es la que hace avanzar a la misión.
 /// </summary>
 public class DialogueRunner : MonoBehaviour
@@ -66,13 +66,15 @@ public class DialogueRunner : MonoBehaviour
         if (Time.frameCount == frameApertura) return;
 
         if (Input.GetKeyDown(teclaAvanzar) || Input.GetKeyDown(teclaAlterna) ||
-            Input.GetMouseButtonDown(0))
+            (!ControlesTactiles.Activos && Input.GetMouseButtonDown(0)))
             Avanzar();
     }
 
     public void Avanzar()
     {
-        if (!activo) return;
+        if (!activo || Time.frameCount == frameApertura) return;
+        frameApertura = Time.frameCount;
+        if (GameUI.Instancia?.AvanzarPaginaDialogo() == true) return;
 
         if (pendientes.Count == 0)
         {

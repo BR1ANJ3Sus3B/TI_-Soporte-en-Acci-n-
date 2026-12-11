@@ -30,6 +30,7 @@ public sealed class Mision02ProblemasDeHardware : MonoBehaviour
     private const string IdMision = "M02";
     private const string TicketEquipo = "TKT-2001";
     private const string ItemFuente = "fuente_alimentacion";
+    private const string AvisoFaltaFuente = "Necesitas una fuente de alimentación de repuesto para continuar";
     private const string ClaveRedes = "redes_desbloqueado";
 
     private const string ObjSeguridad = "Equipo desenergizado antes de abrirlo";
@@ -63,6 +64,10 @@ public sealed class Mision02ProblemasDeHardware : MonoBehaviour
         if (martin != null) martin.Interactuado += AlHablarMartin;
         if (equipo != null) { equipo.AlInteractuar += AlInteractuarEquipo; equipo.EstablecerTextoInteraccion("Revisar el equipo del taller"); }
         if (estanteria != null) estanteria.AlExaminar += AlExaminarEstanteria;
+        var maletin = InventoryService.Instancia;
+        maletin?.RegistrarUso(equipo, ItemFuente, () => fase == Fase.InstalarFuente, AlInteractuarEquipo);
+        maletin?.RegistrarUso(equipo, "multimetro", () => fase == Fase.DiagnosticoCausa, AlInteractuarEquipo);
+        maletin?.RegistrarUso(equipo, "destornillador", () => fase == Fase.DiagnosticoCausa, AlInteractuarEquipo);
 
         GameUI.Instancia?.ConfigurarJugador("Alex");
 
@@ -302,7 +307,7 @@ public sealed class Mision02ProblemasDeHardware : MonoBehaviour
         DialogueRunner.Instancia.Reproducir(new[]
         {
             new DialogueLine("Martín", "Marco me pasó el resumen: desenergizaste, inspeccionaste y cambiaste la fuente."),
-            new DialogueLine("Martín", "Y lo más importante: verificaste el arranque antes de dar el caso por cerrado.")
+            new DialogueLine("Martín", "Verificaste el arranque antes de cerrar el caso. Otra cosa: " + CampanaNovaTech.Pista(1))
         }, CerrarTicketYCompletar);
     }
 
@@ -333,7 +338,7 @@ public sealed class Mision02ProblemasDeHardware : MonoBehaviour
         GameUI.Instancia?.MostrarBanner("¡MISIÓN 02 COMPLETADA!",
             "TKT-2001 cerrado: fuente de alimentación sustituida y arranque verificado.\n" +
             "+" + xp + " XP   ·   +10 reputación   ·   Laboratorio de redes desbloqueado\n" +
-            "Habla con Martín para continuar.",
+            "Pista 2/4 archivada. Habla con Martín para continuar.",
             null);
     }
 
@@ -370,7 +375,7 @@ public sealed class Mision02ProblemasDeHardware : MonoBehaviour
                 break;
             case Fase.RecogerRepuesto:
                 GameUI.Instancia?.MostrarAviso(
-                    "El diagnóstico ya está hecho: primero retira una fuente de repuesto de la estantería.", Color.white);
+                    AvisoFaltaFuente, Color.white);
                 break;
             case Fase.InstalarFuente:
                 InstalarFuente();
@@ -489,7 +494,7 @@ public sealed class Mision02ProblemasDeHardware : MonoBehaviour
         if (inventario == null || !inventario.Contiene(ItemFuente))
         {
             GameUI.Instancia?.MostrarAviso(
-                "Necesitas una fuente de repuesto. Está en la estantería del taller.", Color.white);
+                AvisoFaltaFuente, Color.white);
             return;
         }
 

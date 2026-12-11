@@ -10,10 +10,26 @@ using UnityEngine;
 public static class SaveService
 {
     public const string NombreArchivo = "novatech_progreso.json";
+    private static bool limpioEnEstaSesion;
 
     public static string Ruta => Path.Combine(Application.persistentDataPath, NombreArchivo);
 
     public static bool Existe => File.Exists(Ruta);
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void ReiniciarAlIniciarSesion()
+    {
+        if (limpioEnEstaSesion) return;
+        limpioEnEstaSesion = true;
+        Borrar();
+        Application.quitting -= AlCerrarAplicacion;
+        Application.quitting += AlCerrarAplicacion;
+    }
+
+    private static void AlCerrarAplicacion()
+    {
+        Borrar();
+    }
 
     public static SaveData Cargar()
     {

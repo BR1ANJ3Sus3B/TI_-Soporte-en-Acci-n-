@@ -16,6 +16,7 @@ public class SaveData
     public List<string> objetivos = new List<string>();
     public List<TicketData> tickets = new List<TicketData>();
     public List<ItemInventario> inventario = new List<ItemInventario>();
+    public List<string> objetosRecogidos = new List<string>();
     public string misionActiva = "";
     public string ultimoGuardado = "";
 }

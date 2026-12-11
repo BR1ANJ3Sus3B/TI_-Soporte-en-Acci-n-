@@ -2078,7 +2078,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 1, g: 0.68, b: 0.14, a: 1}
-  m_EffectDistance: {x: 9, y: 9}
+  m_EffectDistance: {x: 1, y: 1}
   m_UseGraphicAlpha: 1
 --- !u!114 &348069450
 MonoBehaviour:
@@ -5116,7 +5116,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.3, g: 0.95, b: 0.45, a: 1}
-  m_EffectDistance: {x: 9, y: 9}
+  m_EffectDistance: {x: 1, y: 1}
   m_UseGraphicAlpha: 1
 --- !u!114 &972306436
 MonoBehaviour:
@@ -5753,7 +5753,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.78, g: 0.42, b: 1, a: 1}
-  m_EffectDistance: {x: 9, y: 9}
+  m_EffectDistance: {x: 1, y: 1}
   m_UseGraphicAlpha: 1
 --- !u!114 &1069893285
 MonoBehaviour:
@@ -9929,15 +9929,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
   escenaJuego: 01_ElPrimerDia
-  musica: {fileID: 1170639363}
-  iconoMusica: {fileID: 1740386842}
-  iconoSonido: {fileID: 2083138249}
-  aviso: {fileID: 885922297}
-  avisoTitulo: {fileID: 1573178116}
-  avisoTexto: {fileID: 1681971170}
-  orbePrincipal: {fileID: 510471433}
-  amplitudPulso: 0.025
-  velocidadPulso: 2.2
+  fondoOficina: {fileID: 0}
 --- !u!114 &1837610924
 MonoBehaviour:
   m_ObjectHideFlags: 0

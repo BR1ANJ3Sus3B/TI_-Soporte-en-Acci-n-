@@ -90,6 +90,7 @@ public sealed class Mision01ElPrimerDia : MonoBehaviour
         RepetirAlEntrar = false;
 
         if (computadora != null) computadora.AlInteractuar += AlInteractuarComputadora;
+        InventoryService.Instancia?.RegistrarUso(computadora, ItemCable, () => fase == Fase.CableInstalar, AlInteractuarComputadora);
         if (cable != null) cable.AlRecoger += AlRecogerCable;
         if (martin != null) martin.Interactuado += AlHablarMartin;
         if (paredFalsa != null) paredFalsa.AlIntentarEntrar += AlIntentarPared;
@@ -158,7 +159,7 @@ public sealed class Mision01ElPrimerDia : MonoBehaviour
 
         GameUI.Instancia.MostrarBanner("DÍA 1 — EL PRIMER DÍA",
             "Lunes, 08:00. Primer día de Alex en NovaTech Solutions.\n" +
-            "El edificio abre sus puertas y la mesa de ayuda ya tiene un reporte pendiente.",
+            "Martín te espera en recepción. Sofía abrió el primer ticket y dice que vio a alguien rondando su puesto antes del fallo.",
             () =>
             {
                 fase = Fase.BuscarMartin;
@@ -177,7 +178,6 @@ public sealed class Mision01ElPrimerDia : MonoBehaviour
         computadora?.EstablecerTextoInteraccion("Revisar la computadora de Sofía");
         if (cable != null) cable.gameObject.SetActive(false);
         if (teclado != null) teclado.gameObject.SetActive(false);
-        paredFalsa?.Desbloquear();
 
         GameUI.Instancia?.MostrarObjetivo("SIGUIENTE REPORTE",
             "Busca a Martín para recibir el siguiente reporte.");
@@ -640,7 +640,6 @@ public sealed class Mision01ElPrimerDia : MonoBehaviour
     {
         fase = Fase.Completada;
         esperandoSiguiente = true;
-        paredFalsa?.Desbloquear();
 
         var progreso = ProgressService.Instancia;
         if (Persistir && progreso != null)
@@ -659,7 +658,7 @@ public sealed class Mision01ElPrimerDia : MonoBehaviour
         GameUI.Instancia?.MostrarBanner("¡DÍA 1 COMPLETADO!",
             "TKT-1002 cerrado: Bloq Mayús desactivado y sesión verificada.\n" +
             "+100 XP   ·   +15 reputación   ·   Taller de reparación desbloqueado\n" +
-            "Habla con Martín para continuar.",
+            "Pista 1/4 archivada. Habla con Martín para continuar.",
             null);
     }
 
@@ -667,11 +666,8 @@ public sealed class Mision01ElPrimerDia : MonoBehaviour
 
     private void AlIntentarPared(SecretRoomDoor _)
     {
-        if (MissionService.Instancia != null && MissionService.Instancia.Estado(IdMision) == MissionStatus.Completada)
-            paredFalsa?.Desbloquear();
-        else
-            GameUI.Instancia?.MostrarAviso("Termina el reporte del día antes de inspeccionar el fondo de la oficina.",
-                new Color(1f, 0.46f, 0.42f));
+        GameUI.Instancia?.MostrarAviso("Hay una junta en el muro, pero no se abre. Sigue investigando los reportes.",
+            new Color(1f, 0.46f, 0.42f));
     }
 
     private void DialogoSuelto(string texto)
