@@ -1,6 +1,6 @@
 # Publicación en GitHub Pages
 
-El sitio estático se encuentra en `docs/`. La portada `index.html` enlaza las prácticas 04 y 07, conservando sus recursos y rutas relativas. `.nojekyll` permite servir los archivos sin procesarlos con Jekyll.
+El sitio estático se encuentra en `docs/`. La portada `index.html` funciona como un portal y enlaza los entregables interactivos mediante rutas relativas. No redirige automáticamente a una práctica específica. El archivo `.nojekyll` permite servir los recursos sin procesarlos con Jekyll.
 
 ## Activación
 
@@ -8,7 +8,7 @@ Después de subir los archivos a GitHub:
 
 1. Abre **Settings → Pages** del repositorio.
 2. En **Build and deployment → Source**, selecciona **Deploy from a branch**.
-3. Selecciona la rama que contiene estos archivos (`docs/documentacion` para esta entrega) y la carpeta **/docs**.
+3. Selecciona la rama que contiene estos archivos (`docs/documentacion` para esta entrega) y la carpeta **/docs**. No selecciones la carpeta raíz del repositorio.
 4. Guarda y espera a que termine el despliegue en **Actions**.
 
 Cuando los cambios se integren mediante `develop` a `main`, puedes cambiar la rama de publicación a `main`, conservando `/docs`.
@@ -28,7 +28,7 @@ Estos enlaces estarán disponibles cuando GitHub Pages termine el despliegue:
 
 ## Comprobaciones antes de publicar
 
-Los enlaces del sitio son relativos para funcionar bajo el nombre del repositorio. Se incluyen los PNG, los scripts de navegación y el ZIP; no hay dependencias de un servidor de aplicaciones. Publica desde `docs/documentacion` y `/docs`, donde ya existe `.nojekyll`.
+Los enlaces del sitio son relativos para funcionar bajo el nombre del repositorio. Se incluyen los PNG, los scripts de navegación y el ZIP; no hay dependencias de un servidor de aplicaciones. Publica desde `docs/documentacion` y `/docs`, donde ya existe `.nojekyll`. Si la portada o una práctica muestra un error 404, confirma primero en **Settings → Pages** que la rama y la carpeta sean exactamente las indicadas y espera a que finalice el despliegue en **Actions**.
 
 Verificación de la entrega: `python docs/practica07-navegacion-flutter/scripts/verificar_entrega.py`. La comprobación de navegación en Edge se ejecuta con `node docs/practica07-navegacion-flutter/scripts/verificar_roles.cjs --navegacion`.
 

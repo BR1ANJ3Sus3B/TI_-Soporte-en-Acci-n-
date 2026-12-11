@@ -3,11 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=practica_navegacion/">
-  <title>TI: Soporte en Acción</title>
-  <script>window.location.replace('practica_navegacion/');</script>
+  <meta name="description" content="Portal de documentación y entregables interactivos de TI: Soporte en Acción.">
+  <title>TI: Soporte en Acción | NovaTech Solutions</title>
+  <style>
+    :root { color-scheme: dark; --bg:#071226; --panel:#0d1e3b; --line:#234a7e; --text:#e8f3ff; --muted:#a9bed9; --cyan:#16d7f5; --blue:#2675ff; --green:#35e89b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text); background:radial-gradient(circle at 85% 0%,#123d77 0,transparent 31rem),var(--bg); }
+    header { padding:4rem max(1.5rem,calc((100% - 68rem)/2)); border-bottom:1px solid var(--line); background:linear-gradient(120deg,rgba(22,215,245,.12),transparent 50%); }
+    .badge { display:inline-block; padding:.35rem .7rem; border:1px solid var(--cyan); border-radius:99px; color:var(--cyan); font-size:.82rem; font-weight:700; letter-spacing:.04em; }
+    h1 { max-width:48rem; margin:.9rem 0 .7rem; font-size:clamp(2rem,5vw,4rem); line-height:1.05; }
+    .lead { max-width:48rem; color:var(--muted); font-size:1.12rem; line-height:1.65; }
+    main { max-width:68rem; margin:auto; padding:2.6rem 1.5rem 4rem; }
+    h2 { margin:0 0 1rem; font-size:1.45rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:1rem; }
+    a.card { display:flex; min-height:12.5rem; flex-direction:column; gap:.65rem; padding:1.25rem; color:inherit; text-decoration:none; border:1px solid var(--line); border-radius:1rem; background:linear-gradient(145deg,rgba(22,215,245,.08),rgba(13,30,59,.9)); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    a.card:hover, a.card:focus-visible { transform:translateY(-3px); border-color:var(--cyan); box-shadow:0 .8rem 2rem rgba(0,0,0,.28); outline:none; }
+    .tag { color:var(--green); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+    .card h3 { margin:0; font-size:1.12rem; } .card p { margin:0; color:var(--muted); line-height:1.5; }
+    .arrow { margin-top:auto; color:var(--cyan); font-weight:700; }
+    .note { margin-top:2rem; padding:1rem 1.15rem; color:var(--muted); border-left:3px solid var(--cyan); background:rgba(13,30,59,.75); }
+    footer { padding:1.5rem; text-align:center; color:var(--muted); border-top:1px solid var(--line); font-size:.9rem; }
+  </style>
 </head>
 <body>
-  <p>Redirigiendo a <a href="practica_navegacion/">TI: Soporte en Acción · Práctica de navegación</a>…</p>
+  <header>
+    <span class="badge">NOVATECH SOLUTIONS</span>
+    <h1>TI: Soporte en Acción</h1>
+    <p class="lead">Portal de entregables interactivos, diseño y documentación del proyecto educativo de soporte técnico.</p>
+  </header>
+  <main>
+    <h2>Entregables visuales</h2>
+    <section class="grid" aria-label="Entregables publicados">
+      <a class="card" href="practica_navegacion/"><span class="tag">Navegación</span><h3>Práctica de navegación</h3><p>Explora pantallas, flujos, roles y el simulador de navegación del sistema.</p><span class="arrow">Abrir entrega →</span></a>
+      <a class="card" href="practica04/"><span class="tag">Modelo de negocio</span><h3>Business Model Canvas</h3><p>Consulta la propuesta de valor, usuarios, actividades y el análisis comercial.</p><span class="arrow">Abrir entrega →</span></a>
+      <a class="card" href="practica07-navegacion-flutter/"><span class="tag">Móvil</span><h3>Galería de pantallas Flutter</h3><p>Revisa los diseños, sketches y recorridos de la aplicación móvil.</p><span class="arrow">Abrir galería →</span></a>
+      <a class="card" href="diccionario-datos/"><span class="tag">Datos</span><h3>Diccionario de datos</h3><p>Consulta las colecciones y campos propuestos para MongoDB.</p><span class="arrow">Abrir diccionario →</span></a>
+      <a class="card" href="gantt-git/"><span class="tag">Seguimiento</span><h3>Dashboard Gantt</h3><p>Visualiza las actividades documentadas a partir del historial de Git.</p><span class="arrow">Abrir dashboard →</span></a>
+      <a class="card" href="evaluacion/"><span class="tag">Evaluación</span><h3>Evaluación del proyecto</h3><p>Accede a los materiales de evaluación y evidencias publicadas.</p><span class="arrow">Abrir evaluación →</span></a>
+    </section>
+    <p class="note">Esta portada no redirige automáticamente: selecciona el entregable que deseas visualizar. Los documentos Markdown y PDF se conservan en el repositorio como documentación complementaria.</p>
+  </main>
+  <footer>NovaTech Solutions · TI: Soporte en Acción</footer>
 </body>
 </html>
