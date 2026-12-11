@@ -11,6 +11,7 @@ La documentación HTML está publicada en **GitHub Pages**. Estos enlaces permit
 | Entregable | Enlace público |
 | --- | --- |
 | Portada de documentación | [Abrir el sitio](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/) |
+| Diccionario de datos interactivo | [Consultar colecciones y campos](diccionario-datos/index.html) |
 | Práctica 04: Business Model Canvas | [Explorar el Canvas actualizado](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/practica04/business-model-canvas/) |
 | Análisis de ingresos del proyecto | [Consultar fuentes de ingresos, costos y punto de equilibrio](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/practica04/business-model-canvas/#analisis-ingresos) |
 | Práctica 07: galería de pantallas móviles | [Ver diseños a color y sketches](https://br1anj3sus3b.github.io/TI_-Soporte-en-Acci-n-/) |
@@ -25,6 +26,7 @@ Los prototipos son entregables de diseño; no acreditan funciones de producción
 El contenido completo del proyecto (objetivos, roles, arquitectura, requerimientos RF-01 a RF-26 y RNF-01 a RNF-14, diseño del videojuego, personajes, niveles, storyboard, Canvas, monetización y bocetos de la PWA y de la aplicación móvil) se encuentra en:
 
 - [Documento completo del proyecto](proyecto/README.md)
+- [Costos unitarios, presupuesto y valoración comercial](costos-unitarios/README.md)
 - [Cobertura documental](proyecto/COBERTURA_DOCUMENTAL.md)
 - [Inventario de imágenes](inventario-imagenes.json)
 - [Documentación DevOps](devops/README.md)
@@ -37,6 +39,7 @@ Las imágenes del proyecto están en [`docs/imagenes/`](imagenes/).
 docs/
 ├── README.md               # Este documento
 ├── proyecto/               # Visión general y alcance del proyecto
+├── costos-unitarios/        # Presupuesto, costos e hipótesis de valoración comercial
 ├── requerimientos/         # Requerimientos funcionales y no funcionales
 ├── historias-de-usuario/   # Historias de usuario
 ├── arquitectura/           # Arquitectura del sistema

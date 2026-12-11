@@ -1,0 +1,20 @@
+save=C:/Users/jesus/AppData/LocalLow/DefaultCompany/My project (2)\novatech_progreso.json existe=True
+banner=DÍA 3 — SIN CONEXIÓN
+objetivo=MISIÓN 03 — SIN CONEXIÓN | Habla con Sofía en su oficina para registrar el reporte.
+objetivo tras intro=Habla con Sofía en su oficina para registrar el reporte.
+ticket=EnInvestigacion objetivos=0 solucion=-
+estado M03=EnProgreso
+objetivo=Revisa el switch del laboratorio y localiza el puerto de la oficina.
+decision enlace visible=True
+respuesta incorrecta -> aviso=Antes de tocar servidores o controladores, comprueba el enlace físico: luces del switch y puerto de la roseta. | EnInvestigacion objetivos=0 solucion=-
+tras enlace: EnProceso objetivos=1 solucion=- | obj=Retira un parche de red del panel del laboratorio.
+inventario=parche_red, | obj=Conecta el parche al puerto correcto del switch.
+tras puerto: EnProceso objetivos=3 solucion=- | inv=vacio | obj=Ejecuta la prueba de conectividad en la terminal de red.
+tras ping: EnProceso objetivos=4 solucion=- | switch=Encendida | terminal=Encendida | obj=Reporta la solución a Richard en el laboratorio de redes.
+banner final=¡MISIÓN 03 COMPLETADA!
+M03 completada=True
+xp=350 reputacion=35 insignias=3
+servidores_desbloqueado=True
+ticket final=Resuelto objetivos=4 solucion=159 caracteres
+objetivo final=SIGUIENTE REPORTE | Habla con Richard para recibir el siguiente reporte.
+save restaurado desde respaldo

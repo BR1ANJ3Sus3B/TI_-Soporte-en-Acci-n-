@@ -1,0 +1,14 @@
+tras Marco: EnInvestigacion objetivos=0
+tras seguridad: EnProceso objetivos=1 | obj=Inspecciona el interior del equipo e identifica la causa.
+TRAS RECARGA banner=vacio
+TRAS RECARGA obj=MISIÓN 02 — PROBLEMAS DE HARDWARE | Inspecciona el interior del equipo e identifica la causa.
+tras recarga, decision visible=True
+causa elegida: EnProceso objetivos=2
+inventario=fuente_alimentacion,
+equipo=Encendida | EnProceso objetivos=5
+banner final=¡MISIÓN 02 COMPLETADA!
+M02 completada=True xp=225 rep=25
+ticket final=Resuelto objetivos=5
+TRAS COMPLETAR obj=SIGUIENTE REPORTE | Habla con Martín para recibir el siguiente reporte.
+TRAS COMPLETAR equipo=Encendida
+save restaurado
