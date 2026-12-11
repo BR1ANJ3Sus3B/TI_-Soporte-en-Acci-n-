@@ -8,6 +8,7 @@ import * as defaultModels from '../models/index.js';
 
 const allowedDifficulties = new Set(['Básica', 'Media', 'Avanzada']);
 const allowedAchievementIcons = new Set(['award', 'shield', 'rocket']);
+const shopPrices = Object.freeze({ jacket: 100, headset: 150, plant: 80, monitors: 200 });
 
 function text(value, name, { min = 1, max = 1000 } = {}) {
   if (typeof value !== 'string') throw new ApiError(400, 'invalid_data', `${name} debe ser texto.`);
@@ -285,6 +286,25 @@ export function createApiRouter({ models = defaultModels, verifier, config = env
       inProgressMissionIds: progress.inProgressMissionCodes ?? [],
       updatedAt: progress.updatedAt,
     });
+  });
+
+  router.get('/shop', async (request, response) => {
+    const progress = await progressFor(request.auth.subject, models.Progress);
+    response.json({ points: Math.max(0, progress.xp - (progress.shopSpentXp ?? 0)), items: progress.shopItems ?? [], prices: shopPrices });
+  });
+
+  router.post('/shop/purchase', async (request, response) => {
+    expectObject(request.body);
+    if (Object.keys(request.body).length !== 1 || typeof request.body.item !== 'string' || !Object.hasOwn(shopPrices, request.body.item)) {
+      throw new ApiError(400, 'invalid_item', 'El artículo no está disponible.');
+    }
+    const item = request.body.item;
+    const price = shopPrices[item];
+    await progressFor(request.auth.subject, models.Progress);
+    const progress = await models.Progress.findOneAndUpdate({ subject: request.auth.subject, shopItems: { $ne: item }, $expr: { $gte: [{ $subtract: ['$xp', { $ifNull: ['$shopSpentXp', 0] }] }, price] } },
+      { $inc: { shopSpentXp: price }, $addToSet: { shopItems: item } }, { new: true, runValidators: true });
+    if (!progress) throw new ApiError(409, 'purchase_unavailable', 'Ya tienes este artículo o no tienes puntos suficientes.');
+    response.json({ points: progress.xp - progress.shopSpentXp, items: progress.shopItems, prices: shopPrices });
   });
 
   router.get('/progress/specialties', async (request, response) => {

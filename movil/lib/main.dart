@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:ti_soporte_accion/screens/registration_screen.dart';
 import 'package:ti_soporte_accion/config/app_build_config.dart';
 import 'package:ti_soporte_accion/screens/achievement_detail_screen.dart';
+import 'package:ti_soporte_accion/screens/achievements_screen.dart';
 import 'package:ti_soporte_accion/screens/home_screen.dart';
 import 'package:ti_soporte_accion/screens/login_screen.dart';
+import 'package:ti_soporte_accion/screens/landing_screen.dart';
 import 'package:ti_soporte_accion/screens/map_screen.dart';
 import 'package:ti_soporte_accion/screens/mission_detail_screen.dart';
 import 'package:ti_soporte_accion/screens/missions_screen.dart';
@@ -11,6 +13,7 @@ import 'package:ti_soporte_accion/screens/profile_screen.dart';
 import 'package:ti_soporte_accion/screens/progress_screen.dart';
 import 'package:ti_soporte_accion/screens/settings_screen.dart';
 import 'package:ti_soporte_accion/screens/splash_screen.dart';
+import 'package:ti_soporte_accion/screens/technical_search_screen.dart';
 import 'package:ti_soporte_accion/theme/app_theme.dart';
 import 'package:ti_soporte_accion/widgets/achievement_unlock_popup.dart';
 import 'package:ti_soporte_accion/widgets/session_gate.dart';
@@ -50,6 +53,7 @@ class TiSoporteApp extends StatelessWidget {
         RegistrationScreen.routeName: (_) => const RegistrationScreen(),
         SplashScreen.routeName: (_) => const SplashScreen(),
         LoginScreen.routeName: (_) => const LoginScreen(),
+        LandingScreen.routeName: (_) => const LandingScreen(),
         HomeScreen.routeName: (_) => const HomeScreen(),
         MissionsScreen.routeName: (_) => const MissionsScreen(),
         MissionDetailScreen.routeName: (_) => const MissionDetailScreen(),
@@ -60,6 +64,8 @@ class TiSoporteApp extends StatelessWidget {
         SettingsScreen.routeName: (_) => const SettingsScreen(),
         AchievementDetailScreen.routeName: (_) =>
             const AchievementDetailScreen(),
+        AchievementsScreen.routeName: (_) => const AchievementsScreen(),
+        TechnicalSearchScreen.routeName: (_) => const TechnicalSearchScreen(),
       },
     );
   }

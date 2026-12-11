@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ti_soporte_accion/services/api_client.dart';
-import 'package:ti_soporte_accion/services/auth_service.dart';
 import 'package:ti_soporte_accion/services/registration_service.dart';
 import 'package:ti_soporte_accion/theme/app_colors.dart';
 import 'package:ti_soporte_accion/theme/app_typography.dart';
@@ -32,7 +31,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       _error = null;
     });
     try {
-      await _service.register(_name.text, _email.text, _password.text);
+      final sent = await _service.register(
+        _name.text,
+        _email.text,
+        _password.text,
+      );
       if (!mounted) return;
       _password.clear();
       _confirm.clear();
@@ -40,6 +43,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         setState(() {
           _submitted = true;
           _resendAfter = DateTime.now().add(const Duration(seconds: 60));
+          if (!sent) _error = 'La cuenta se creó, pero no se pudo enviar el correo. Intenta reenviarlo.';
         });
       }
     } catch (error) {
@@ -97,9 +101,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       _error = null;
     });
     try {
-      if (await AuthService.instance.login() && mounted) {
-        Navigator.of(context).pushNamedAndRemoveUntil('/home', (_) => false);
-      }
+      if (mounted) Navigator.of(context).pop();
     } catch (_) {
       if (mounted) {
         setState(
@@ -133,6 +135,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 460),
               child: NovaPanel(
+                padding: const EdgeInsets.all(24),
+                accent: AppColors.cyan,
                 child: Form(
                   key: _form,
                   child: Column(
@@ -140,7 +144,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     children: [
                       Image.asset(
                         'assets/icons/Soporte en Acción Pixelado.png',
-                        height: 96,
+                        height: 76,
                         semanticLabel: 'TI: Soporte en Acción',
                       ),
                       Text(
@@ -155,7 +159,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       ),
                       Text(
                         _submitted
-                            ? 'Solicitud recibida. Si la cuenta puede recibir verificación, encontrarás las instrucciones en tu correo. Si ya tienes cuenta, inicia sesión o recupera el acceso en Keycloak.'
+                            ? 'Tu cuenta fue creada. Revisa tu correo para verificarla y después inicia sesión.'
                             : 'Comienza tu aventura tecnológica',
                         style: AppTypography.body(
                           15,
@@ -163,6 +167,22 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         ),
                       ),
                       const SizedBox(height: 20),
+                      if (!_submitted &&
+                          _service.configurationIssue != null) ...[
+                        NovaPanel(
+                          accent: AppColors.warning,
+                          child: Text(
+                            'El registro no está disponible en esta compilación. '
+                            '${_service.configurationIssue} '
+                            'Vuelve a compilar la aplicación con la configuración de Firebase.',
+                            style: AppTypography.body(
+                              13,
+                              color: AppColors.warning,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                      ],
                       if (!_submitted) ...[
                         TextFormField(
                           controller: _name,
@@ -170,6 +190,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           textCapitalization: TextCapitalization.words,
                           decoration: const InputDecoration(
                             labelText: 'Nombre completo',
+                            prefixIcon: Icon(Icons.person_outline_rounded),
                           ),
                           maxLength: 100,
                           validator: (v) => (v?.trim().length ?? 0) < 2
@@ -184,6 +205,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           autocorrect: false,
                           decoration: const InputDecoration(
                             labelText: 'Correo electrónico',
+                            prefixIcon: Icon(Icons.mail_outline_rounded),
                           ),
                           validator: (v) =>
                               RegistrationService.validEmail(v ?? '')
@@ -200,6 +222,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           onChanged: (_) => setState(() {}),
                           decoration: InputDecoration(
                             labelText: 'Contraseña',
+                            prefixIcon: const Icon(Icons.lock_outline_rounded),
                             suffixIcon: IconButton(
                               tooltip: _hidden
                                   ? 'Mostrar contraseña'
@@ -240,6 +263,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           enableSuggestions: false,
                           decoration: const InputDecoration(
                             labelText: 'Confirmar contraseña',
+                            prefixIcon: Icon(Icons.lock_outline_rounded),
                           ),
                           validator: (v) =>
                               v == _password.text && (v?.isNotEmpty ?? false)
@@ -248,7 +272,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         ),
                         const SizedBox(height: 20),
                         FilledButton(
-                          onPressed: _busy ? null : _submit,
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(50),
+                          ),
+                          onPressed:
+                              _busy || _service.configurationIssue != null
+                              ? null
+                              : _submit,
                           child: const Text('Crear cuenta'),
                         ),
                       ] else ...[
@@ -261,9 +291,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         ),
                       ],
                       TextButton(
-                        onPressed: _busy || !AuthService.instance.isConfigured
-                            ? null
-                            : _login,
+                        onPressed: _busy ? null : _login,
                         child: const Text('Iniciar sesión'),
                       ),
                       if (_busy) const LinearProgressIndicator(),

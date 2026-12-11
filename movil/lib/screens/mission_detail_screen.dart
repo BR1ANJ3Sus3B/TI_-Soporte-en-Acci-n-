@@ -46,7 +46,9 @@ class MissionDetailScreen extends StatelessWidget {
                     )
                   else
                     Text(
-                      'Datos del catálogo de la API.',
+                      AuthService.instance.isGuest
+                          ? 'Catálogo público; puede ser una copia local sin conexión.'
+                          : 'Datos del catálogo de la API.',
                       style: AppTypography.label(12),
                     ),
                   const SizedBox(height: 16),
