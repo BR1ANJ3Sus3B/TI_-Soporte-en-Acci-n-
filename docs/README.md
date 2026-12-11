@@ -27,6 +27,7 @@ El contenido completo del proyecto (objetivos, roles, arquitectura, requerimient
 
 - [Documento completo del proyecto](proyecto/README.md)
 - [Costos unitarios, presupuesto y valoración comercial](costos-unitarios/README.md)
+- [EDT — Estructura de Desglose del Trabajo](edt/README.md)
 - [Cobertura documental](proyecto/COBERTURA_DOCUMENTAL.md)
 - [Inventario de imágenes](inventario-imagenes.json)
 - [Documentación DevOps](devops/README.md)
