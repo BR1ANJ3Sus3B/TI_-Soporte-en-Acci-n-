@@ -26,6 +26,7 @@ Los prototipos son entregables de diseño; no acreditan funciones de producción
 El contenido completo del proyecto (objetivos, roles, arquitectura, requerimientos RF-01 a RF-26 y RNF-01 a RNF-14, diseño del videojuego, personajes, niveles, storyboard, Canvas, monetización y bocetos de la PWA y de la aplicación móvil) se encuentra en:
 
 - [Documento completo del proyecto](proyecto/README.md)
+- [Costos unitarios, presupuesto y valoración comercial](costos-unitarios/README.md)
 - [Cobertura documental](proyecto/COBERTURA_DOCUMENTAL.md)
 - [Inventario de imágenes](inventario-imagenes.json)
 - [Documentación DevOps](devops/README.md)
@@ -38,6 +39,7 @@ Las imágenes del proyecto están en [`docs/imagenes/`](imagenes/).
 docs/
 ├── README.md               # Este documento
 ├── proyecto/               # Visión general y alcance del proyecto
+├── costos-unitarios/        # Presupuesto, costos e hipótesis de valoración comercial
 ├── requerimientos/         # Requerimientos funcionales y no funcionales
 ├── historias-de-usuario/   # Historias de usuario
 ├── arquitectura/           # Arquitectura del sistema
