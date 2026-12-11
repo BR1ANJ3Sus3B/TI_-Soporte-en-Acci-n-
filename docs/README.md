@@ -1,6 +1,36 @@
 # Documentación
 
-Documentación del proyecto "TI: Soporte en Acción".
+Este es el punto de entrada único de la documentación de **TI: Soporte en
+Acción**. Distingue la documentación operativa del software de los entregables
+académicos e históricos para que no se interpreten propuestas como funciones
+ya implementadas.
+
+## Consulta rápida
+
+| Si necesitas... | Consulta |
+| --- | --- |
+| Entender los componentes y sus límites | [Arquitectura actual](arquitectura/README.md) |
+| Ejecutar, configurar o probar un componente | [Guía de desarrollo](desarrollo/README.md) |
+| Consumir la API REST | [README de la API](../api/README.md) y [OpenAPI](../api/openapi.yaml) |
+| Configurar autenticación móvil | [Guía de Keycloak para Flutter](../movil/KEYCLOAK.md) |
+| Consultar el modelo persistido | [Base de datos](../database/README.md) |
+| Desplegar u observar los servicios | [DevOps](devops/README.md) y [Render](../api/RENDER_DEPLOYMENT.md) |
+| Consultar requisitos, alcance y diseño | [Documento de proyecto](proyecto/README.md) |
+| Revisar entregables de clase | [Práctica 04](practica04/README.md), [Práctica 07](practica07-navegacion-flutter/README.md) |
+
+## Componentes implementados
+
+| Componente | Ubicación | Documento principal |
+| --- | --- | --- |
+| API REST | `api/` | [API](../api/README.md) |
+| Aplicación móvil | `movil/` | [Flutter](../movil/README.md) |
+| PWA | `pwa/` | [PWA](../pwa/README.md) |
+| Persistencia | `database/` | [MongoDB](../database/README.md) |
+| Infraestructura | `infra/`, `Docker/` | [DevOps](devops/README.md) |
+
+El videojuego Unity se describe en el documento de proyecto. Su carpeta no está
+presente en este worktree, por lo que este repositorio no permite verificar su
+estado de compilación ni su integración con la API.
 
 
 
@@ -36,6 +66,8 @@ Las imágenes del proyecto están en [`docs/imagenes/`](imagenes/).
 ```
 docs/
 ├── README.md               # Este documento
+├── arquitectura/           # Arquitectura verificada del worktree
+├── desarrollo/             # Arranque, configuración y validación
 ├── proyecto/               # Visión general y alcance del proyecto
 ├── requerimientos/         # Requerimientos funcionales y no funcionales
 ├── historias-de-usuario/   # Historias de usuario
@@ -70,4 +102,13 @@ docs/
 
 ## Estado actual
 
-La organización inicial, el contenido completo del proyecto y las imágenes ya están integrados. La sección `devops/` reúne la documentación de DevOps; su contenido describe propuestas de CI/CD, Docker y monitoreo (Prometheus y Grafana), que aún no están implementados en el repositorio. Las secciones marcadas como "Pendiente" conservan su carpeta con un archivo `.gitkeep` a la espera de contenido; no se duplica información que ya está en `proyecto/README.md`.
+La organización inicial, el contenido completo del proyecto y las imágenes ya están integrados. La sección `devops/` reúne la documentación de DevOps. Para conocer el estado comprobable de los componentes, consulta la [arquitectura actual](arquitectura/README.md) y los README situados junto a cada componente. Las secciones de diseño marcadas como "Pendiente" permanecen como una propuesta o una referencia al documento de proyecto; no son indicación de que la funcionalidad esté ausente.
+
+## Convenciones de mantenimiento
+
+- Cada componente mantiene su README junto al código como fuente operativa.
+- Los documentos bajo `practica*`, `business-model-canvas` y `gantt-git` son
+  entregables: preservan su contexto y fecha; no son una especificación runtime.
+- Antes de cambiar una ruta o un DTO de la API, actualiza `api/openapi.yaml` y
+  los clientes afectados.
+- No documentes secretos, tokens, correos reales ni respaldos de base de datos.

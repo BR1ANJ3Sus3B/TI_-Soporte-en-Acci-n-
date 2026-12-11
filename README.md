@@ -4,7 +4,7 @@ Proyecto integrador de videojuego educativo en Unity, aplicación móvil en Flut
 
 **Autor y responsable único:** Brian Jesús Mendoza Márquez · **Matrícula:** 230308.
 
-**Documentación completa:** [docs/proyecto/README.md](docs/proyecto/README.md)
+**Punto de entrada de la documentación:** [docs/README.md](docs/README.md)
 
 ## Descripción
 
@@ -24,10 +24,10 @@ Documentación de diseño y alcance. Las funciones descritas son requisitos prev
 
 | Componente | Carpeta | Tecnología |
 | --- | --- | --- |
-| Videojuego | `videojuego/` | Unity (C#) |
+| Videojuego | `videojuego/` | Unity (C#; no está presente en este worktree) |
 | Aplicación móvil | `movil/` | Flutter (Dart) |
-| PWA | `web/` | React |
-| API | `api/` | Node.js, Express, Mongoose (propuesta) |
+| PWA | `pwa/` | React, TypeScript y Vite |
+| API | `api/` | Node.js, Express y Mongoose |
 | Base de datos | `database/` | MongoDB |
 | Contenedores | `Docker/` | Docker + Docker Compose (propuesta) |
 | Documentación | `docs/` | Markdown |
@@ -38,9 +38,9 @@ Documentación de diseño y alcance. Las funciones descritas son requisitos prev
 TI_-Soporte-en-Acci-n-/
 ├── README.md
 ├── .gitignore
-├── videojuego/    # Proyecto Unity (Assets, Packages, ProjectSettings)
+├── videojuego/    # Proyecto Unity (si está disponible en el checkout)
 ├── movil/         # Aplicación móvil Flutter
-├── web/           # PWA con React
+├── pwa/           # PWA con React
 ├── api/           # API Express + Mongoose
 ├── database/      # Documentación, diagramas y seeds de MongoDB
 ├── Docker/        # Documentación y configuración prevista de contenedores
@@ -51,21 +51,10 @@ Cada componente conserva su README con el detalle de su propósito, organizació
 
 ## Documentación
 
-- [Portal HTML de las prácticas](docs/index.html)
-- [Práctica 04: Business Model Canvas](docs/practica04/README.md)
-- [Práctica 07: navegación móvil Flutter](docs/practica07-navegacion-flutter/README.md)
-- [Publicación en GitHub Pages](docs/GITHUB_PAGES.md)
-
-- [Documento completo del proyecto](docs/proyecto/README.md)
-- [Índice de documentación](docs/README.md)
-- [Cobertura documental](docs/proyecto/COBERTURA_DOCUMENTAL.md)
-- [Inventario de imágenes](docs/inventario-imagenes.json)
-- [Base de datos MongoDB](database/README.md)
-- [Videojuego](videojuego/README.md)
-- [Aplicación móvil](movil/README.md)
-- [Aplicación web](web/README.md)
-- [API](api/README.md)
-- [Docker](Docker/README.md)
+La documentación está organizada por objetivo en el [índice de documentación](docs/README.md).
+Desde allí se puede consultar la arquitectura implementada, guías de desarrollo,
+contratos de API, operación y los entregables académicos sin confundirlos con el
+estado actual del software.
 
 ## Ramas
 

@@ -103,6 +103,38 @@ function expectObject(body) {
   }
 }
 
+function inventoryText(value, fallback = 'No disponible') {
+  return typeof value === 'string' && value.trim() ? value.trim().slice(0, 240) : fallback;
+}
+
+function inventoryNumber(value) {
+  return Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+// The client submits facts collected locally. This normalizes a bounded schema
+// and deliberately drops serial numbers unless the user opted in.
+function inventoryPayload(body) {
+  expectObject(body);
+  const rows = (value, mapper) => Array.isArray(value) ? value.slice(0, 32).map(mapper) : [];
+  const part = body.cpu ?? {};
+  const memory = body.memory ?? {};
+  const os = body.operatingSystem ?? {};
+  return {
+    computerName: inventoryText(body.computerName),
+    platform: inventoryText(body.platform),
+    manufacturer: inventoryText(body.manufacturer), model: inventoryText(body.model),
+    serialAuthorized: body.serialAuthorized === true,
+    serialNumber: body.serialAuthorized === true ? inventoryText(body.serialNumber, null) : null,
+    localIp: typeof body.localIp === 'string' ? body.localIp.trim().slice(0, 80) : null,
+    cpu: { manufacturer: inventoryText(part.manufacturer), name: inventoryText(part.name), architecture: inventoryText(part.architecture), cores: inventoryNumber(part.cores), maxClockMHz: inventoryNumber(part.maxClockMHz) },
+    memory: { totalBytes: inventoryNumber(memory.totalBytes), availableBytes: inventoryNumber(memory.availableBytes), usedBytes: inventoryNumber(memory.usedBytes), type: inventoryText(memory.type), speedMHz: inventoryNumber(memory.speedMHz) },
+    storage: rows(body.storage, (disk) => ({ name: inventoryText(disk?.name), type: inventoryText(disk?.type), totalBytes: inventoryNumber(disk?.totalBytes), freeBytes: inventoryNumber(disk?.freeBytes), usedBytes: inventoryNumber(disk?.usedBytes) })),
+    graphics: rows(body.graphics, (gpu) => ({ manufacturer: inventoryText(gpu?.manufacturer), name: inventoryText(gpu?.name), memoryBytes: inventoryNumber(gpu?.memoryBytes), driverVersion: inventoryText(gpu?.driverVersion) })),
+    operatingSystem: { name: inventoryText(os.name), version: inventoryText(os.version), architecture: inventoryText(os.architecture) },
+    scannedAt: body.scannedAt ? new Date(body.scannedAt) : new Date(),
+  };
+}
+
 export function createApiRouter({ models = defaultModels, verifier, config = env } = {}) {
   const router = Router();
   const authenticate = createAuthenticate({ verifier, config });
@@ -294,6 +326,47 @@ export function createApiRouter({ models = defaultModels, verifier, config = env
       progress: skill.progress,
       icon: skill.icon,
     })));
+  });
+
+  router.get('/computadoras', async (request, response) => {
+    const filter = request.auth.roles.includes('administrador') ? {} : { subject: request.auth.subject };
+    const computers = await models.ComputerInventory.find(filter).sort({ scannedAt: -1 }).limit(200).lean();
+    response.json(computers.map((computer) => ({ ...computer, id: computer._id.toString(), _id: undefined })));
+  });
+
+  router.get('/computadoras/:id', async (request, response) => {
+    if (!mongoose.isValidObjectId(request.params.id)) throw new ApiError(400, 'invalid_computer_id', 'El identificador no es válido.');
+    const computer = await models.ComputerInventory.findById(request.params.id).lean();
+    if (!computer) throw new ApiError(404, 'computer_not_found', 'No existe ese inventario.');
+    if (computer.subject !== request.auth.subject && !request.auth.roles.includes('administrador')) throw new ApiError(403, 'forbidden', 'No puedes consultar este inventario.');
+    response.json({ ...computer, id: computer._id.toString(), _id: undefined });
+  });
+
+  router.post('/computadoras', async (request, response) => {
+    const computer = await models.ComputerInventory.create({ subject: request.auth.subject, ...inventoryPayload(request.body) });
+    response.status(201).json({ id: computer.id, scannedAt: computer.scannedAt });
+  });
+
+  router.post('/computadoras/analizar', async (request, response) => {
+    const data = inventoryPayload(request.body);
+    const computer = await models.ComputerInventory.create({ subject: request.auth.subject, ...data });
+    response.status(201).json({ id: computer.id, scannedAt: computer.scannedAt });
+  });
+
+  router.put('/computadoras/:id', async (request, response) => {
+    if (!mongoose.isValidObjectId(request.params.id)) throw new ApiError(400, 'invalid_computer_id', 'El identificador no es válido.');
+    const filter = request.auth.roles.includes('administrador') ? { _id: request.params.id } : { _id: request.params.id, subject: request.auth.subject };
+    const computer = await models.ComputerInventory.findOneAndUpdate(filter, { $set: inventoryPayload(request.body) }, { new: true, runValidators: true });
+    if (!computer) throw new ApiError(404, 'computer_not_found', 'No existe ese inventario.');
+    response.json({ id: computer.id, scannedAt: computer.scannedAt });
+  });
+
+  router.delete('/computadoras/:id', adminOnly, async (request, response) => {
+    if (!mongoose.isValidObjectId(request.params.id)) throw new ApiError(400, 'invalid_computer_id', 'El identificador no es válido.');
+    const computer = await models.ComputerInventory.findByIdAndDelete(request.params.id);
+    if (!computer) throw new ApiError(404, 'computer_not_found', 'No existe ese inventario.');
+    await models.AdminAudit.create({ subject: request.auth.subject, action: 'computer.deleted', entity: 'computer_inventory', entityId: computer.id });
+    response.sendStatus(204);
   });
 
   router.get('/achievements', async (request, response) => {

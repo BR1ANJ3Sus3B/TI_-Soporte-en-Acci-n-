@@ -14,6 +14,13 @@ import * as defaultModels from './models/index.js';
 import { createApiRouter } from './routes/api.js';
 import { createRegistrationRouter } from './routes/registration.js';
 
+/**
+ * Construye la aplicación HTTP sin abrir puertos ni conectar MongoDB.
+ *
+ * La separación permite que las pruebas inyecten modelos, validador JWT y
+ * estado de la conexión. `src/server.js` gestiona el ciclo de vida de red y
+ * base de datos durante la ejecución normal.
+ */
 export function createApp({
   config = env,
   models = defaultModels,
@@ -37,6 +44,7 @@ export function createApp({
   app.use(express.json({ limit: '64kb', strict: true }));
   app.use(observeHttpRequests);
 
+  // Liveness no depende de servicios externos: es apto para reinicios del host.
   app.get('/health/live', (_request, response) => {
     response.json({ status: 'ok', service: 'ti-soporte-api' });
   });
@@ -45,6 +53,7 @@ export function createApp({
     response.json({ status: 'ok', service: 'ti-soporte-api' });
   });
 
+  // Readiness informa MongoDB/OIDC sin exponer configuración ni secretos.
   app.get('/health/ready', (_request, response) => {
     const databaseReady = databaseConnection.readyState === 1;
     response.status(databaseReady ? 200 : 503).json({
@@ -66,6 +75,7 @@ export function createApp({
     }
   });
 
+  // Telemetría agregada y sin identidad. Mantener su esquema deliberadamente limitado.
   app.post('/api/telemetry/events', (request, response) => {
     const { name, platform = 'flutter', durationMs } = request.body ?? {};
     if (typeof name !== 'string' || !/^[a-z0-9_.-]{1,80}$/i.test(name)) {

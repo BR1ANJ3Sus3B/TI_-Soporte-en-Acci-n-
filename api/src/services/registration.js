@@ -3,6 +3,10 @@ import { ApiError } from '../errors.js';
 const unavailable = () => new ApiError(503, 'registration_unavailable',
   'El registro o el servicio de correo no está disponible. Inténtalo más tarde.');
 
+/**
+ * Normaliza y valida la entrada de registro antes de hablar con Keycloak.
+ * No registra ni devuelve secretos; `resend` limita el contrato al correo.
+ */
 export function validateRegistration(body, resend = false) {
   const fields = resend ? ['email'] : ['name', 'email', 'password'];
   if (!body || typeof body !== 'object' || Array.isArray(body) ||
@@ -26,6 +30,11 @@ export function validateRegistration(body, resend = false) {
   return { name, email, password };
 }
 
+/**
+ * Adaptador de Keycloak Admin API para altas y reenvío de verificación.
+ * `fetcher` se inyecta en pruebas; los fallos externos se convierten a un error
+ * neutro para no revelar si una identidad o la configuración existen.
+ */
 export function createRegistrationService(config = {}, fetcher = fetch) {
   async function session() {
     let base;

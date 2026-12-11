@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:ti_soporte_accion/config/app_build_config.dart';
 import 'package:ti_soporte_accion/services/auth_service.dart';
 
 enum ApiFailure {
@@ -33,10 +34,8 @@ class ApiClient {
     bool? allowHttp,
   }) : _client = client ?? http.Client(),
        _authService = authService ?? AuthService.instance,
-       _configuredBaseUrl =
-           baseUrl ?? const String.fromEnvironment('API_BASE_URL'),
-       _configuredAllowHttp =
-           allowHttp ?? const bool.fromEnvironment('API_ALLOW_HTTP');
+  _configuredBaseUrl = baseUrl ?? AppBuildConfig.apiBaseUrl,
+  _configuredAllowHttp = allowHttp ?? AppBuildConfig.apiAllowHttp;
 
   final http.Client _client;
   final AuthService _authService;
@@ -52,9 +51,16 @@ class ApiClient {
     if (uri == null || uri.host.isEmpty || uri.hasQuery || uri.hasFragment) {
       return 'API_BASE_URL debe ser una URL absoluta sin query ni fragmento.';
     }
+    final isLocalHost =
+        uri.host == 'localhost' ||
+        uri.host == '127.0.0.1' ||
+        uri.host == '[::1]' ||
+        uri.host == '::1';
     final secureScheme =
         uri.scheme == 'https' ||
-        (uri.scheme == 'http' && kDebugMode && _configuredAllowHttp);
+        (uri.scheme == 'http' &&
+            kDebugMode &&
+            (_configuredAllowHttp || isLocalHost));
     if (!secureScheme) {
       return 'La API requiere HTTPS; HTTP solo se permite en debug con API_ALLOW_HTTP=true.';
     }

@@ -1,8 +1,140 @@
 {
-   "checksum": "1f06c6d349961e0614ba1093cd1a4712",
+   "checksum": "cbd0559b545b17d7887793e44399ad32",
    "roots": {
       "bookmark_bar": {
          "children": [ {
+            "date_added": "13441130993375729",
+            "date_last_used": "0",
+            "guid": "9af668ac-04ac-434d-8996-6ed14318abd6",
+            "id": "36",
+            "name": "Lenovo Support",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://support.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13441130993375393",
+            "date_last_used": "0",
+            "guid": "42bf4f06-62d5-407a-99b6-f2ecb7f6e757",
+            "id": "35",
+            "name": "Lenovo",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13441130993374768",
+            "date_last_used": "0",
+            "guid": "a3218464-c34d-4220-9894-7bb82acc9263",
+            "id": "34",
+            "name": "McAfee",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.mcafee.com/consumer/v/browserfav/lenovo.html",
+            "visit_count": 0
+         }, {
+            "date_added": "13441129657602063",
+            "date_last_used": "0",
+            "guid": "b127902b-dba2-4da4-bebd-b9a02028fe84",
+            "id": "32",
+            "name": "Lenovo Support",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://support.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13441129657601745",
+            "date_last_used": "0",
+            "guid": "b28e241a-6174-46b9-895b-dadac00ba622",
+            "id": "31",
+            "name": "Lenovo",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13441129657601230",
+            "date_last_used": "0",
+            "guid": "43d88cd3-4c11-4d7d-9691-c49fc4674d68",
+            "id": "30",
+            "name": "McAfee",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.mcafee.com/consumer/v/browserfav/lenovo.html",
+            "visit_count": 0
+         }, {
+            "date_added": "13441129587546888",
+            "date_last_used": "0",
+            "guid": "528b4cdb-9d38-48ca-b64c-831f6d26bfc9",
+            "id": "28",
+            "name": "Lenovo Support",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://support.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13441129587546549",
+            "date_last_used": "0",
+            "guid": "34b1c1b6-aaf7-4703-936c-bb408c63601e",
+            "id": "27",
+            "name": "Lenovo",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13441129587545995",
+            "date_last_used": "0",
+            "guid": "cafee29a-ff40-4748-a6b2-afa924414155",
+            "id": "26",
+            "name": "McAfee",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.mcafee.com/consumer/v/browserfav/lenovo.html",
+            "visit_count": 0
+         }, {
+            "date_added": "13436155179479334",
+            "date_last_used": "0",
+            "guid": "ef8816ff-9d3e-495f-a969-f766d3d50678",
+            "id": "24",
+            "name": "Lenovo Support",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://support.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13436155179479052",
+            "date_last_used": "0",
+            "guid": "68962e7c-edfa-4120-aaf9-8eb14f8b4117",
+            "id": "23",
+            "name": "Lenovo",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.lenovo.com/",
+            "visit_count": 0
+         }, {
+            "date_added": "13436155179478498",
+            "date_last_used": "0",
+            "guid": "7db72a18-1ae0-4eda-b1a0-697595838fc3",
+            "id": "22",
+            "name": "McAfee",
+            "show_icon": false,
+            "source": "oem_preload",
+            "type": "url",
+            "url": "https://www.mcafee.com/consumer/v/browserfav/lenovo.html",
+            "visit_count": 0
+         }, {
             "date_added": "13436152887995505",
             "date_last_used": "0",
             "guid": "b726e086-689f-4987-9c38-5907323e6a01",
@@ -104,7 +236,7 @@
          } ],
          "date_added": "13436148494980486",
          "date_last_used": "0",
-         "date_modified": "13436152887995505",
+         "date_modified": "13441130993375729",
          "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
          "id": "1",
          "name": "Barra de favoritos",
@@ -175,6 +307,6 @@
          "type": "folder"
       }
    },
-   "sync_metadata": "CkEKHgiIgQISCHeFZSihAQAAKg4QABgBIAAoBTAAOABAABIAKhhHenFKQmFkRHBJTklROTVxNktBU0RBPT1IA6AGDBKMAQgDEocBChxuamdEdTg4ZUNydlhwODZwRDdmSEdjcUZwODg9EiRlMjNjMWZkNS01ODA1LTU1NDMtOGQ0Yy01M2E5MTJjMjk3YjAYACAAKAAwwfeHjqIyONL7h46iMkDS+4eOojJKHHl6TkIwMWNuNTRBN2NSVTB1VCsvUGdtVHRVbz1lAAAAAMI+AmAAEowBCAEShwEKHHl4Si82ZnZrZWNyN2twNUVRekI0dFdMcGRiRT0SJGY5MWQ1MmY3LTRjMjItNTIyOC1iNThjLWRjMjdhMTBmNTExNhgAIAAoADC794eOojI47fqHjqIyQO36h46iMkocYVJDV0xnaEY5YjVJbnFLSUR2dUovanZRa0ZjPWUAAAAAwj4CYAASrAEIChKnAQocSFNwWXp3RU1qRXVXeHl4YUhHY0JXSHpxSlRzPRIkYzlhZWU1MmUtODBkZC00ZTI3LWIwZGQtODAyNDA3NzQ5MTZiGAAgACgAMLW5ro6iMjiSu66OojJAkruujqIyShx5dDJLcWdJSG11NVMyYVpOSUZOdzJNdVFOK009Wh4iHEVRcXcwelY3NUxIUjdZcS8zRHduZFVCTmFMcz1lAAAAAMI+AmAAEq0BCAsSqAEKHDlVVHBqVENNM2ZybFZqNExnRUVqYTcwUFpWVT0SJGFkZWFmOWM1LWFiYjQtNDBkMy1iM2VlLWM4ODFhODRjMTdjNBgAIAAoADC0ua6OojI487qujqIyQPO6ro6iMkocU25VYWFFOHhZNFJvUjBwYmxWL0VCRGZwUUNVPVofIh2iQzNBM1lUR1djcGx2cUVkZ3hGZXYvU3JzbDNJPWUAAAAAwj4CYAASjAEIAhKHAQocWWNTVG9udkVTUHdxQ3M0TDJjclZodjY4TDk4PRIkMWRkZTFlNWYtOTIxNS01ODA1LWEzOTMtOTNjOWRkNTJjNTZjGAAgACgAMLz3h46iMjiH+4eOojJAh/uHjqIyShxvUFZraHdCUmJWNjVLQ1dSMitJT05IV29PdTg9ZQAAAADCPgJgABKtAQgMEqgBChxzRFNQQ2Z1UVJubHF3QW1ObEF3Z2tCLy9IOE09EiRhNWUwNDJmNS04NmFjLTQzZGEtYWUyZS04M2Y1MmNiNmYxZjUYACAAKAAwtrmujqIyOLu7ro6iMkC7u66OojJKHDFQM0diS2MrM0VYUFpIV0FEdU9zRFpmcVI0TT1aHyId0UlLTTZzYXpzcXIzOTRKVXBxK0p2WEpDT3l5UT1lAAAAAMI+AmAAEowBCAUShwEKHHdSQnJaTCs2UEE5YXZLZ2pOUDdKWERMY2Z2cz0SJDI2YjU1ZDhmLTdiNWItNWI5ZC1iNTcyLWQ1OGJiMjAxMDY1ZhgAIAAoADDck5y7pTM42ZScu6UzQNmUnLulM0ocbm14NjVzUUR2eEk4VGdFZXYrQStudHRvU240PWUAAAAAwj4CYAAwADgA",
+   "sync_metadata": "CkEKHgiIgQISCCCxG1GiAQAAKg4QABgBIAAoBTAAOABAABIAKhhHenFKQmFkRHBJTklROTVxNktBU0RBPT1IA6AGDBKMAQgFEocBChx3UkJyWkwrNlBBOWF2S2dqTlA3SlhETGNmdnM9EiQyNmI1NWQ4Zi03YjViLTViOWQtYjU3Mi1kNThiYjIwMTA2NWYYACAAKAAw3JOcu6UzONmUnLulM0DZlJy7pTNKHG5teDY1c1FEdnhJOFRnRWV2K0ErbnR0b1NuND1lAAAAAMI+AmAAEq0BCAwSqAEKHHNEU1BDZnVRUm5scXdBbU5sQXdna0IvL0g4TT0SJGE1ZTA0MmY1LTg2YWMtNDNkYS1hZTJlLTgzZjUyY2I2ZjFmNRgAIAAoADC2ua6OojI4u7uujqIyQLu7ro6iMkocMVAzR2JLYyszRVhQWkhXQUR1T3NEWmZxUjRNPVofIh3RSUtNNnNhenNxcjM5NEpVcHErSnZYSkNPeXlRPWUAAAAAwj4CYAASjAEIAhKHAQocWWNTVG9udkVTUHdxQ3M0TDJjclZodjY4TDk4PRIkMWRkZTFlNWYtOTIxNS01ODA1LWEzOTMtOTNjOWRkNTJjNTZjGAAgACgAMLz3h46iMjiH+4eOojJAh/uHjqIyShxvUFZraHdCUmJWNjVLQ1dSMitJT05IV29PdTg9ZQAAAADCPgJgABKtAQgLEqgBChw5VVRwalRDTTNmcmxWajRMZ0VFamE3MFBaVlU9EiRhZGVhZjljNS1hYmI0LTQwZDMtYjNlZS1jODgxYTg0YzE3YzQYACAAKAAwtLmujqIyOPO6ro6iMkDzuq6OojJKHFNuVWFhRTh4WTRSb1IwcGJsVi9FQkRmcFFDVT1aHyIdokMzQTNZVEdXY3BsdnFFZGd4RmV2L1Nyc2wzST1lAAAAAMI+AmAAEqwBCAoSpwEKHEhTcFl6d0VNakV1V3h5eGFIR2NCV0h6cUpUcz0SJGM5YWVlNTJlLTgwZGQtNGUyNy1iMGRkLTgwMjQwNzc0OTE2YhgAIAAoADC1ua6OojI4kruujqIyQJK7ro6iMkoceXQyS3FnSUhtdTVTMmFaTklGTncyTXVRTitNPVoeIhxFUXF3MHpWNzVMSFI3WXEvM0R3bmRVQk5hTHM9ZQAAAADCPgJgABKMAQgBEocBChx5eEovNmZ2a2VjcjdrcDVFUXpCNHRXTHBkYkU9EiRmOTFkNTJmNy00YzIyLTUyMjgtYjU4Yy1kYzI3YTEwZjUxMTYYACAAKAAwu/eHjqIyOO36h46iMkDt+oeOojJKHGFSQ1dMZ2hGOWI1SW5xS0lEdnVKL2p2UWtGYz1lAAAAAMI+AmAAEowBCAMShwEKHG5qZ0R1ODhlQ3J2WHA4NnBEN2ZIR2NxRnA4OD0SJGUyM2MxZmQ1LTU4MDUtNTU0My04ZDRjLTUzYTkxMmMyOTdiMBgAIAAoADDB94eOojI40vuHjqIyQNL7h46iMkoceXpOQjAxY241NEE3Y1JVMHVUKy9QZ21UdFVvPWUAAAAAwj4CYAAwADgA",
    "version": 1
 }

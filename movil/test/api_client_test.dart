@@ -103,4 +103,11 @@ void main() {
     wrongPath.close();
     auth.dispose();
   });
+
+  test('usa API localhost por defecto y permite HTTP loopback en debug', () {
+    final client = ApiClient();
+    expect(client.baseUrl, 'http://localhost:3000/api/v1');
+    expect(client.isConfigured, isTrue);
+    client.close();
+  });
 }

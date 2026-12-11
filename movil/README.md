@@ -59,6 +59,11 @@ flutter run --dart-define-from-file=keycloak.local.json
 Flutter no carga variables desde `.env`; el archivo local se usa mediante
 `--dart-define-from-file` y está ignorado por Git. Consulta
 [KEYCLOAK.md](KEYCLOAK.md) para emulador, teléfono físico y ajustes del cliente.
+En debug, `flutter run` usa por defecto `http://localhost:3000/api/v1`; la API
+debe estar activa en el puerto 3000. En Android físico conectado por USB, ejecuta
+una vez `adb reverse tcp:3000 tcp:3000` para reenviar el puerto. Las compilaciones
+release no tienen este valor local predeterminado y requieren configurar una URL
+HTTPS explícita.
 Para iniciar API/MongoDB local (usa un volumen nuevo y privado):
 
 ```powershell

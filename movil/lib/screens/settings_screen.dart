@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ti_soporte_accion/services/auth_service.dart';
 import 'package:ti_soporte_accion/services/app_data_repository.dart';
+import 'package:ti_soporte_accion/screens/hardware_scan_screen.dart';
 import 'package:ti_soporte_accion/theme/app_colors.dart';
 import 'package:ti_soporte_accion/theme/app_typography.dart';
 import 'package:ti_soporte_accion/widgets/custom_bottom_nav.dart';
@@ -103,6 +104,16 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(height: 20),
+              Text('Diagnóstico local', style: Theme.of(context).textTheme.headlineSmall),
+              const SizedBox(height: 12),
+              NovaPanel(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const Text('Analiza el hardware del dispositivo Windows de forma local. No ejecuta comandos recibidos desde la red.'),
+                  const SizedBox(height: 12),
+                  SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: () => Navigator.of(context).pushNamed(HardwareScanScreen.routeName), icon: const Icon(Icons.memory_rounded), label: const Text('ESCANEAR COMPUTADORA'))),
+                ]),
               ),
               const SizedBox(height: 20),
               Text(

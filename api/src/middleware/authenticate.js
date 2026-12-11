@@ -15,6 +15,7 @@ function getJwks(config) {
   return jwks;
 }
 
+/** Valida firma, issuer, audiencia y subject de un access token OIDC RS256. */
 export async function verifyAccessToken(token, config = env) {
   if (!isAuthConfigured(config)) {
     throw new ApiError(503, 'keycloak_not_configured', 'La validación OIDC no está configurada en la API.');
@@ -30,6 +31,7 @@ export async function verifyAccessToken(token, config = env) {
   return payload;
 }
 
+/** Combina roles de realm y cliente; nunca acepta roles enviados por el cliente. */
 export function rolesFromClaims(claims, clientId = env.keycloakClientId) {
   const roles = new Set();
   const realmRoles = claims?.realm_access?.roles;
@@ -39,6 +41,10 @@ export function rolesFromClaims(claims, clientId = env.keycloakClientId) {
   return [...roles];
 }
 
+/**
+ * Crea middleware que adjunta `request.auth` solo tras validar el Bearer token.
+ * El verificador es inyectable para mantener las pruebas aisladas de Keycloak.
+ */
 export function createAuthenticate({ verifier = verifyAccessToken, config = env } = {}) {
   return async function authenticate(request, _response, next) {
     const match = /^Bearer\s+([^\s]+)$/i.exec(request.get('authorization') ?? '');
@@ -61,6 +67,7 @@ export function createAuthenticate({ verifier = verifyAccessToken, config = env 
   };
 }
 
+/** Restringe una ruta autenticada a cualquiera de los roles indicados. */
 export function requireRoles(...allowedRoles) {
   return function authorize(request, _response, next) {
     if (!request.auth?.roles?.some((role) => allowedRoles.includes(role))) {
