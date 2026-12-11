@@ -24,7 +24,7 @@ Los aliases heredados (`--surface`, `--accent`, etc.) se mantienen para migraci�
 
 ## Tipografía, iconos y espaciado
 
-Space Grotesk se usa en títulos; Inter en contenido, formularios y navegación; Press Start 2P solo en insignias (`.pixel-badge`, `AchievementBadge`). La escala es Display 36, H1 32, H2 24, H3 20, cuerpo 18/16/14, etiqueta 14 y caption 12 px. Lucide React usa 24 px normal, 20 px compacto y 32 px destacado. La escala de espacio es 4, 8, 12, 16, 20, 24 y 32 px.
+Las rutas activas usan fuentes del sistema para disponer de tipografía desde el primer inicio sin conexión, y una familia monoespaciada local para etiquetas. Las referencias históricas de Figma conservan sus estilos de demostración en `src/styles/`. Lucide React proporciona los iconos funcionales. La navegación se adapta a móvil y respeta `prefers-reduced-motion` y colores forzados.
 
 ## Componentes
 
@@ -50,4 +50,4 @@ El texto principal, controles y estados se usan sobre superficies oscuras con co
 
 ## Integraciones
 
-Los datos están aislados en `src/data/demoData.ts`; los servicios tipados (`src/services`) leen `VITE_API_BASE_URL` y `VITE_DEMO_MODE`. La API REST deberá validar identidad y permisos en servidor. La autenticación Keycloak corresponde a Flutter; el acceso privado web está pendiente. La PWA usa `vite-plugin-pwa`, manifiesto, iconos SVG, actualización automática y caché de recursos estáticos.
+Las rutas activas están en `src/App.tsx` y consultan la API mediante `src/catalog.ts`. El contenido local de respaldo está en `src/domain.ts`; `demoData.ts` se conserva para los componentes históricos de demostración. La PWA y Flutter tienen clientes Keycloak separados. La instalación usa iconos PNG/SVG, actualización con confirmación y caché limitada a recursos estáticos y API pública. Ver `ARCHITECTURE.md` para los puntos de entrada actuales; la tabla de frames anterior describe los componentes históricos de Figma.
