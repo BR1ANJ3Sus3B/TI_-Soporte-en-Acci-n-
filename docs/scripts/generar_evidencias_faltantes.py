@@ -1,0 +1,50 @@
+from pathlib import Path
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import inch
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'docs' / 'documento'
+BLUE, CYAN, GRAY = colors.HexColor('#083D9B'), colors.HexColor('#00B8E6'), colors.HexColor('#3E4A59')
+styles = getSampleStyleSheet()
+styles.add(ParagraphStyle('T', parent=styles['Title'], fontName='Helvetica-Bold', fontSize=19, leading=23, textColor=BLUE, spaceAfter=7))
+styles.add(ParagraphStyle('S', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=10, leading=13, textColor=CYAN, spaceAfter=12))
+styles.add(ParagraphStyle('H', parent=styles['Heading2'], fontName='Helvetica-Bold', fontSize=13, leading=16, textColor=BLUE, spaceBefore=10, spaceAfter=5))
+styles.add(ParagraphStyle('B', parent=styles['BodyText'], fontName='Helvetica', fontSize=9.4, leading=12.5, textColor=GRAY, spaceAfter=6))
+styles.add(ParagraphStyle('C', parent=styles['BodyText'], fontName='Helvetica', fontSize=7.7, leading=9.5, textColor=GRAY))
+styles.add(ParagraphStyle('CH', parent=styles['BodyText'], fontName='Helvetica-Bold', fontSize=7.7, leading=9.5, textColor=colors.white))
+def p(text, s='B'): return Paragraph(text, styles[s])
+def tbl(rows, widths):
+    data=[[p(x,'CH') for x in rows[0]]] + [[p(x,'C') for x in row] for row in rows[1:]]
+    t=Table(data,colWidths=widths,repeatRows=1,hAlign='LEFT')
+    t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),BLUE),('TEXTCOLOR',(0,0),(-1,0),colors.white),('GRID',(0,0),(-1,-1),.35,colors.HexColor('#B9C5D3')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.HexColor('#F2F8FD'),colors.white]),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5)]))
+    return t
+def foot(c,d):
+    c.saveState();c.setStrokeColor(CYAN);c.line(.7*inch,.55*inch,7.8*inch,.55*inch);c.setFont('Helvetica',8);c.setFillColor(GRAY);c.drawString(.7*inch,.35*inch,'NovaTech Solutions - TI: Soporte en Accion');c.drawRightString(7.8*inch,.35*inch,f'Pagina {d.page}');c.restoreState()
+def build(file,title,subtitle,body):
+    OUT.mkdir(parents=True,exist_ok=True);d=SimpleDocTemplate(str(OUT/file),pagesize=letter,leftMargin=.7*inch,rightMargin=.7*inch,topMargin=.7*inch,bottomMargin=.75*inch,title=title,author='NovaTech Solutions');d.build([p(title,'T'),p(subtitle,'S')]+body,onFirstPage=foot,onLaterPages=foot)
+
+build('Historias_de_Usuario_y_Criterios_de_Aceptacion_TI_Soporte_en_Accion.pdf','Historias de Usuario y Criterios de Aceptacion','TI: Soporte en Accion | Version 1.0 | 13 de diciembre de 2026',[
+p('Historias priorizadas','H'),tbl([['ID','Historia de usuario','Criterios de aceptacion'],['HU-01','Como jugador, quiero iniciar sesion para consultar mi progreso.','La sesion valida identidad; las rutas privadas niegan acceso sin token valido; el perfil no acepta roles desde el cliente.'],['HU-02','Como jugador, quiero consultar misiones y guias para aprender soporte tecnico.','El catalogo publicado es consultable; el detalle presenta objetivos y recompensa; una respuesta vacia no se reemplaza por datos ficticios.'],['HU-03','Como jugador, quiero reportar un intento para recibir revision.','El intento queda pendiente; repetir la solicitud no duplica el registro; el jugador no recibe XP automaticamente.'],['HU-04','Como administrador, quiero revisar intentos para acreditar progreso.','Solo el rol administrador accede a la cola; la aprobacion usa la recompensa del catalogo; la operacion es idempotente.'],['HU-05','Como usuario movil, quiero navegar misiones, guias y perfil.','Las rutas privadas estan protegidas; la pantalla muestra carga, error, vacio y reintento segun el estado de datos.']], [0.65*inch,2.55*inch,3.9*inch]),
+p('Trazabilidad','H'),p('Las historias se derivan del alcance, roles, requerimientos y criterios de aceptacion documentados en docs/proyecto/README.md y de los contratos de API y clientes. La priorizacion corresponde al MVP academico: jugador, catalogo, progreso controlado y administracion.'),
+p('Criterio de cierre','H'),p('Cada historia se considera aceptada cuando sus criterios se verifican con pruebas automatizadas o manuales registradas. Las funciones que dependen de servicios externos o despliegue HTTPS requieren evidencia adicional antes de declararse listas para produccion.')])
+
+build('Presupuesto_del_Proyecto_TI_Soporte_en_Accion.pdf','Presupuesto del Proyecto','TI: Soporte en Accion | Propuesta academica | 13 de diciembre de 2026',[
+p('Resumen presupuestal','H'),tbl([['Concepto','Costo estimado (MXN)'],['Mano de obra de dos desarrolladores','$56,800'],['Servidores y hosting durante 12 meses','$13,200'],['Publicacion, dominio y gastos iniciales','$2,600'],['Reserva para imprevistos','$1,580'],['Total economico estimado','$74,180']], [4.7*inch,2.4*inch]),
+p('Interpretacion','H'),p('La inversion monetaria inicial estimada es de $17,380 MXN: infraestructura, publicacion, dominio e imprevistos. La inversion economica total incluye el valor estimado del trabajo de desarrollo. Las cifras son propuestas academicas y no representan una cotizacion, venta ni resultado comercial real.'),
+p('Supuestos y control','H'),p('El presupuesto usa precios de referencia y debe actualizarse con proveedores antes de cualquier contratacion. La operacion futura debe considerar respaldos, seguridad, mantenimiento, comisiones de pago, impuestos, soporte y crecimiento de infraestructura.'),
+p('Fuente','H'),p('Este resumen consolida el documento docs/costos-unitarios/README.md del repositorio.')])
+
+build('Matriz_RACI_TI_Soporte_en_Accion.pdf','Matriz RACI de Responsabilidades','TI: Soporte en Accion | Version 1.0 | 13 de diciembre de 2026',[
+p('Participantes y leyenda','H'),tbl([['Sigla','Participante / significado'],['BJM','Brian Jesus Mendoza Marquez - responsable principal'],['IVG','Idai Vargas Galindo - colaboradora'],['R / A / C / I','Responsable / Aprobador / Consultado / Informado']], [1.15*inch,5.95*inch]),
+p('Asignacion por EDT','H'),tbl([['EDT','Actividad','BJM','IVG'],['1.1','Gestion, alcance, requisitos, riesgos y Gantt','A/R','C'],['1.2','Diseno, narrativa, misiones y diseno visual','A/R','C'],['1.3','Videojuego Unity y pruebas del nivel inicial','A/R','C'],['1.4','Arquitectura, API, MongoDB, autenticacion y progreso','A/R','C'],['1.5','Aplicacion movil Flutter y pruebas Android','A/R','C'],['1.6','PWA, panel administrativo y capacidades PWA','A/R','C'],['1.7','Infraestructura, integracion, pruebas y estabilizacion','A/R','C'],['1.8.3','Costos unitarios y valoracion comercial','A','R'],['1.8.5','Cierre y entrega final','A/R','I']], [.6*inch,4.45*inch,.8*inch,.8*inch]),
+p('Regla de gobierno','H'),p('Cada actividad tiene un unico aprobador. Brian conserva la aprobacion final del MVP e integracion tecnica. La matriz debe revisarse si se incorporan nuevos integrantes, proveedores o roles institucionales.')])
+
+def dossier(file,title,component,paths,coverage,limits):
+    build(file,title,'TI: Soporte en Accion | Ficha tecnica de evidencia | 13 de diciembre de 2026',[p('Componente','H'),p(component),p('Rutas principales','H'),tbl([['Ruta','Contenido']]+paths,[2.25*inch,4.85*inch]),p('Cobertura verificable','H'),p(coverage),p('Limites declarados','H'),p(limits),p('Uso de esta evidencia','H'),p('Este PDF identifica el codigo versionado y su alcance. El codigo fuente completo permanece en el repositorio; este documento no reemplaza revisiones de seguridad, pruebas de despliegue ni configuracion de secretos.')])
+dossier('Codigo_API_NodeJS_TI_Soporte_en_Accion.pdf','Codigo de la API Node.js','Servicio REST Node.js, Express y Mongoose; valida tokens OIDC y concentra el acceso a MongoDB.',[['api/src','Rutas, modelos, servicios y middleware'],['api/openapi.yaml','Contrato de la API'],['api/tests','Pruebas automatizadas de API, configuracion, JWT y modelos']], 'La ejecucion documentada de npm test aprobo 27 pruebas sin fallos; cubre salud, CORS, JWT, permisos, idempotencia y registros.', 'Keycloak publico, MongoDB cloud y despliegue HTTPS requieren secretos y autorizacion externa.')
+dossier('Codigo_Prototipo_Movil_Flutter_TI_Soporte_en_Accion.pdf','Codigo del Prototipo Movil Flutter','Aplicacion Flutter/Dart con Material 3, cliente HTTP y autenticacion Keycloak.',[['movil/lib','Pantallas, modelos, servicios, tema y widgets'],['movil/test','Pruebas de cliente API, sesion, widgets y diseno'],['movil/KEYCLOAK.md','Configuracion local de autenticacion']], 'El proyecto contiene pruebas automatizadas y comandos flutter analyze, flutter test y flutter build apk --debug.', 'La sesion real necesita cliente Keycloak configurado y un dispositivo o emulador disponible.')
+dossier('Codigo_PWA_React_TI_Soporte_en_Accion.pdf','Codigo de la PWA React','PWA React, TypeScript y Vite para catalogo publico y actividad local controlada.',[['pwa/src','Componentes, rutas, estado y service worker'],['pwa/tests','Pruebas unitarias y de servidor'],['pwa/API_CONTRACTS.md','Contratos de integracion']], 'La ejecucion documentada de npm test aprobo 14 pruebas sin fallos; cubre PKCE, roles, cache, actividad local, proxy y servidor.', 'La publicacion Firebase, login social y sincronizacion con cuentas reales requieren configuracion externa.')
+dossier('Codigo_Prototipo_Videojuego_Unity_TI_Soporte_en_Accion.pdf','Codigo del Prototipo del Videojuego Unity','Proyecto Unity 2D con escenas, misiones, personajes y herramientas de verificacion.',[['videojuego/Assets','Escenas, scripts, recursos y configuracion'],['videojuego/Assets/Editor','Pruebas y verificaciones de editor'],['videojuego/Tools/Unity','Herramientas de inspeccion de misiones y escenas']], 'El repositorio contiene scripts de verificacion y evidencia de misiones. La integracion de Unity como fuente verificable de intentos hacia la API sigue pendiente.', 'La ejecucion del juego requiere Unity y la version de editor configurada en el proyecto.')
